@@ -2,6 +2,9 @@
   "$schema": "https://json.schemastore.org/package",
   "author": "Romain Racamier-Lafon <romain.racamier@gmail.com>",
   "bugs": "https://github.com/Shuunen/folio/issues",
+  "dependencies": {
+    "astro": "catalog:"
+  },
   "description": "My personal portfolio",
   "devDependencies": {
     "@jsonresume/jsonresume-theme-tokyo-modernist": "catalog:",
@@ -47,11 +50,14 @@
     "url": "git+https://github.com/Shuunen/folio.git"
   },
   "scripts": {
+    "astro": "astro",
+    "build:site": "astro build",
     "build:assets": "pwa-assets-generator --preset minimal-2023 public/logo.svg && echo build:assets completed successfully",
     "check": "turbo run --output-logs=errors-only lint:install lint:types lint:knip lint:format lint:issues check:resume:custom check:resume:resumed test:unit lint:repo && echo check completed successfully",
     "check:resume:custom": "bun src/bin/json-resume-validator.cli.ts \"data/*.json\" || exit 1 && echo custom check success",
     "check:resume:resumed": "bun src/bin/json-resume-resumed.cli.ts",
-    "dev": "serve dist/resumes -l 8089",
+    "dev": "astro dev",
+    "dev:resumes": "serve dist/resumes -l 8089",
     "lint": "turbo run lint:install lint:types lint:knip lint:format lint:issues lint:repo && echo lint completed successfully",
     "lint:format": "oxfmt --check && echo lint:format completed successfully || (echo Please run pnpm run lint:format:fix to automatically fix formatting issues && exit 1)",
     "lint:format:fix": "oxfmt --write && echo lint:format:fix completed successfully || (echo Please run pnpm run lint:format to check for remaining formatting issues && exit 1)",
@@ -63,6 +69,7 @@
     "lint:types": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && echo lint:types completed successfully || (echo Please fix type errors and run pnpm run lint:types to check for remaining type issues && exit 1)",
     "render": "bun src/bin/json-resume-render.cli.ts",
     "render:blue": "bun src/bin/json-resume-render.cli.ts --theme blue-buzz",
+    "preview:site": "astro preview",
     "render:blue:watch": "node --watch-path=src/themes/blue-buzz --watch-path=src/bin --watch-path=data src/bin/json-resume-render.cli.ts --theme blue-buzz",
     "test": "turbo run test:unit && echo test completed successfully",
     "test:ui": "vitest --ui",

@@ -1,5 +1,6 @@
 allowBuilds:
   bun: true
+  esbuild: true
   puppeteer: true
 
 # serve pins compression 1.8.1 which has a known denial of service, remove when serve ships 1.8.2 or later
@@ -18,6 +19,7 @@ catalog:
   '@vitest/coverage-v8': ^5.1.2
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
+  astro: ^7.2.6
   bun: ^1.4.5
   knip: ~6.53.0
   jsonresume-theme-berlin-grid: ^0.2.18
@@ -34,3 +36,7 @@ catalog:
   turbo: ^2.11.14
   typescript: ^7.0.2
   vitest: ^5.1.2
+
+minimumReleaseAgeExclude:
+  - '@astrojs/markdown-satteri@0.3.8'
+  - astro@7.2.6
