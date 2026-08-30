@@ -1,6 +1,7 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "noUpdateNotifier": true,
+  "globalDependencies": ["package.json", "pnpm-lock.yaml", "tsconfig*.json"],
   "tasks": {
     "//#check:resume:custom": {
       "dependsOn": ["//#lint:install"],

@@ -19,7 +19,7 @@ catalog:
   '@vitest/coverage-v8': ^5.1.2
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
-  astro: ^7.2.6
+  astro: ^7.2.9
   bun: ^1.4.5
   knip: ~6.53.0
   jsonresume-theme-berlin-grid: ^0.2.18
@@ -39,4 +39,4 @@ catalog:
 
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.3.8'
-  - astro@7.2.6
+  - astro@7.2.9
