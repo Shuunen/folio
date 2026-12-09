@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - Update the dependencies, `puppeteer` stays on 25 because `resumed` does not accept 26 yet
+- Update pnpm to 12.28.0 and Node to 26.15.0
 - Turn off the oxlint `vitest/padding-around-all` and `vitest/padding-around-expect-groups` rules, put a hyphen before the `@param` descriptions and throw a `TypeError` for a theme without a render function
 - Align the web manifest colors and the VS Code window colors on the theme color
 - Rename the icons script to `build:assets` and list the manifest icons with absolute paths
