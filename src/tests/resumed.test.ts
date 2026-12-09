@@ -6,7 +6,7 @@ import { validateAll, validateFile } from '../bin/json-resume-resumed.cli.ts'
 
 /**
  * Write empty json files in a fresh temporary folder
- * @param names the file names to create
+ * @param names - the file names to create
  * @returns the folder holding them
  */
 async function makeFolder(names: string[]) {
@@ -17,8 +17,8 @@ async function makeFolder(names: string[]) {
 
 /**
  * Build a glob matching files in a folder
- * @param directory the folder to look into
- * @param pattern the file pattern
+ * @param directory - the folder to look into
+ * @param pattern - the file pattern
  * @returns the glob, with forward slashes on every platform
  */
 function globIn(directory: string, pattern: string) {

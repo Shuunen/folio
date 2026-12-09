@@ -100,7 +100,7 @@ ${colors.bold}Examples${colors.reset}
 
 /**
  * Parse the command line arguments
- * @param args the raw arguments, without the node & script entries
+ * @param args - the raw arguments, without the node & script entries
  * @returns the input files, the output folder and the help flag
  */
 export function parseArgs(args: string[]) {
@@ -127,8 +127,8 @@ export function parseArgs(args: string[]) {
 
 /**
  * Pick the themes to render with, keeping the order of the available list
- * @param themeList the available themes
- * @param names the theme names asked on the command line, empty means every theme
+ * @param themeList - the available themes
+ * @param names - the theme names asked on the command line, empty means every theme
  * @returns the themes to render with
  */
 export function selectThemes(themeList: Theme[], names: string[]) {
@@ -138,14 +138,14 @@ export function selectThemes(themeList: Theme[], names: string[]) {
 
 /**
  * Load a theme and render the given resume with it
- * @param theme the theme to use
- * @param resume the parsed JSON Resume object
+ * @param theme - the theme to use
+ * @param resume - the parsed JSON Resume object
  * @returns the produced html
  */
 export async function renderWith(theme: Theme, resume: unknown) {
   const themeModule = (await import(theme.entry)) as Renderer & { default?: Renderer }
   const render = themeModule.render ?? themeModule.default?.render
-  if (typeof render !== 'function') throw new Error(`theme "${theme.name}" does not export a render function`)
+  if (typeof render !== 'function') throw new TypeError(`theme "${theme.name}" does not export a render function`)
   return render(resume)
 }
 
@@ -160,7 +160,7 @@ export function findBrowser() {
 
 /**
  * Tell if puppeteer downloaded a chrome of its own and it is still on disk
- * @param puppeteer the imported puppeteer module
+ * @param puppeteer - the imported puppeteer module
  * @returns true when puppeteer can be left to pick its own browser
  */
 function hasDownloadedBrowser(puppeteer: { executablePath: (...args: never[]) => unknown }) {
@@ -183,7 +183,7 @@ export async function createBrowser() {
   const browser = await puppeteer.launch(hasDownloadedBrowser(puppeteer) ? {} : { executablePath })
   /**
    * Open a rendered html file and wait for its web fonts
-   * @param htmlPath the html file to open
+   * @param htmlPath - the html file to open
    * @returns the ready to use page
    */
   async function open(htmlPath: string) {
@@ -196,8 +196,8 @@ export async function createBrowser() {
     close: () => browser.close(),
     /**
      * Print an html file to pdf
-     * @param htmlPath the source html file
-     * @param pdfPath the pdf file to write
+     * @param htmlPath - the source html file
+     * @param pdfPath - the pdf file to write
      */
     print: async (htmlPath: string, pdfPath: string) => {
       const page = await open(htmlPath)
@@ -210,8 +210,8 @@ export async function createBrowser() {
     },
     /**
      * Screenshot the top of an html file to use as a card preview
-     * @param htmlPath the source html file
-     * @param imagePath the png file to write
+     * @param htmlPath - the source html file
+     * @param imagePath - the png file to write
      */
     shoot: async (htmlPath: string, imagePath: string) => {
       const page = await open(htmlPath)
@@ -227,7 +227,7 @@ export async function createBrowser() {
 
 /**
  * Tell if an `image` value is a local file sitting next to the resume, and not a remote or inlined one
- * @param image the raw `image` value, from `basics` or from a work / volunteer entry
+ * @param image - the raw `image` value, from `basics` or from a work / volunteer entry
  * @returns true when the image should be copied to the output folder
  */
 export function isLocalImage(image: string) {
@@ -236,8 +236,8 @@ export function isLocalImage(image: string) {
 
 /**
  * Collect the local images a resume points at : the profile photo and the company logos of the work & volunteer entries
- * @param content the parsed resume
- * @param inputPath the absolute path of the resume file, the images are resolved next to it
+ * @param content - the parsed resume
+ * @param inputPath - the absolute path of the resume file, the images are resolved next to it
  * @returns the assets to copy, deduplicated, in the order they appear
  */
 export function localAssets(content: Resume, inputPath: string) {
@@ -248,7 +248,7 @@ export function localAssets(content: Resume, inputPath: string) {
 
 /**
  * Read a resume file and figure out its language, from `meta.language` or, failing that, the `en.json` / `fr.json` ending of `meta.canonical`
- * @param file the resume file to read
+ * @param file - the resume file to read
  * @returns the resume content, its language, its output slug and its local images if any
  */
 export async function readResume(file: string) {
@@ -267,7 +267,7 @@ export async function readResume(file: string) {
 
 /**
  * Rank a language so en comes before fr, and both before anything else
- * @param lang the two letters language code
+ * @param lang - the two letters language code
  * @returns the sort rank
  */
 export function langOrder(lang: string) {
@@ -277,7 +277,7 @@ export function langOrder(lang: string) {
 
 /**
  * Escape a string so it can be dropped in the index html
- * @param value the raw string
+ * @param value - the raw string
  * @returns the escaped string
  */
 export function escapeHtml(value: string) {
@@ -286,7 +286,7 @@ export function escapeHtml(value: string) {
 
 /**
  * Build one card, a preview image on top of the html & pdf links
- * @param card the rendered theme
+ * @param card - the rendered theme
  * @returns the card html
  */
 export function buildCard(card: Card) {
@@ -301,7 +301,7 @@ export function buildCard(card: Card) {
 
 /**
  * Build the index page listing every rendered theme as a card
- * @param cards the rendered themes
+ * @param cards - the rendered themes
  * @returns the index html
  */
 export function buildIndex(cards: Card[]) {
@@ -347,7 +347,7 @@ type Resumes = Awaited<ReturnType<typeof readResume>>[]
 
 /**
  * Read every given resume file, reporting the unreadable ones instead of failing on them
- * @param files the resume file paths
+ * @param files - the resume file paths
  * @returns the resumes that could be read
  */
 async function readResumes(files: string[]) {
@@ -366,8 +366,8 @@ async function readResumes(files: string[]) {
 
 /**
  * Copy the local photos & company logos next to the rendered html, themes point at the `image` values as-is
- * @param resumes the resumes to take the images from
- * @param outPath the output folder
+ * @param resumes - the resumes to take the images from
+ * @param outPath - the output folder
  */
 async function copyAssets(resumes: Resumes, outPath: string) {
   const assets = [...new Map(resumes.flatMap(resume => resume.assets).map(asset => [asset.target, asset])).values()]
@@ -387,7 +387,7 @@ async function copyAssets(resumes: Resumes, outPath: string) {
 
 /**
  * Render every resume with a single theme, into its html, pdf and preview screenshot
- * @param context the browser, output folder, resumes and theme to use
+ * @param context - the browser, output folder, resumes and theme to use
  * @returns the theme card and how many renders failed
  */
 async function renderTheme(context: { browser: Awaited<ReturnType<typeof createBrowser>>; outPath: string; resumes: Resumes; theme: Theme }) {
@@ -402,7 +402,7 @@ async function renderTheme(context: { browser: Awaited<ReturnType<typeof createB
 
 /**
  * Render one resume with one theme, adding its links to the theme card
- * @param context the browser, card being built, output folder, resume and theme to use
+ * @param context - the browser, card being built, output folder, resume and theme to use
  * @returns 1 when the render failed, 0 otherwise
  */
 async function renderOne(context: { browser: Awaited<ReturnType<typeof createBrowser>>; card: Card; outPath: string; resume: Resumes[number]; theme: Theme }) {
@@ -428,8 +428,8 @@ async function renderOne(context: { browser: Awaited<ReturnType<typeof createBro
 
 /**
  * Tell the user that no theme matches what was asked on the command line
- * @param themeList the available themes
- * @param names the theme names asked on the command line
+ * @param themeList - the available themes
+ * @param names - the theme names asked on the command line
  * @returns the process exit code, always a failure
  */
 function reportNoTheme(themeList: Theme[], names: string[]) {
@@ -439,7 +439,7 @@ function reportNoTheme(themeList: Theme[], names: string[]) {
 
 /**
  * Sort the resumes, copy their photos, render each of them with every theme then write the index page listing them
- * @param context the output folder, the resumes and the themes to render with
+ * @param context - the output folder, the resumes and the themes to render with
  * @returns how many renders failed
  */
 async function renderAll(context: { outPath: string; resumes: Resumes; themeList: Theme[] }) {
@@ -462,8 +462,8 @@ async function renderAll(context: { outPath: string; resumes: Resumes; themeList
 
 /**
  * Render every resume with every theme, then write the index page
- * @param args the raw arguments, without the node & script entries
- * @param themeList the themes to render with, injectable so tests can use a fake one
+ * @param args - the raw arguments, without the node & script entries
+ * @param themeList - the themes to render with, injectable so tests can use a fake one
  * @returns the process exit code
  */
 export async function start(args: string[], themeList: Theme[] = themes) {

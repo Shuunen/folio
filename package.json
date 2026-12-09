@@ -22,7 +22,7 @@
     "puppeteer": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "repo-check": "^2.0.0-rc.1",
+    "repo-check": "^2.0.0",
     "resumed": "catalog:",
     "serve": "catalog:",
     "shuutils": "catalog:",

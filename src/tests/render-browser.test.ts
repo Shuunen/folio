@@ -48,7 +48,7 @@ function captureOutput() {
 
 /**
  * Write files in a fresh temporary folder
- * @param files the file name to content map, an object content is written as JSON
+ * @param files - the file name to content map, an object content is written as JSON
  * @returns the folder holding them
  */
 async function makeFolder(files: Record<string, unknown>) {
@@ -73,6 +73,7 @@ function resetMocks() {
 
 describe(createBrowser, () => {
   beforeEach(resetMocks)
+
   afterEach(resetMocks)
 
   it('lets puppeteer pick its own chrome when it downloaded one', async () => {
@@ -129,6 +130,7 @@ describe(createBrowser, () => {
 
 describe(start, () => {
   beforeEach(resetMocks)
+
   afterEach(resetMocks)
 
   it('prints the usage and exits 0 on --help', async () => {

@@ -12,25 +12,25 @@ packages:
 # single source of truth for dependency versions, every package.json references
 # them with "catalog:" so the whole workspace upgrades in one place
 catalog:
-  '@jsonresume/jsonresume-theme-tokyo-modernist': ^1.0.8
-  '@jsonresume/schema': ^1.7.0
-  '@types/node': ^26.6.6
-  '@vitest/coverage-v8': ^5.0.5
+  '@jsonresume/jsonresume-theme-tokyo-modernist': ^1.0.12
+  '@jsonresume/schema': ^1.11.0
+  '@types/node': ^26.6.11
+  '@vitest/coverage-v8': ^5.1.2
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
-  bun: ^1.4.4
-  knip: ~6.44.0
-  jsonresume-theme-berlin-grid: ^0.2.10
-  jsonresume-theme-modern-classic: ^1.1.9
-  oxfmt: ^0.75.0
-  oxlint: ^1.90.0
-  oxlint-tsgolint: ^7.0.2005
-  puppeteer: ^25.16.0
+  bun: ^1.4.5
+  knip: ~6.53.0
+  jsonresume-theme-berlin-grid: ^0.2.18
+  jsonresume-theme-modern-classic: ^1.1.16
+  oxfmt: ^0.82.0
+  oxlint: ^1.97.0
+  oxlint-tsgolint: ^7.0.2009
+  puppeteer: ^25.19.0
   react: ^19.3.1
   react-dom: ^19.3.1
   resumed: ^7.1.0
-  serve: ^14.2.6
+  serve: ^14.2.8
   shuutils: ^12.0.0
-  turbo: ^2.11.10
+  turbo: ^2.11.14
   typescript: ^7.0.2
-  vitest: ^5.0.5
+  vitest: ^5.1.2

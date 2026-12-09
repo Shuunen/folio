@@ -58,7 +58,7 @@ Exit code is 0 when every file is valid, 1 otherwise.
 
 /**
  * Parse the command line arguments
- * @param args the raw arguments, without the node & script paths
+ * @param args - the raw arguments, without the node & script paths
  * @returns the parsed options and the remaining file patterns
  */
 export function parseArgs(args: string[]) {
@@ -75,7 +75,7 @@ export function parseArgs(args: string[]) {
 
 /**
  * Expand the given patterns into a sorted list of unique absolute file paths
- * @param patterns the file paths or globs given on the command line
+ * @param patterns - the file paths or globs given on the command line
  * @returns the matching file paths
  */
 export function expandPatterns(patterns: string[]) {
@@ -86,7 +86,7 @@ export function expandPatterns(patterns: string[]) {
 
 /**
  * Turn an Ajv error into a readable one liner
- * @param error the Ajv error object
+ * @param error - the Ajv error object
  * @returns the human readable message
  */
 export function formatError(error: ErrorObject) {
@@ -99,7 +99,7 @@ export function formatError(error: ErrorObject) {
 /**
  * Check the things the official schema does not enforce, it has no required field at all
  * so an empty object or any random json file would be a valid JSON Resume for it
- * @param content the parsed file content
+ * @param content - the parsed file content
  * @returns the additional error messages
  */
 export function essentialErrors(content: unknown) {
@@ -157,9 +157,9 @@ const typographyRules: TypographyRule[] = [
 
 /**
  * Collect every prose string of the resume, keeping track of where it lives
- * @param value the current node, of any shape
- * @param field the dotted path of the current node, empty for the resume root
- * @param key the object key the current node hangs from, array items inherit the one of their array
+ * @param value - the current node, of any shape
+ * @param field - the dotted path of the current node, empty for the resume root
+ * @param key - the object key the current node hangs from, array items inherit the one of their array
  * @returns the text leaves found below the given node
  */
 function collectTexts(value: unknown, field: string, key: string): TextLeaf[] {
@@ -173,8 +173,8 @@ function collectTexts(value: unknown, field: string, key: string): TextLeaf[] {
 
 /**
  * Quote the offending part of a text, with a bit of context around it, so the error is easy to act on
- * @param text the blanked prose the rule matched in
- * @param match the regexp match
+ * @param text - the blanked prose the rule matched in
+ * @param match - the regexp match
  * @returns the excerpt, ellipsed when it does not start or end the text
  */
 function excerptAround(text: string, match: RegExpExecArray) {
@@ -185,7 +185,7 @@ function excerptAround(text: string, match: RegExpExecArray) {
 
 /**
  * Check the typography of every prose string, the schema does not care about it but a resume is a printed document
- * @param content the parsed file content
+ * @param content - the parsed file content
  * @returns the typography error messages
  */
 export function typographyErrors(content: unknown) {
@@ -208,8 +208,8 @@ export function typographyErrors(content: unknown) {
 
 /**
  * Validate a single file against the JSON Resume schema
- * @param file the absolute file path
- * @param validate the compiled Ajv validate function
+ * @param file - the absolute file path
+ * @param validate - the compiled Ajv validate function
  * @returns the file report
  */
 export async function validateFile(file: string, validate: ValidateFunction) {
@@ -228,8 +228,8 @@ export async function validateFile(file: string, validate: ValidateFunction) {
 
 /**
  * Print the human readable report
- * @param reports the file reports
- * @param options the output options
+ * @param reports - the file reports
+ * @param options - the output options
  */
 export function printReports(reports: FileReport[], options: { hasColor: boolean; isQuiet: boolean }) {
   const paint = (color: keyof typeof colors, text: string) => (options.hasColor ? `${colors[color]}${text}${colors.reset}` : text)
@@ -249,7 +249,7 @@ export function printReports(reports: FileReport[], options: { hasColor: boolean
 
 /**
  * Read, validate & report the given files
- * @param args the raw arguments, without the node & script paths
+ * @param args - the raw arguments, without the node & script paths
  * @returns the process exit code
  */
 export async function start(args: string[]) {

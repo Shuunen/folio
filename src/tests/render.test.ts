@@ -179,8 +179,8 @@ describe(escapeHtml, () => {
 
 /**
  * Write a resume file in a fresh temporary folder
- * @param name the file name
- * @param content the resume content
+ * @param name - the file name
+ * @param content - the resume content
  * @returns the written file path
  */
 async function writeResume(name: string, content: unknown) {

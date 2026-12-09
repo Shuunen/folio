@@ -3,7 +3,7 @@ import theme, { buildKeywordsRegex, emphasize, parseKeywords, render } from '../
 
 /**
  * Strip the inlined stylesheet so an assertion cannot match a css class name instead of the markup
- * @param html the rendered page
+ * @param html - the rendered page
  * @returns the page without its style block
  */
 function body(html: string) {
@@ -443,7 +443,7 @@ describe('formatDate seven character guard', () => {
 
 /**
  * Read the lang attribute of the html a resume renders to
- * @param resume the resume to render
+ * @param resume - the resume to render
  * @returns the lang attribute value, undefined when the html has none
  */
 const langOf = (resume: object) => (/<html lang="(?<lang>\w+)">/u.exec(render(resume)) ?? []).at(1)
@@ -524,7 +524,7 @@ describe('empty entries', () => {
 
 /**
  * Render a single work entry with the given highlights
- * @param highlights the `work[0].highlights` array
+ * @param highlights - the `work[0].highlights` array
  * @returns the rendered body, without its stylesheet
  */
 function renderHighlights(highlights: string[]) {
@@ -610,7 +610,7 @@ describe('environment highlights', () => {
 
 /**
  * Render a single work entry with the given highlight
- * @param highlight the `work[0].highlights[0]` value
+ * @param highlight - the `work[0].highlights[0]` value
  * @returns the rendered body, without its stylesheet
  */
 function renderHighlight(highlight: string) {
@@ -684,7 +684,7 @@ describe('urls in free texts', () => {
 
 /**
  * Render a single work entry with the given highlight
- * @param highlight the `work[0].highlights[0]` value
+ * @param highlight - the `work[0].highlights[0]` value
  * @returns the rendered body, without its stylesheet
  */
 function renderKeywordHighlight(highlight: string) {
