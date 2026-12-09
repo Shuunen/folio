@@ -211,8 +211,8 @@ catalogs:
       specifier: ^1.1.16
       version: 1.1.16
     knip:
-      specifier: ~6.53.0
-      version: 6.53.0
+      specifier: ~6.54.0
+      version: 6.54.0
     oxfmt:
       specifier: ^0.82.0
       version: 0.82.0
@@ -223,8 +223,8 @@ catalogs:
       specifier: ^7.0.2009
       version: 7.0.2009
     puppeteer:
-      specifier: ^25.19.0
-      version: 25.19.0
+      specifier: ^26.0.0
+      version: 26.0.0
     react:
       specifier: ^19.3.1
       version: 19.3.1
@@ -292,7 +292,7 @@ importers:
         version: 1.1.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       knip:
         specifier: 'catalog:'
-        version: 6.53.0
+        version: 6.54.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.82.0
@@ -304,7 +304,7 @@ importers:
         version: 7.0.2009
       puppeteer:
         specifier: 'catalog:'
-        version: 25.19.0
+        version: 26.0.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -316,7 +316,7 @@ importers:
         version: 2.0.0(@types/react@19.3.3)(react@19.3.1)(supports-color@7.2.0)
       resumed:
         specifier: 'catalog:'
-        version: 7.1.0(puppeteer@25.19.0)
+        version: 7.1.0(puppeteer@26.0.0)
       serve:
         specifier: 'catalog:'
         version: 14.2.8(supports-color@7.2.0)
@@ -1156,8 +1156,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@puppeteer/browsers@3.3.0':
-    resolution: {integrity: sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g==}
+  '@puppeteer/browsers@3.3.1':
+    resolution: {integrity: sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -1805,8 +1805,8 @@ packages:
     resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
     engines: {node: '>=18'}
 
-  get-tsconfig@4.14.3:
-    resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
+  get-tsconfig@4.14.6:
+    resolution: {integrity: sha512-rAoS+bjL3OtXp9TsB5FQZc3qPh01/82Ymqn1/VQUvtp5f+rKIfxyKLm9ZcT5/lj5j1VAndqJUzMdxjjXe7GC+A==}
 
   globster@1.0.1:
     resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
@@ -1890,8 +1890,8 @@ packages:
   jsonschema@1.5.0:
     resolution: {integrity: sha512-K+A9hhqbn0f3pJX17Q/7H6yQfD/5OXgdrR5UE12gMXCiN9D5Xq2o5mddV2QEcX/bjla99ASsAAQUyMCCRWAEhw==}
 
-  knip@6.53.0:
-    resolution: {integrity: sha512-wCShzCQnYAH6Xdpbv8KZfMxTla4E3MbsUUrAPQ7uRuA8FOSklbj6REjfuyrBwNM19W3MxuEh8WiIQZ4Jl2sylg==}
+  knip@6.54.0:
+    resolution: {integrity: sha512-RRTgdAqE2ejZCX/6MnYhL6Id/orW4ZFPawukRbO6NKcuTyxBWnw2t8JOX2PfIhf+N2cBOGlMmochxVLJl1GMlg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -2226,12 +2226,12 @@ packages:
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
 
-  puppeteer-core@25.19.0:
-    resolution: {integrity: sha512-F4pw8kpSczJS3TCHBw7/qskDxv4cMj09oOv7BwhHGYOerxLF1Sk2t4tpWlLvy6Vx/mM6TuqkDj4j0j3PRN1FiA==}
+  puppeteer-core@26.0.0:
+    resolution: {integrity: sha512-GNnGKv4g7uXepoXMsQGt8ghgongs9MKF/lzN5RDlbpEY0IOY9G46NfHZmw1IcEUyB9ufeAZh+PZ6NdvJkHzvBQ==}
     engines: {node: '>=22.12.0'}
 
-  puppeteer@25.19.0:
-    resolution: {integrity: sha512-38yJg6bAi6TOfQr/UTKllIVfm5zMWxBzURETCF3mzSylKQr9yUMyLz7YMl2yJCgfkJfhRl+j0qeKtm++X4J68w==}
+  puppeteer@26.0.0:
+    resolution: {integrity: sha512-68uLqSYpk1DZ2sSjmlrmnPIACEbyRYSyuKOhl0pCFXcR49wZ5YzaAHBdBnUMwOGj4JBQZcuzWg0+Xz9MLy5F0w==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -3153,7 +3153,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.97.0':
     optional: true
 
-  '@puppeteer/browsers@3.3.0':
+  '@puppeteer/browsers@3.3.1':
     dependencies:
       modern-tar: 0.8.7
       yargs: 18.2.1
@@ -3647,7 +3647,7 @@ snapshots:
 
   get-east-asian-width@1.7.0: {}
 
-  get-tsconfig@4.14.3:
+  get-tsconfig@4.14.6:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
@@ -3736,10 +3736,10 @@ snapshots:
 
   jsonschema@1.5.0: {}
 
-  knip@6.53.0:
+  knip@6.54.0:
     dependencies:
       formatly: 0.12.3
-      get-tsconfig: 4.14.3
+      get-tsconfig: 4.14.6
       globster: 1.0.1
       jiti: 2.7.0
       oxc-parser: 0.161.0
@@ -4226,9 +4226,9 @@ snapshots:
 
   property-information@7.2.0: {}
 
-  puppeteer-core@25.19.0:
+  puppeteer-core@26.0.0:
     dependencies:
-      '@puppeteer/browsers': 3.3.0
+      '@puppeteer/browsers': 3.3.1
       chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
       devtools-protocol: 0.0.1724436
       typed-query-selector: 2.12.4
@@ -4240,13 +4240,13 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  puppeteer@25.19.0:
+  puppeteer@26.0.0:
     dependencies:
-      '@puppeteer/browsers': 3.3.0
+      '@puppeteer/browsers': 3.3.1
       chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
       devtools-protocol: 0.0.1724436
       lilconfig: 3.1.5
-      puppeteer-core: 25.19.0
+      puppeteer-core: 26.0.0
       typed-query-selector: 2.12.4
     transitivePeerDependencies:
       - bufferutil
@@ -4340,13 +4340,13 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  resumed@7.1.0(puppeteer@25.19.0):
+  resumed@7.1.0(puppeteer@26.0.0):
     dependencies:
       '@jsonresume/schema': 1.11.0
       sade: 1.8.1
       strip-json-comments: 5.1.0
     optionalDependencies:
-      puppeteer: 25.19.0
+      puppeteer: 26.0.0
 
   rolldown@1.4.0:
     dependencies:
