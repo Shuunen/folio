@@ -12,9 +12,9 @@ const escapeChar = String.fromCodePoint(27)
 /**
  * Run one of the cli scripts and capture its exit code, these tests guard the main guard :
  * the scripts export their helpers for the unit tests, they must still run as real clis
- * @param script the script path, relative to the repo root
- * @param args the command line arguments
- * @param runner the runtime executing the script
+ * @param script - the script path, relative to the repo root
+ * @param args - the command line arguments
+ * @param runner - the runtime executing the script
  * @returns the exit code and both output streams
  */
 async function runCli(script: string, args: string[], runner = 'bun') {
@@ -29,7 +29,7 @@ async function runCli(script: string, args: string[], runner = 'bun') {
 
 /**
  * Write a resume file in a fresh temporary folder
- * @param content the resume content, a string is written as is so invalid json can be tested
+ * @param content - the resume content, a string is written as is so invalid json can be tested
  * @returns the written file path
  */
 async function writeResume(content: unknown) {

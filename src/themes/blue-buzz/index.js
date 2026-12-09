@@ -79,7 +79,7 @@ const wordings = {
 
 /**
  * Escape the text coming from the resume so it cannot break the produced html
- * @param {unknown} value the value to escape, non string ones are dropped
+ * @param {unknown} value - the value to escape, non string ones are dropped
  * @returns {string} the escaped text
  */
 function esc(value) {
@@ -89,7 +89,7 @@ function esc(value) {
 
 /**
  * Read the keywords file, one keyword per line, blank lines & `#` comments are skipped
- * @param {string} content the raw file content
+ * @param {string} content - the raw file content
  * @returns {string[]} the keywords, longest first so "Amundi WeSave" wins over "Amundi"
  */
 export function parseKeywords(content) {
@@ -102,7 +102,7 @@ export function parseKeywords(content) {
 
 /**
  * Build the regex matching any of the keywords, they are compared against already escaped html
- * @param {string[]} keywords the keywords to look for
+ * @param {string[]} keywords - the keywords to look for
  * @returns {RegExp | undefined} the regex, undefined when there is no keyword to look for
  */
 export function buildKeywordsRegex(keywords) {
@@ -120,8 +120,8 @@ const noEmphasis = undefined
 
 /**
  * Wrap the known keywords in a bold span, the input & the keywords are both html escaped
- * @param {string} html the already escaped text
- * @param {RegExp | undefined} regex the keywords regex, undefined when there is no keyword to look for
+ * @param {string} html - the already escaped text
+ * @param {RegExp | undefined} regex - the keywords regex, undefined when there is no keyword to look for
  * @returns {string} the text with its keywords emphasized
  */
 export function emphasize(html, regex) {
@@ -131,7 +131,7 @@ export function emphasize(html, regex) {
 
 /**
  * Shorten a url for display, the protocol and the leading www are noise on a printed resume
- * @param {string} url the url to shorten
+ * @param {string} url - the url to shorten
  * @returns {string} the display label
  */
 function shortUrl(url) {
@@ -140,7 +140,7 @@ function shortUrl(url) {
 
 /**
  * Reduce a url to its bare domain, a full path is unreadable in the middle of a sentence
- * @param {string} url the url to reduce
+ * @param {string} url - the url to reduce
  * @returns {string} the domain, without the protocol nor the leading www
  */
 function domainOf(url) {
@@ -149,8 +149,8 @@ function domainOf(url) {
 
 /**
  * Escape a free text and turn the urls it contains into links, like "see https://acme.com for more"
- * @param {string} value the text to escape
- * @param {RegExp | undefined} regex the keywords to emphasize, undefined to leave the text as it is
+ * @param {string} value - the text to escape
+ * @param {RegExp | undefined} regex - the keywords to emphasize, undefined to leave the text as it is
  * @returns {string} the escaped html, urls wrapped in anchors
  */
 function escLinks(value, regex) {
@@ -167,7 +167,7 @@ function escLinks(value, regex) {
 
 /**
  * Tell if the given value is a non empty array
- * @param {unknown} value the value to check
+ * @param {unknown} value - the value to check
  * @returns {boolean} true when there is something to render
  */
 function isFilled(value) {
@@ -176,7 +176,7 @@ function isFilled(value) {
 
 /**
  * Guess the resume language, `meta.canonical` points to en.json or fr.json on this folio
- * @param {Record<string, any>} resume the parsed JSON Resume object
+ * @param {Record<string, any>} resume - the parsed JSON Resume object
  * @returns {'en' | 'fr'} the language to use for the section titles
  */
 function detectLang(resume) {
@@ -191,8 +191,8 @@ function detectLang(resume) {
 
 /**
  * Format a JSON Resume date, they are ISO like "2025-03-01" but can also be a lone year
- * @param {unknown} date the raw date
- * @param {string} lang the resume language
+ * @param {unknown} date - the raw date
+ * @param {string} lang - the resume language
  * @returns {string} the human readable month & year, empty when unparsable
  */
 function formatDate(date, lang) {
@@ -205,9 +205,9 @@ function formatDate(date, lang) {
 
 /**
  * Format the "from → to" range shown under each experience or diploma
- * @param {unknown} start the start date
- * @param {unknown} end the end date, missing means the entry is still ongoing
- * @param {string} lang the resume language
+ * @param {unknown} start - the start date
+ * @param {unknown} end - the end date, missing means the entry is still ongoing
+ * @param {string} lang - the resume language
  * @returns {string} the formatted range, empty when there is no start date
  */
 function formatRange(start, end, lang) {
@@ -219,8 +219,8 @@ function formatRange(start, end, lang) {
 
 /**
  * Compute the age shown in the header, DoYouBuzz displays it next to the contact infos
- * @param {unknown} birthDate the `basics.birthDate` value
- * @param {string} lang the resume language
+ * @param {unknown} birthDate - the `basics.birthDate` value
+ * @param {string} lang - the resume language
  * @returns {string} the age line, empty when there is no birth date
  */
 function formatAge(birthDate, lang) {
@@ -233,7 +233,7 @@ function formatAge(birthDate, lang) {
 
 /**
  * Join the parts of a subtitle line, they are dot separated by the css
- * @param {unknown[]} parts the subtitle parts, empty ones are dropped
+ * @param {unknown[]} parts - the subtitle parts, empty ones are dropped
  * @returns {string} the subtitle html, empty when no part survived
  */
 function subtitle(parts) {
@@ -243,8 +243,8 @@ function subtitle(parts) {
 
 /**
  * Render a bullet list, used for highlights, courses & mission details
- * @param {unknown} items the list entries
- * @param {RegExp | undefined} regex the keywords to emphasize, undefined to leave the entries as they are
+ * @param {unknown} items - the list entries
+ * @param {RegExp | undefined} regex - the keywords to emphasize, undefined to leave the entries as they are
  * @returns {string} the list html, empty when there is nothing to list
  */
 function list(items, regex) {
@@ -259,7 +259,7 @@ function list(items, regex) {
 
 /**
  * Split the highlights between the regular bullets and the "Environment: a, b, c" lines
- * @param {unknown} items the `highlights` array
+ * @param {unknown} items - the `highlights` array
  * @returns {{ bullets: unknown[]; environments: string[][] }} the bullets to list and the environment keywords to show as tags
  */
 function splitHighlights(items) {
@@ -283,7 +283,7 @@ function splitHighlights(items) {
 
 /**
  * Render keywords as the blue rounded tags DoYouBuzz uses
- * @param {unknown} keywords the keywords to show
+ * @param {unknown} keywords - the keywords to show
  * @returns {string} the tags html, empty when there is no keyword
  */
 function tags(keywords) {
@@ -293,7 +293,7 @@ function tags(keywords) {
 
 /**
  * Render the highlights of a mission, the bullets first then the environments as tag rows
- * @param {unknown} items the `highlights` array
+ * @param {unknown} items - the `highlights` array
  * @returns {string} the highlights html, empty when there is nothing to show
  */
 function highlights(items) {
@@ -304,8 +304,8 @@ function highlights(items) {
 
 /**
  * Render a free text paragraph
- * @param {unknown} content the text to show
- * @param {string} className the class to put on the paragraph
+ * @param {unknown} content - the text to show
+ * @param {string} className - the class to put on the paragraph
  * @returns {string} the paragraph html, empty when there is no text
  */
 function text(content, className = 'element__text') {
@@ -314,9 +314,9 @@ function text(content, className = 'element__text') {
 
 /**
  * Render a title, linked to its url when the entry has one
- * @param {unknown} titleLabel the entry title
- * @param {unknown} url the optional url to link to
- * @param {unknown} [company] the optional company name, shown in black before the title
+ * @param {unknown} titleLabel - the entry title
+ * @param {unknown} url - the optional url to link to
+ * @param {unknown} [company] - the optional company name, shown in black before the title
  * @returns {string} the title html, empty when there is no title
  */
 function title(titleLabel, url, company) {
@@ -329,9 +329,9 @@ function title(titleLabel, url, company) {
 
 /**
  * Wrap a list of already rendered entries into a titled widget
- * @param {string} name the widget title
- * @param {string[]} entries the rendered entries
- * @param {string} [modifier] an optional bem modifier suffix, like `grid` for the three columns layout
+ * @param {string} name - the widget title
+ * @param {string[]} entries - the rendered entries
+ * @param {string} [modifier] - an optional bem modifier suffix, like `grid` for the three columns layout
  * @returns {string} the widget html, empty when every entry was empty
  */
 function widget(name, entries, modifier) {
@@ -342,8 +342,8 @@ function widget(name, entries, modifier) {
 
 /**
  * Render the company logo DoYouBuzz shows on the right of each experience header
- * @param {unknown} image the entry `image` value, a url or a path relative to the rendered html
- * @param {unknown} name the company name, used as the alternative text
+ * @param {unknown} image - the entry `image` value, a url or a path relative to the rendered html
+ * @param {unknown} name - the company name, used as the alternative text
  * @returns {string} the logo html, empty when the entry has no image
  */
 function logo(image, name) {
@@ -353,8 +353,8 @@ function logo(image, name) {
 
 /**
  * Render the work & volunteer entries, both share the same shape
- * @param {unknown} entries the `work` or `volunteer` array
- * @param {string} lang the resume language
+ * @param {unknown} entries - the `work` or `volunteer` array
+ * @param {string} lang - the resume language
  * @returns {string[]} the rendered entries
  */
 function jobs(entries, lang) {
@@ -368,8 +368,8 @@ function jobs(entries, lang) {
 
 /**
  * Render the education entries
- * @param {unknown} entries the `education` array
- * @param {string} lang the resume language
+ * @param {unknown} entries - the `education` array
+ * @param {string} lang - the resume language
  * @returns {string[]} the rendered entries
  */
 function educations(entries, lang) {
@@ -382,7 +382,7 @@ function educations(entries, lang) {
 
 /**
  * Render the skills, each group lists its keywords, like the leveled bullet list DoYouBuzz shows
- * @param {unknown} entries the `skills` array
+ * @param {unknown} entries - the `skills` array
  * @returns {string[]} the rendered entries
  */
 function skills(entries) {
@@ -392,7 +392,7 @@ function skills(entries) {
 
 /**
  * Render the spoken languages
- * @param {unknown} entries the `languages` array
+ * @param {unknown} entries - the `languages` array
  * @returns {string[]} the rendered entries
  */
 function languages(entries) {
@@ -402,7 +402,7 @@ function languages(entries) {
 
 /**
  * Render the interests, their keywords land in a bullet list like the skills ones
- * @param {unknown} entries the `interests` array
+ * @param {unknown} entries - the `interests` array
  * @returns {string[]} the rendered entries
  */
 function interests(entries) {
@@ -412,8 +412,8 @@ function interests(entries) {
 
 /**
  * Render the certificates
- * @param {unknown} entries the `certificates` array
- * @param {string} lang the resume language
+ * @param {unknown} entries - the `certificates` array
+ * @param {string} lang - the resume language
  * @returns {string[]} the rendered entries
  */
 function certificates(entries, lang) {
@@ -423,8 +423,8 @@ function certificates(entries, lang) {
 
 /**
  * Render the awards
- * @param {unknown} entries the `awards` array
- * @param {string} lang the resume language
+ * @param {unknown} entries - the `awards` array
+ * @param {string} lang - the resume language
  * @returns {string[]} the rendered entries
  */
 function awards(entries, lang) {
@@ -434,8 +434,8 @@ function awards(entries, lang) {
 
 /**
  * Render the publications
- * @param {unknown} entries the `publications` array
- * @param {string} lang the resume language
+ * @param {unknown} entries - the `publications` array
+ * @param {string} lang - the resume language
  * @returns {string[]} the rendered entries
  */
 function publications(entries, lang) {
@@ -445,9 +445,9 @@ function publications(entries, lang) {
 
 /**
  * Render the projects, they are shown as cards followed by an optional note
- * @param {unknown} entries the `projects` array
- * @param {string} lang the resume language
- * @param {string} note the already rendered projects note, empty string when there is none
+ * @param {unknown} entries - the `projects` array
+ * @param {string} lang - the resume language
+ * @param {string} note - the already rendered projects note, empty string when there is none
  * @returns {string[]} the rendered entries
  */
 function projects(entries, lang, note) {
@@ -461,9 +461,9 @@ function projects(entries, lang, note) {
 
 /**
  * Render the note closing a widget, pointing at the profile where the entries all live
- * @param {unknown} profiles the `basics.profiles` array
- * @param {string} network the network to link to, like "LinkedIn" or "GitHub"
- * @param {string} sentence the wording introducing the link
+ * @param {unknown} profiles - the `basics.profiles` array
+ * @param {string} network - the network to link to, like "LinkedIn" or "GitHub"
+ * @param {string} sentence - the wording introducing the link
  * @returns {string} the rendered note, empty string when the resume has no profile on that network
  */
 function profileNote(profiles, network, sentence) {
@@ -475,8 +475,8 @@ function profileNote(profiles, network, sentence) {
 /**
  * Render the references, they are shown as quotes followed by an optional note
  * the note alone is kept when there is no quote, so the reader still knows where to find them
- * @param {unknown} entries the `references` array
- * @param {string} note the already rendered references note, empty string when there is none
+ * @param {unknown} entries - the `references` array
+ * @param {string} note - the already rendered references note, empty string when there is none
  * @returns {string[]} the rendered entries
  */
 function references(entries, note) {
@@ -490,7 +490,7 @@ function references(entries, note) {
 
 /**
  * Render one line of header infos, dot separated, plain text or link depending on the value
- * @param {unknown[]} infos the values to render, empty ones are skipped
+ * @param {unknown[]} infos - the values to render, empty ones are skipped
  * @returns {string} the rendered list, empty string when no info is left
  */
 function headerInfos(infos) {
@@ -501,8 +501,8 @@ function headerInfos(infos) {
 
 /**
  * Render the header : avatar, name, job title and contact infos
- * @param {Record<string, any>} basics the `basics` object
- * @param {string} lang the resume language
+ * @param {Record<string, any>} basics - the `basics` object
+ * @param {string} lang - the resume language
  * @returns {string} the header html
  */
 function header(basics, lang) {
@@ -516,7 +516,7 @@ function header(basics, lang) {
 
 /**
  * Render a JSON Resume object to a standalone html page
- * @param {Record<string, any>} resume the parsed JSON Resume object
+ * @param {Record<string, any>} resume - the parsed JSON Resume object
  * @returns {string} the produced html
  */
 export function render(resume) {

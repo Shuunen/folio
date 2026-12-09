@@ -15,7 +15,7 @@ const defaultPattern = 'data/*JsonResume*.json'
 
 /**
  * Run `resumed validate` on one file
- * @param file the resume file to validate
+ * @param file - the resume file to validate
  * @returns true when resumed validated the file
  */
 export function validateFile(file: string) {
@@ -24,8 +24,8 @@ export function validateFile(file: string) {
 
 /**
  * Validate every file matching a glob, stopping at the first invalid one
- * @param pattern the glob of the resume files to validate
- * @param validate the function validating one file
+ * @param pattern - the glob of the resume files to validate
+ * @param validate - the function validating one file
  * @returns the process exit code, 0 on success
  */
 export function validateAll(pattern = defaultPattern, validate = validateFile) {
