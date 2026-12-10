@@ -3,9 +3,11 @@ allowBuilds:
   esbuild: true
   puppeteer: true
 
+# css-what below 8.1.0 (via astro > svgo) has known vulnerabilities, remove when svgo ships a version that depends on 8.1.0 or later
 # serve pins compression 1.8.1 which has a known denial of service, remove when serve ships 1.8.2 or later
 overrides:
   compression: ^1.8.2
+  css-what: ^8.1.0
 
 packages:
   - src/themes/*
@@ -19,9 +21,9 @@ catalog:
   '@vitest/coverage-v8': ^5.1.2
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
-  astro: ^7.2.9
+  astro: ^7.4.14
   bun: ^1.4.5
-  knip: ~6.53.0
+  knip: ~6.54.0
   jsonresume-theme-berlin-grid: ^0.2.18
   jsonresume-theme-modern-classic: ^1.1.16
   oxfmt: ^0.82.0
@@ -39,4 +41,3 @@ catalog:
 
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.3.8'
-  - astro@7.2.9
