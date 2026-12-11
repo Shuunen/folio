@@ -6,7 +6,7 @@
 
 1. Lire « Où on en est » et « Questions en attente ».
 2. Répondre aux questions une par une. Format des pondérations : **le chiffre répondu est le poids** (3 = essentiel, 2 = utile mais pas décisif, 1 = peu important, 0 = je m'en fiche). Une erreur de lecture sur ce format a faussé deux poids pendant la session 1, corrigés ci-dessous.
-3. **Nettoyer les ressources de test Netlify** quand le spike est fini (liste dans « Nettoyage à faire »).
+3. Les ressources de test Netlify ont déjà été supprimées (voir « Nettoyage »). Un nouveau test de sous-domaines demanderait de les recréer.
 4. Node : la session de Claude Code doit être relancée depuis un terminal ouvert après la réinstallation de Node, sinon son PATH est périmé (voir « Environnement »).
 
 ## Objectif
@@ -306,14 +306,14 @@ Pas encore testé :
 - les limites du plan Starter (nombre de sites, minutes de build) ;
 - la migration des données locales quand l'adresse d'une app change (voir D6).
 
-### Nettoyage à faire
+### Nettoyage (fait le 2026-12-11)
 
-Aucun outil de la session ne supprime un site Netlify : à faire dans l'interface Netlify, ou en demandant à Claude de piloter Chrome.
+Les ressources de test ont été supprimées via l'interface Netlify (aucun outil de la session ne supprime un site Netlify, la suppression s'est faite en pilotant Chrome) :
 
-- Supprimer les 4 sites Netlify de test (équipe `shuunen`) : `folio-spike-app-a`, `folio-spike-app-b`, `folio-spike-app-c`, `folio-spike-portfolio`.
-- Supprimer les 4 enregistrements DNS créés automatiquement dans la zone `romain.cloud` : `test`, `test-a`, `test-b`, `test-c`. Les supprimer en retirant le domaine de chaque site, puis vérifier dans la zone DNS de `romain.cloud` qu'il n'en reste pas.
-- Ne pas toucher à la racine `romain.cloud` ni au site `humacode`.
-- Les sources des mini-apps sont dans le dossier temporaire de la session de Claude Code (non durable) : sans importance, elles se recréent en quelques lignes.
+- Les 4 sites Netlify de test (équipe `shuunen`) : `folio-spike-app-a`, `folio-spike-app-b`, `folio-spike-app-c`, `folio-spike-portfolio`. Vérifié : plus aucun projet `folio-spike*` dans le compte, et les adresses `*.netlify.app` répondent 404.
+- Les 4 enregistrements DNS `test`, `test-a`, `test-b`, `test-c` ont disparu de la zone `romain.cloud` avec les sites (aucune suppression manuelle n'a été nécessaire). La zone est revenue à son état d'origine : `couchdb`, `nomad`, `omv`, la racine et `www`. Les 4 sous-domaines ne résolvent plus.
+- La racine `romain.cloud` et le site `humacode` n'ont pas été touchés, la racine répond toujours 200.
+- Les sources des mini-apps étaient dans le dossier temporaire de la session de Claude Code (non durable) : elles se recréent en quelques lignes si un nouveau test est nécessaire.
 
 ## Environnement
 
