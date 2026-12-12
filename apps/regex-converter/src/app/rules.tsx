@@ -1,9 +1,5 @@
+import { Button, Card, cn, Input, Switch } from '@shuunen/ui'
 import { DeleteIcon, PlusCircleIcon } from 'lucide-react'
-import { Button } from '../components/button'
-import { Card } from '../components/card'
-import { Input } from '../components/input'
-import { Switch } from '../components/switch'
-import { cn } from '../utils/cn'
 import type { Rule } from './types'
 
 export function RuleLine({ rule, onChange, onRemove }: { rule: Rule; onChange: (key: keyof Rule, value: string | boolean) => void; onRemove: () => void }) {

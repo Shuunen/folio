@@ -1,4 +1,4 @@
-import { IconOwl } from '../components/icon-owl'
+import { IconOwl } from '@shuunen/ui'
 import { Converter } from './converter'
 import { TypewriterEffectSmooth } from './typewriter-effect'
 

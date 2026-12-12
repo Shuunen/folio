@@ -20,6 +20,7 @@ packages:
 # single source of truth for dependency versions, every package.json references
 # them with "catalog:" so the whole workspace upgrades in one place
 catalog:
+  '@base-ui/react': ^1.9.0
   '@jsonresume/jsonresume-theme-tokyo-modernist': ^1.0.12
   '@jsonresume/schema': ^1.11.0
   '@tailwindcss/vite': ^4.3.5
@@ -48,7 +49,6 @@ catalog:
   oxlint: ^1.97.0
   oxlint-tsgolint: ^7.0.2009
   puppeteer: ^25.19.0
-  radix-ui: ^1.8.4
   react: ^19.3.1
   react-dom: ^19.3.1
   resumed: ^7.1.0

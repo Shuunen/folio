@@ -93,6 +93,17 @@
   ],
   "plugins": ["import", "jsdoc", "oxc", "promise", "react", "react-perf", "typescript", "unicorn", "vitest"],
   "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@base-ui/**", "@radix-ui/**", "radix-ui", "class-variance-authority", "clsx", "tailwind-merge"],
+            "message": "Apps import UI building blocks from @shuunen/ui only, a component used by one app only can live in that app but must be built from @shuunen/ui."
+          }
+        ]
+      }
+    ],
     "array-type": "off",
     "capitalized-comments": "off",
     "consistent-indexed-object-style": "off",
