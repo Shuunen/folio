@@ -1,20 +1,7 @@
 {
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "lib": ["ES2023"],
-    "module": "esnext",
-    "moduleDetection": "force",
-    "moduleResolution": "bundler",
-    "noEmit": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "skipLibCheck": true,
-    "target": "es2023",
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "types": ["node", "vitest/globals", "vitest/importMeta", "vitest"],
-    "verbatimModuleSyntax": true
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["vite.config.ts", "src/plugins", "src/bin"]
+  "extends": "@shuunen/config/tsconfig.node.json",
+  "include": ["vite.config.ts", "src/bin"]
 }

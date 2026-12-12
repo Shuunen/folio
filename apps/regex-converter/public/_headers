@@ -6,3 +6,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
 /sw.js
   Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
