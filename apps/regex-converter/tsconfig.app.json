@@ -1,23 +1,7 @@
 {
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "jsx": "react-jsx",
-    "lib": ["ES2023", "DOM"],
-    "module": "esnext",
-    "moduleDetection": "force",
-    "moduleResolution": "bundler",
-    "noEmit": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "target": "es2023",
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-    "types": ["vitest/globals", "vitest/importMeta", "vite/client", "vite-plugin-pwa/client", "node", "vitest"],
-    "verbatimModuleSyntax": true
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
   },
-  "exclude": ["node_modules", "src/plugins", "src/bin"],
+  "extends": "@shuunen/config/tsconfig.app.json",
   "include": ["src"]
 }
