@@ -10,6 +10,7 @@
     "suspicious": "warn"
   },
   "globals": {
+    "Astro": "readonly",
     "atob": "readonly",
     "Audio": "readonly",
     "AudioContext": "readonly",

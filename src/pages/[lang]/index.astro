@@ -1,0 +1,102 @@
+---
+import { apps, cvFiles, formatDate, labels, otherProjects, resumes } from '../../site/content.ts'
+import { languages, type Language } from '../../site/language.ts'
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }))
+}
+
+const lang = Astro.params.lang as Language
+const text = labels[lang]
+const resume = resumes[lang]
+const otherLang = lang === 'en' ? 'fr' : 'en'
+const links = [...(resume.basics.profiles ?? []).map(profile => ({ label: profile.network, url: profile.url })), ...(resume.basics.email === undefined ? [] : [{ label: 'Email', url: `mailto:${resume.basics.email}` }])]
+const resumeProjects = (resume.projects ?? []).filter(project => project.url !== undefined)
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/`} />
+    <title>{resume.basics.name}</title>
+    <meta name="description" content={resume.basics.label} />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p><a href={`/${otherLang}/`} hreflang={otherLang}>{otherLang.toUpperCase()}</a></p>
+        <h1>{resume.basics.name}</h1>
+        <p>{resume.basics.label}</p>
+        <p>{resume.basics.summary}</p>
+        <p>
+          <a href={cvFiles[lang].html}>{text.cv}</a> · <a href={cvFiles[lang].pdf}>{text.cvPdf}</a>
+        </p>
+      </header>
+
+      <section id="experience">
+        <h2>{text.experience}</h2>
+        <ul>
+          {
+            (resume.work ?? []).map(entry => (
+              <li>
+                <strong>{entry.position}</strong> · {entry.name} · {formatDate(entry.startDate, text.present)} – {formatDate(entry.endDate, text.present)}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2>{text.education}</h2>
+        <ul>
+          {
+            (resume.education ?? []).map(entry => (
+              <li>
+                <strong>{entry.studyType}</strong> · {entry.institution} · {formatDate(entry.startDate, text.present)} – {formatDate(entry.endDate, text.present)}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="apps">
+        <h2>{text.apps}</h2>
+        <ul>
+          {
+            apps.map(app => (
+              <li>
+                <a href={app.url}>{app.name}</a> · {app.description[lang]}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>{text.projects}</h2>
+        <ul>
+          {
+            resumeProjects.map(project => (
+              <li>
+                <a href={project.url}>{project.name}</a> · {project.description}
+              </li>
+            ))
+          }
+        </ul>
+        <h3>{text.otherProjects}</h3>
+        <ul>
+          {otherProjects.map(project => <li><a href={project.url}>{project.name}</a></li>)}
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>{text.contact}</h2>
+        <ul>
+          {links.map(link => <li><a href={link.url}>{link.label}</a></li>)}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

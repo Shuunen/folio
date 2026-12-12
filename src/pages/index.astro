@@ -1,17 +1,20 @@
 ---
-
+// the root only sends the visitor to the page of their language, english when unknown
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="refresh" content="1;url=/en/" />
+    <title>Romain Racamier-Lafon</title>
+    <script>
+      import { redirectToLanguage } from '../site/language.ts'
+
+      await Promise.resolve(redirectToLanguage(navigator, globalThis.location))
+    </script>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/fr/">Français</a></p>
+  </body>
 </html>
