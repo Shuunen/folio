@@ -39,7 +39,10 @@ export const projects: readonly Project[] = [
     description: { en: 'A color sort puzzle game.', fr: 'Un puzzle de tri de couleurs.' },
     name: 'jozzo',
     palette: { accent: '#fbbf24', bg: '#1a1a22', glow: '#a855f7' },
-    shots: [{ image: '/projects/jozzo.gif', shape: 'laptop' }],
+    shots: [
+      { image: '/projects/jozzo.gif', shape: 'laptop' },
+      { image: '/projects/jozzo-mobile.jpg', label: 'mobile', shape: 'phone', surface: '#f3f3f3' },
+    ],
     since: '2023-09',
   },
   {
