@@ -94,7 +94,7 @@ Légende des notes : 🟢 très bon · 🟡 correct · 🟠 faible · 🔴 mauva
 Conséquences et points à traiter, tous non testés :
 
 - **Fréquence : quotidienne** (décidé le 2026-12-12), repli sur l'hebdomadaire si elle pose problème.
-- **Historique conservé (confirmé par Romain le 2026-12-12).** Les dépôts d'origine gardent leur historique et le miroir doit avancer sans l'écraser : l'import se fait avec l'historique (`git subtree add`, ou réécriture avec `git filter-repo` puis fusion). Un `git subtree add` simple garde les anciens commits sous leurs chemins d'origine, donc `git log apps/<nom>/...` ne les montre pas : à tester sur regex-converter avant de choisir la méthode, ainsi que le raccord du premier push du miroir.
+- **Historique conservé (confirmé par Romain le 2026-12-12).** Les dépôts d'origine gardent leur historique et le miroir doit avancer sans l'écraser : import avec `git subtree add` (méthode testée, voir plus bas). Dans folio, `git log` d'un dossier ne remonte pas avant l'import ; `git log --follow` et `git blame` d'un fichier, si.
 - **Jeton.** Le workflow a besoin d'un jeton avec droit d'écriture sur les 11 dépôts, stocké dans les secrets de folio : jeton fin limité à ces dépôts (expiration au plus après un an, donc renouvellement à prévoir) ou clés de déploiement par dépôt.
 - **Décision de pousser, sans mémoire d'un jour à l'autre.** Chaque exécution repart de zéro : elle compare le contenu de `apps/<nom>/` avec celui du dépôt d'origine et ne fait rien s'il est identique. Mesurer la durée d'un `git subtree split` avec `--onto`.
 - **Jamais de push forcé.** Si le dépôt d'origine a reçu un commit direct, le script échoue et le signale (notification GitHub).
@@ -103,6 +103,23 @@ Conséquences et points à traiter, tous non testés :
 - Un workflow planifié est désactivé après 60 jours sans activité du dépôt (dépôts publics, à vérifier) : prévoir de le savoir.
 
 Le script est écrit pour pouvoir aussi tourner sur la machine de Romain en test à blanc.
+
+**Test de la méthode d'import sur regex-converter (2026-12-12).** Deux méthodes essayées sur des copies locales (le dépôt regex-converter cloné, une copie de folio, des dépôts « miroir » nus locaux à la place de GitHub) : **A** `git subtree add` (historique joint tel quel) et **B** réécriture de l'historique pour placer les fichiers sous `apps/regex-converter/`, puis fusion. regex-converter compte 328 commits sur `master`, dont 60 portent une signature.
+
+| Mesure                                                   | A : `git subtree add`                                                                   | B : réécriture, puis fusion                                          |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Import                                                   | 2 s                                                                                     | 2 min 30 (réécriture) puis 0,2 s (fusion)                            |
+| `git log -- apps/regex-converter`                        | 2 commits (l'ajout et mon changement) : l'historique d'avant n'apparaît pas             | 328 commits, comme dans le dépôt d'origine                           |
+| `git log -- apps/regex-converter/package.json`           | 1 commit (original : 202)                                                               | 202                                                                  |
+| `git log --follow` et `git blame` d'un fichier           | Fonctionnent : retrouvent les anciens commits (2 pour `src/main.tsx`, comme l'original) | Fonctionnent, avec les nouvelles empreintes                          |
+| Empreintes des commits d'origine                         | **Conservées**                                                                          | Changées (la signature est perdue, 60 commits)                       |
+| `git subtree split` après un changement                  | 1,5 s ; recrée un commit au-dessus de l'ancien `7ee0f56`                                | 2 min 25 : recrée tous les commits, sans leur signature              |
+| Push du résultat vers le dépôt d'origine, **sans force** | **Accepté** (avance de `7ee0f56` à `853f559`)                                           | **Refusé** (l'historique recréé n'est plus celui du dépôt d'origine) |
+| Un second `split` sans changement                        | Même résultat, 1,5 s                                                                    | non mesuré                                                           |
+
+Constat : **A correspond au miroir à sens unique sans push forcé décidé plus haut** ; B donne un meilleur historique dans folio (`git log` d'un dossier complet) mais obligerait à forcer le push du miroir une fois, avec les commits signés remplacés par des commits non signés et de nouvelles empreintes sur GitHub, et un `split` de plus de deux minutes à chaque changement. Les fichiers de la racine du dépôt d'origine (`.github`, `renovate.json`, `README.md`, etc.) sont bien restitués à la racine du miroir.
+
+Limites : un seul dépôt testé ; dépôts nus locaux, pas GitHub (protections de branche, branche par défaut non testées ; la branche de regex-converter est `master`) ; `git-filter-repo` n'est pas installé, j'ai utilisé `git filter-branch` pour B (plus lent ; la perte des signatures vaut pour les deux, à ma connaissance, non testée avec `filter-repo`) ; durées mesurées sur cette machine ; je n'ai pas testé `--onto` ni `--rejoin` pour accélérer B. À gérer après l'import avec A : les fichiers de racine de l'ancien dépôt (`pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json`, CI) entrent dans `apps/regex-converter/` et gêneraient le workspace de folio ; les supprimer les retire aussi du miroir au prochain envoi (le miroir ne se construit de toute façon pas seul, et sans `.github` sa CI disparaît, ce qui est voulu).
 
 #### Options étudiées
 
@@ -666,7 +683,7 @@ Ses six composants (Button, Card, Input, Switch, Textarea, IconOwl) sont tous g�
 2. **Thème, étape 1 : décidée le 2026-12-12.** Le thème de base de `packages/ui` expose les couleurs, le rayon, la largeur de bordure et le décalage d'ombre, avec des valeurs par défaut neutres. Chaque app hérite du thème de base et n'écrase que ce qui change (parfois deux couleurs seulement). Ajouter une variable à la base ne demande rien aux apps ; renommer une variable casse sans message les apps qui l'écrasaient.
 3. **Ordre de migration (question 15) : décidée le 2026-12-12.** Hybride, une app à la fois, en commençant par regex-converter ; voir l'inventaire des composants génériques.
 4. **Construction de chaque app (question 12) : décidée le 2026-12-12.** Un Vite par app, avec un preset partagé dans `packages/config` (React, Tailwind, PWA, alias, en-tête du manifeste). Une app simple comme regex-converter se réduit à un `index.html`, un `main.tsx`, un `vite.config.ts` de quelques lignes et un `netlify.toml` avec son `base`. Pas d'Astro pour les apps : il n'apporte rien à des SPA et ajouterait une seconde chaîne de build.
-5. **D1 : décidée le 2026-12-12.** Workflow de miroir **quotidien** pour commencer ; il passera en hebdomadaire s'il pose problème (trop lourd, trop lent ou tout autre souci). Reste : tester la méthode d'import sur regex-converter (`git subtree add` ou `git filter-repo`).
+5. **D1 : décidée le 2026-12-12.** Workflow de miroir **quotidien** pour commencer ; il passera en hebdomadaire s'il pose problème (trop lourd, trop lent ou tout autre souci). Méthode d'import testée : `git subtree add` (voir D1).
 6. **D6 : décidée le 2026-12-12.** `romain.cloud` et `<app>.romain.cloud`, données migrées par Romain, sites Netlify existants réutilisés et reconnectés à folio, `humacode` écrasable.
 7. **D5 : décidée le 2026-12-12.** Un déploiement Convex par app, proxy d'invest laissé tel quel (outil local), aucune variable de build à unifier (voir D5).
 8. **D7 : décidée le 2026-12-12** (projets hors app web listés dans le portfolio, lien vers leur GitHub d'origine, code non hébergé).
@@ -677,7 +694,7 @@ Ses six composants (Button, Card, Input, Switch, Textarea, IconOwl) sont tous g�
 
 Aucun n'est une question de cadrage ; ils se règlent en travaillant.
 
-- **Import de regex-converter** : choisir et tester la méthode (`git subtree add` ou `git filter-repo` puis fusion), et le raccord du premier push du miroir. Les fichiers de racine de l'ancien dépôt (CI, Renovate, README, licence) atterrissent dans `apps/<nom>/` où ils sont inertes : à trier.
+- **Import de regex-converter** : méthode testée le 2026-12-12, voir D1 : `git subtree add` (méthode A), qui garde les empreintes d'origine et permet un miroir sans push forcé. Reste à faire l'import réel, à nettoyer les fichiers de racine de l'ancien dépôt (lockfile, workspace, turbo, CI) dans `apps/regex-converter/`, et à tester le premier push du miroir sur GitHub.
 - **Déploiement monorepo** : un site Netlify par app depuis folio avec `base`, et reconnexion d'un site existant à un autre dépôt sans perdre ses déploiements (jamais essayé).
 - **Règle d'import** : moyen de la faire respecter (règle de lint, ou contrôle des dépendances déclarées par app), et qui déplace un composant dans `packages/ui` quand une deuxième app l'utilise.
 - **Test visuel du thème** : la page de démonstration de `packages/ui` sert à détecter une casse silencieuse des règles de thème.
