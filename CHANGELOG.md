@@ -4,7 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-### Changed
+## [5.1.0] - 2026-12-12
+
+### Changed in 5.1.0
 
 - Update the dependencies, `puppeteer` stays on 25 because `resumed` does not accept 26 yet
 - Update pnpm to 12.28.0 and Node to 26.15.0
@@ -13,8 +15,15 @@ All notable changes to this project are documented in this file.
 - Rename the icons script to `build:assets` and list the manifest icons with absolute paths
 - Rename the web app manifest to `manifest.webmanifest`, the standard extension
 
-### Added
+### Added in 5.1.0
 
+- Import the `regex-converter` app with its whole git history into `apps/regex-converter`, its dependencies now come from the workspace catalog
+- Add the `@shuunen/config` package, a shared Vite, Vitest, TypeScript and PWA preset for the apps
+- Add the `@shuunen/ui` package, shared shadcn style components built on Base UI with a base theme and a demo page
+- Forbid the apps from importing Base UI, Radix or the class helpers directly, they go through `@shuunen/ui`
+- Add a minimal bilingual portfolio, `/en/` and `/fr/` pages built from the resumes, and a root page that redirects to the browser language
+- Publish the resumes as html and pdf in `public/fr/cv/` and `public/en/cv/`
+- Add the `netlify.toml` files of the portfolio and of `regex-converter`
 - Send a `Content-Security-Policy` header that only runs scripts from the site and from the CDNs the resume themes use
 - Serve a `robots.txt` that lets crawlers index the site
 - App icons (favicon, 64, 192 and 512 pixel icons and a maskable one) listed in the web app manifest, so the app can be installed

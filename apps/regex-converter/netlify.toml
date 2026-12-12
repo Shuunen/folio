@@ -1,0 +1,4 @@
+# Netlify site "regex-converter", set its base directory to apps/regex-converter, dependencies are installed from the workspace root
+[build]
+command = "pnpm build"
+publish = "dist"
