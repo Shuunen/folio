@@ -578,79 +578,6 @@ body {
   }
 }
 
-/* phones */
-.dev-iphI {
-  --h: 396px;
-  --w: 200px;
-}
-
-.dev-iphI::before {
-  background: #0a0a0a;
-  border-radius: 38px;
-  content: '';
-  inset: 0;
-  position: absolute;
-}
-
-.dev-iphI .scr {
-  border-radius: 30px;
-  inset: 8px;
-}
-
-.dev-iphI .scr::after {
-  background: #000;
-  border-radius: 999px;
-  content: '';
-  height: 16px;
-  left: 50%;
-  position: absolute;
-  top: 8px;
-  transform: translateX(-50%);
-  width: 56px;
-}
-
-/* windows */
-.dev-window {
-  --h: 220px;
-  --w: 380px;
-}
-
-.dev-window .scr {
-  background: #fff;
-  inset: 0;
-}
-
-.rt[data-era='e5'] .dev-window .scr {
-  background: rgb(240 248 255 / 88%);
-  border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgb(0 20 60 / 55%);
-}
-
-.rt[data-era='e5'] .dev-window .scr::before {
-  background: linear-gradient(rgb(255 255 255 / 70%), rgb(150 200 235 / 80%));
-  content: '';
-  display: block;
-  height: 30px;
-}
-
-.rt[data-era='e6'] .dev-window .scr {
-  border: 3px solid #0a54d1;
-  border-radius: 8px 8px 0 0;
-  box-shadow: 4px 4px 12px rgb(0 0 0 / 40%);
-}
-
-.rt[data-era='e6'] .dev-window .scr::before {
-  background: linear-gradient(#3a8cf6, #0a54d1);
-  content: '';
-  display: block;
-  height: 26px;
-}
-
-.rt[data-era='e7'] .dev-window .scr {
-  background: #000;
-}
-
 /* mobile: vertical scroll */
 @media (max-width: 760px) {
   .gal {
@@ -676,8 +603,9 @@ body {
     --z: 0.9;
   }
 
-  .dev-window {
-    --z: 0.9;
+  .dev-winXp,
+  .dev-winVista {
+    --z: 0.7;
   }
 
   .dev-minitel {
@@ -861,4 +789,55 @@ body {
 .dev-imacal .scr,
 .dev-imacg5 .scr {
   border-radius: 0.5%;
+}
+
+/* windows: the frame has no text, the title of the window is laid over it */
+.wtitle {
+  font-size: 14px;
+  left: 3%;
+  overflow: hidden;
+  position: absolute;
+  text-overflow: ellipsis;
+  top: 0;
+  white-space: nowrap;
+  width: 70%;
+}
+
+.dev-winXp .wtitle {
+  color: #fff;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-weight: 700;
+  height: 8.2%;
+  line-height: 2.4;
+  text-shadow: 1px 1px 1px rgb(0 0 0 / 60%);
+}
+
+.dev-winVista .wtitle {
+  color: #14304d;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  height: 5.2%;
+  line-height: 1.9;
+  text-shadow: 0 0 8px #fff;
+}
+
+.dev-winXp .scr,
+.dev-winVista .scr {
+  background: #fff;
+  border-radius: 0;
+}
+
+.dev-iphI .scr::after {
+  background: #000;
+  border-radius: 999px;
+  content: '';
+  height: 2.6%;
+  left: 50%;
+  position: absolute;
+  top: 1.8%;
+  transform: translateX(-50%);
+  width: 31%;
+}
+
+.dev-iphI .scr {
+  border-radius: 13.5% / 6.4%;
 }

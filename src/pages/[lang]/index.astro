@@ -78,6 +78,7 @@ const digits = yearDigits(first?.displayYear ?? 0)
                   <div class="stage">
                     <div class={`dev dev-${item.device.name}${item.device.frame === undefined ? '' : ' framed'}`} style={`--w:${item.device.width}px;--h:${item.device.height}px`}>
                       {item.device.frame !== undefined && <img class="frame" src={item.device.frame.src} alt="" />}
+                      {item.kind === 'education' && item.device.name !== 'minitel' && <div class="wtitle">{item.caption}</div>}
                       <div class="scr" style={item.device.frame === undefined ? undefined : `left:${item.device.frame.screen.left}%;top:${item.device.frame.screen.top}%;width:${item.device.frame.screen.width}%;height:${item.device.frame.screen.height}%`}>
                         {item.kind === 'project' && <img src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
                         {item.kind === 'pro' && (

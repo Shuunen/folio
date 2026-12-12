@@ -32,7 +32,7 @@ export const eraNames = {
 } as const satisfies Record<Language, Record<Era, string>>
 
 /** the devices, the ones with a frame are real mockups, the others are drawn in css */
-type DeviceName = 'imac21' | 'imacal' | 'imacg5' | 'iphI' | 'iphone7' | 'iphoneX' | 'macAir' | 'macPro16' | 'macProTouchBar' | 'minitel' | 'window'
+type DeviceName = 'imac21' | 'imacal' | 'imacg5' | 'iphI' | 'iphone7' | 'iphoneX' | 'macAir' | 'macPro16' | 'macProTouchBar' | 'minitel' | 'winVista' | 'winXp'
 
 /** where the screen sits in a mockup, as a percentage of the mockup */
 type ScreenArea = { height: number; left: number; top: number; width: number }
@@ -75,6 +75,10 @@ const imacAl = mockup({ mobileScale: 0.52, name: 'imacal', picture: { height: 10
 const imacG5 = mockup({ mobileScale: 0.52, name: 'imacg5', picture: { height: 1080, width: 1200 }, screen: { height: 660, left: 72, top: 68, width: 1056 }, src: '/mockups/imac-g5.svg', width: 520 })
 const minitel = mockup({ mobileScale: 0.8, name: 'minitel', picture: { height: 1000, width: 1000 }, screen: { height: 534, left: 116, top: 120, width: 768 }, src: '/mockups/minitel.svg', width: 420 })
 
+const iphoneIsland = mockup({ mobileScale: 0.9, name: 'iphI', picture: { height: 1640, width: 800 }, screen: { height: 1576, left: 38, top: 32, width: 724 }, src: '/mockups/iphone-island.svg', width: 200 })
+const winXp = mockup({ mobileScale: 0.7, name: 'winXp', picture: { height: 440, width: 760 }, screen: { height: 360, left: 8, top: 72, width: 744 }, src: '/mockups/window-xp.svg', width: 520 })
+const winVista = mockup({ mobileScale: 0.7, name: 'winVista', picture: { height: 440, width: 760 }, screen: { height: 348, left: 10, top: 82, width: 740 }, src: '/mockups/window-vista.svg', width: 520 })
+
 const laptops: Partial<Record<Era, Device>> = {
   e1: macPro16,
   e2: macProTouchBar,
@@ -85,12 +89,10 @@ const laptops: Partial<Record<Era, Device>> = {
 }
 
 const phones: Partial<Record<Era, Device>> = {
-  e1: { height: 396, mobileScale: 0.9, name: 'iphI', width: 200 },
+  e1: iphoneIsland,
   e2: iphoneX,
   e3: iphone7,
 }
-
-const window: Device = { height: 220, mobileScale: 0.9, name: 'window', width: 380 }
 
 /**
  * Find the era a year belongs to.
@@ -114,10 +116,11 @@ export function deviceFor(era: Era, shape: Shape): Device {
 /**
  * Pick the device a diploma is shown on.
  * @param era - the era of the diploma
- * @returns the minitel in the oldest era, a window everywhere else
+ * @returns the minitel in the oldest era, an XP window in the XP era, a Vista window everywhere else
  */
 export function educationDeviceFor(era: Era): Device {
-  return era === 'e7' ? minitel : window
+  if (era === 'e7') return minitel
+  return era === 'e6' ? winXp : winVista
 }
 
 /** the minitel, also used to close the gallery */
