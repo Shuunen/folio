@@ -7,6 +7,7 @@
   },
   "description": "My personal portfolio",
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "catalog:",
     "@jsonresume/jsonresume-theme-tokyo-modernist": "catalog:",
     "@jsonresume/schema": "catalog:",
     "@types/node": "catalog:",
@@ -66,7 +67,7 @@
     "lint:issues:fix": "oxlint --disable-nested-config --fix --fix-suggestions --fix-dangerously --type-aware --deny-warnings --report-unused-disable-directives && echo lint:issues:fix completed successfully || (echo Please run pnpm run lint:issues to check for remaining linting issues && exit 1)",
     "lint:knip": "knip && echo lint:knip completed successfully",
     "lint:repo": "repo-check && echo lint:repo completed successfully",
-    "lint:types": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && echo lint:types completed successfully || (echo Please fix type errors and run pnpm run lint:types to check for remaining type issues && exit 1)",
+    "lint:types": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && tsc -p tsconfig.site.json --noEmit --runExternalCode && echo lint:types completed successfully || (echo Please fix type errors and run pnpm run lint:types to check for remaining type issues && exit 1)",
     "render": "bun src/bin/json-resume-render.cli.ts",
     "render:blue": "bun src/bin/json-resume-render.cli.ts --theme blue-buzz",
     "preview:site": "astro preview",

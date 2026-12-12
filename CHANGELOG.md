@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Type-check the Astro pages in `lint:types` with `@astrojs/ts-content-mapper`, which needs TypeScript 7.1 (`7.1.1-rc` for now)
 - Keep the gallery ids unique, refresh the current year when the page opens, treat a malformed start date as undated, redirect to English without scripts, and drop the unused `scrollRatio` helper
 - Start the gallery movement, tracking and about overlay separately, so one that fails does not leave the others dead
 - Open only the about overlay from the Minitel email link, and not the mail client too
