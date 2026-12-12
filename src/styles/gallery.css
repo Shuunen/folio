@@ -865,3 +865,16 @@ body {
     background: linear-gradient(transparent, rgb(236 239 241 / 92%) 60%);
   }
 }
+
+/* read by screen readers only */
+.sr {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

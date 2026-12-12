@@ -30,6 +30,9 @@ const digits = yearDigits(first?.displayYear ?? 0)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&family=Open+Sans&family=Poppins&family=Roboto&family=VT323&display=swap" />
     <title>{resume.basics.name}</title>
     <meta name="description" content={resume.basics.label} />
   </head>
@@ -45,8 +48,9 @@ const digits = yearDigits(first?.displayYear ?? 0)
 
       <div class="brand">
         <div class="name">{resume.basics.name}</div>
-        <div class="odo" id="odo" aria-live="polite">
-          {digits.map(digit => <div class="col" style={`transform:translateY(-${digit * 1.1}em)`}>{Array.from({ length: 10 }, (_, number) => <span>{number}</span>)}</div>)}
+        <div class="odo" id="odo">
+          <span class="sr" id="odo-text" aria-live="polite">{first?.displayYear}</span>
+          {digits.map(digit => <div class="col" aria-hidden="true" style={`transform:translateY(-${digit * 1.1}em)`}>{Array.from({ length: 10 }, (_, number) => <span>{number}</span>)}</div>)}
         </div>
         <div class="era-name" id="era-name">{eraNames[lang].e1}</div>
       </div>
@@ -193,6 +197,7 @@ const digits = yearDigits(first?.displayYear ?? 0)
        * @param year - the year to show
        */
       function showYear(odo: HTMLElement, year: number) {
+        need('#odo-text').textContent = String(year)
         const columns = odo.querySelectorAll<HTMLElement>('.col')
         for (const [index, digit] of yearDigits(year).entries()) columns[index]?.style.setProperty('transform', `translateY(-${digit * digitHeight}em)`)
       }
@@ -285,10 +290,11 @@ const digits = yearDigits(first?.displayYear ?? 0)
         const setAbout = (open: boolean) => root.classList.toggle('about-open', open)
         // the address never sits in the html as is
         email.href = `mailto:${[...(email.dataset.hidden ?? '')].toReversed().join('')}`
-        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-about]')) {
-          link.href = email.href
-          link.addEventListener('click', () => setAbout(true))
-        }
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-about]'))
+          link.addEventListener('click', event => {
+            event.preventDefault()
+            setAbout(true)
+          })
         need('#about-open').addEventListener('click', () => setAbout(true))
         need('#about-close').addEventListener('click', () => setAbout(false))
         document.addEventListener('keydown', event => {

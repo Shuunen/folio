@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Open only the about overlay from the Minitel email link, and not the mail client too
+- Load the fonts of the eras, announce the year once to screen readers, and drop the meta refresh that raced the language redirect
+- Serve `regex-converter` with a plain `script-src 'self'` and remove the `csp-nonce` plugin, a nonce committed in `_headers` protected nothing
+- Use the catalog for `@vite-pwa/assets-generator` and `repo-check`, and update the docs for `pnpm dev` and `pnpm dev:resumes`
 - Scroll the gallery at a normal speed with a mouse wheel that reports lines, like Firefox does
 - Keep the gallery items visible when scripts are off, the fade-in only applies when scripting is enabled
 - Build the Astro site in `pnpm check`, so a broken page fails the CI and not the Netlify deploy

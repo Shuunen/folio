@@ -26,7 +26,9 @@ Always invoke a skill FIRST for matching requests, never answer directly.
 - `src/bin/json-resume-render.cli.ts`: renders every resume with every theme to HTML and PDF, and builds an index page of preview cards.
 - `src/themes/blue-buzz/`: a local JSON Resume theme, linked into the root package.
 - `src/tests/`: the whole suite, one file per unit under test.
-- `dist/resumes/`: render output, served by `pnpm dev` on port 8089.
+- `dist/resumes/`: render output, served by `pnpm dev:resumes` on port 8089.
+- `src/pages/`, `src/site/`, `src/styles/`: the Astro portfolio (`/en/` and `/fr/`), built by `pnpm build:site` into `dist/site/`, served by `pnpm dev`.
+- `apps/`, `packages/`: the workspace apps (`regex-converter`) and their shared `@shuunen/config` and `@shuunen/ui` packages.
 
 Both CLIs export their pure helpers so they can be unit tested, and only auto-run when invoked directly (an `import.meta.url` guard at the bottom of each file). Keep that guard when editing them.
 

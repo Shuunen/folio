@@ -2,7 +2,6 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
-import { cspNonce } from './csp-nonce.ts'
 import { uniqueMark } from './unique-mark.ts'
 
 type AppConfigOptions = {
@@ -36,7 +35,6 @@ export function defineAppConfig({ previewPort, serverPort }: Readonly<AppConfigO
       react(),
       tailwindcss(),
       uniqueMark(),
-      cspNonce(),
       // oxlint-disable-next-line new-cap
       VitePWA({
         // the manifest is public/manifest.webmanifest, linked from index.html
