@@ -7,6 +7,8 @@ overrides:
   compression: ^1.8.2
 
 packages:
+  - apps/*
+  - packages/*
   - src/themes/*
 
 # single source of truth for dependency versions, every package.json references
