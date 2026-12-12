@@ -1,0 +1,39 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "noUpdateNotifier": true,
+  "tasks": {
+    "build:tsc": {
+      "dependsOn": ["lint:install"]
+    },
+    "build:vite": {
+      "dependsOn": ["build:tsc", "lint:install"],
+      "outputs": ["dist/**"]
+    },
+    "lint:format": {
+      "dependsOn": ["lint:install"]
+    },
+    "lint:install": {
+      "inputs": ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+    },
+    "lint:issues": {
+      "dependsOn": ["lint:install"]
+    },
+    "lint:knip": {
+      "dependsOn": ["lint:install"]
+    },
+    "lint:md": {
+      "dependsOn": ["lint:install"]
+    },
+    "lint:repo": {
+      "dependsOn": ["build:vite", "lint:install", "build:tsc"],
+      "inputs": ["$TURBO_DEFAULT$", "dist/**"]
+    },
+    "lint:types": {
+      "dependsOn": ["lint:install"]
+    },
+    "test:unit": {
+      "dependsOn": ["lint:install"],
+      "outputs": ["coverage/**"]
+    }
+  }
+}
