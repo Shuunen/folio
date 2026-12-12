@@ -303,7 +303,13 @@ const digits = yearDigits(first?.displayYear ?? 0)
       }
 
       // move comes first, it is the one that makes the items visible
-      await Promise.resolve([move(), track(), about()])
+      // each part starts on its own, so one that throws does not leave the others unwired
+      for (const start of [move, track, about])
+        try {
+          start()
+        } catch (error) {
+          console.error(error)
+        }
     </script>
   </body>
 </html>

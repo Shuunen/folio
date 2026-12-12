@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Start the gallery movement, tracking and about overlay separately, so one that fails does not leave the others dead
 - Open only the about overlay from the Minitel email link, and not the mail client too
 - Load the fonts of the eras, announce the year once to screen readers, and drop the meta refresh that raced the language redirect
 - Serve `regex-converter` with a plain `script-src 'self'` and remove the `csp-nonce` plugin, a nonce committed in `_headers` protected nothing
