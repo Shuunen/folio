@@ -25,16 +25,16 @@ describe('eraOf', () => {
 
 describe('deviceFor', () => {
   it.each([
-    ['e1', 'laptop', 'mac'],
-    ['e2', 'laptop', 'mbp'],
-    ['e3', 'laptop', 'mba'],
-    ['e4', 'laptop', 'imac12'],
+    ['e1', 'laptop', 'macPro16'],
+    ['e2', 'laptop', 'macProTouchBar'],
+    ['e3', 'laptop', 'macAir'],
+    ['e4', 'laptop', 'imac21'],
     ['e5', 'laptop', 'imacal'],
     ['e6', 'laptop', 'imacg5'],
     ['e7', 'laptop', 'minitel'],
     ['e1', 'phone', 'iphI'],
-    ['e2', 'phone', 'iphN'],
-    ['e3', 'phone', 'iph7'],
+    ['e2', 'phone', 'iphoneX'],
+    ['e3', 'phone', 'iphone7'],
   ] as const)('shows a %s %s on the %s', (era, shape, expected) => {
     expect(deviceFor(era, shape).name).toBe(expected)
   })
@@ -61,5 +61,27 @@ describe('educationDeviceFor', () => {
 describe('eraNames', () => {
   it.each(languages)('names every era in %s', language => {
     expect(Object.keys(eraNames[language])).toStrictEqual([...eras])
+  })
+})
+
+describe('mockup frames', () => {
+  const devices = eras.flatMap(era => [deviceFor(era, 'laptop'), deviceFor(era, 'phone')])
+  const framed = [...new Map(devices.filter(device => device.frame !== undefined).map(device => [device.name, device])).values()]
+
+  it('uses a real mockup picture for six devices and draws the others in css', () => {
+    expect(framed.map(device => device.name)).toStrictEqual(['macPro16', 'macProTouchBar', 'iphoneX', 'macAir', 'iphone7', 'imac21'])
+  })
+
+  it.each(framed)('keeps the screen of $name inside its picture', device => {
+    const screen = device.frame?.screen
+    expect(screen !== undefined && screen.left + screen.width <= 100 && screen.top + screen.height <= 100).toBe(true)
+  })
+
+  it('gives the 16 inch macbook the height of its picture ratio at 600 pixels wide', () => {
+    expect(framed.find(device => device.name === 'macPro16')?.height).toBe(343)
+  })
+
+  it('leaves the css drawn devices without a frame', () => {
+    expect(devices.filter(device => device.frame === undefined).every(device => ['iphI', 'imacal', 'imacg5', 'minitel'].includes(device.name))).toBe(true)
   })
 })

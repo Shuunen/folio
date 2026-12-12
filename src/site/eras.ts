@@ -5,6 +5,9 @@ export const eras = ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7'] as const
 
 export type Era = (typeof eras)[number]
 
+/** converts a ratio to a percentage */
+const percent = 100
+
 const e1Start = 2023
 const e2Start = 2018
 const e3Start = 2015
@@ -28,27 +31,59 @@ export const eraNames = {
   fr: { e1: 'Aujourd’hui', e2: 'Années flat', e3: 'Material design', e4: 'iOS 7 & Windows 8', e5: 'Windows Vista', e6: 'Windows XP', e7: 'Minitel' },
 } as const satisfies Record<Language, Record<Era, string>>
 
-/** the drawn devices, each one has its own css class */
-type DeviceName = 'iph7' | 'iphI' | 'iphN' | 'imac12' | 'imacal' | 'imacg5' | 'mac' | 'mba' | 'mbp' | 'minitel' | 'window'
+/** the devices, the ones with a frame are real mockups, the others are drawn in css */
+type DeviceName = 'imac21' | 'imacal' | 'imacg5' | 'iphI' | 'iphone7' | 'iphoneX' | 'macAir' | 'macPro16' | 'macProTouchBar' | 'minitel' | 'window'
+
+/** where the screen sits in a mockup, as a percentage of the mockup */
+type ScreenArea = { height: number; left: number; top: number; width: number }
+
+/** the picture of a mockup, laid over the screen content */
+type Frame = { screen: ScreenArea; src: string }
 
 /** the size of a device in css pixels, and how much it shrinks on a phone screen */
-export type Device = { height: number; mobileScale: number; name: DeviceName; width: number }
+export type Device = { frame?: Frame; height: number; mobileScale: number; name: DeviceName; width: number }
 
 export type Shape = 'laptop' | 'phone'
 
+/** the mockups of Pomme Plate (CC0), with the size of their picture and the position of their screen, both in the units of the svg */
+type MockupSpec = { mobileScale: number; name: DeviceName; picture: { height: number; width: number }; screen: ScreenArea; src: string; width: number }
+
+/**
+ * Turn the measures of a mockup picture into a device.
+ * @param spec - the measures of the picture and the width the device is shown at
+ * @returns the device, its height follows the ratio of the picture and its screen is given in percent
+ */
+function mockup(spec: MockupSpec): Device {
+  const { picture, screen } = spec
+  return {
+    frame: { screen: { height: (screen.height / picture.height) * percent, left: (screen.left / picture.width) * percent, top: (screen.top / picture.height) * percent, width: (screen.width / picture.width) * percent }, src: spec.src },
+    height: Math.round((spec.width * picture.height) / picture.width),
+    mobileScale: spec.mobileScale,
+    name: spec.name,
+    width: spec.width,
+  }
+}
+
+const macPro16 = mockup({ mobileScale: 0.52, name: 'macPro16', picture: { height: 2236, width: 3910 }, screen: { height: 1920, left: 419, top: 95, width: 3072 }, src: '/mockups/macbook-pro-16.svg', width: 600 })
+const macProTouchBar = mockup({ mobileScale: 0.52, name: 'macProTouchBar', picture: { height: 1621, width: 2764 }, screen: { height: 1350, left: 302, top: 96, width: 2160 }, src: '/mockups/macbook-pro-touchbar.svg', width: 600 })
+const macAir = mockup({ mobileScale: 0.52, name: 'macAir', picture: { height: 848, width: 1473 }, screen: { height: 675, left: 196.125, top: 59.75, width: 1079.98 }, src: '/mockups/macbook-air.svg', width: 600 })
+const imac21 = mockup({ mobileScale: 0.52, name: 'imac21', picture: { height: 238, width: 273 }, screen: { height: 138.38, left: 13.644, top: 13.428, width: 245.652 }, src: '/mockups/imac-21.svg', width: 520 })
+const iphoneX = mockup({ mobileScale: 0.9, name: 'iphoneX', picture: { height: 2592, width: 1296 }, screen: { height: 2436, left: 86.29, top: 78.376, width: 1125 }, src: '/mockups/iphone-x.svg', width: 200 })
+const iphone7 = mockup({ mobileScale: 0.9, name: 'iphone7', picture: { height: 1764, width: 866 }, screen: { height: 1334, left: 57.005, top: 215.071, width: 750 }, src: '/mockups/iphone-7.svg', width: 200 })
+
 const laptops: Partial<Record<Era, Device>> = {
-  e1: { height: 366, mobileScale: 0.52, name: 'mac', width: 600 },
-  e2: { height: 366, mobileScale: 0.52, name: 'mbp', width: 600 },
-  e3: { height: 366, mobileScale: 0.52, name: 'mba', width: 600 },
-  e4: { height: 420, mobileScale: 0.52, name: 'imac12', width: 600 },
+  e1: macPro16,
+  e2: macProTouchBar,
+  e3: macAir,
+  e4: imac21,
   e5: { height: 430, mobileScale: 0.52, name: 'imacal', width: 600 },
   e6: { height: 424, mobileScale: 0.52, name: 'imacg5', width: 600 },
 }
 
 const phones: Partial<Record<Era, Device>> = {
   e1: { height: 396, mobileScale: 0.9, name: 'iphI', width: 200 },
-  e2: { height: 396, mobileScale: 0.9, name: 'iphN', width: 200 },
-  e3: { height: 396, mobileScale: 0.9, name: 'iph7', width: 200 },
+  e2: iphoneX,
+  e3: iphone7,
 }
 
 const minitel: Device = { height: 380, mobileScale: 0.8, name: 'minitel', width: 420 }

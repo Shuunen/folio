@@ -578,82 +578,13 @@ body {
   }
 }
 
-/* laptops */
-.dev-mac,
-.dev-mbp,
-.dev-mba {
-  --h: 366px;
-  --w: 600px;
-}
-
-.dev-mac::before,
-.dev-mbp::before,
-.dev-mba::before {
-  background: #0b0b0e;
-  border-radius: 18px 18px 0 0;
-  content: '';
-  height: 350px;
-  inset: 0 0 auto;
-  position: absolute;
-}
-
-.dev-mac::after,
-.dev-mbp::after,
-.dev-mba::after {
-  background: linear-gradient(#cfd2d8, #9a9ea6);
-  border-radius: 0 0 14px 14px;
-  bottom: 0;
-  content: '';
-  height: 16px;
-  left: -6%;
-  position: absolute;
-  width: 112%;
-}
-
-.dev-mac .scr,
-.dev-mbp .scr {
-  border-radius: 6px;
-  inset: 12px 12px 24px;
-}
-
-.dev-mac .scr::after {
-  background: #000;
-  border-radius: 0 0 10px 10px;
-  content: '';
-  height: 18px;
-  left: 50%;
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  width: 90px;
-}
-
-.dev-mbp::before {
-  background: #1d1d1f;
-}
-
-.dev-mbp .scr {
-  inset: 18px 18px 30px;
-}
-
-.dev-mba::before {
-  background: #d9dbe0;
-}
-
-.dev-mba .scr {
-  inset: 22px 22px 34px;
-  outline: 6px solid #0a0a0a;
-}
-
 /* imacs */
-.dev-imac12,
 .dev-imacal,
 .dev-imacg5 {
   --h: 430px;
   --w: 600px;
 }
 
-.dev-imac12::before,
 .dev-imacal::before,
 .dev-imacg5::before {
   border-radius: 14px;
@@ -663,7 +594,6 @@ body {
   position: absolute;
 }
 
-.dev-imac12::after,
 .dev-imacal::after,
 .dev-imacg5::after {
   bottom: 0;
@@ -673,19 +603,6 @@ body {
   left: 20%;
   position: absolute;
   width: 60%;
-}
-
-.dev-imac12::before {
-  background: linear-gradient(#e7e9ec, #c2c6cc);
-}
-
-.dev-imac12::after {
-  background: linear-gradient(#e1e3e6, #aab0b6);
-}
-
-.dev-imac12 .scr {
-  border: 10px solid #0a0a0a;
-  inset: 12px 12px 56px;
 }
 
 .dev-imacal::before {
@@ -718,16 +635,12 @@ body {
 }
 
 /* phones */
-.dev-iphI,
-.dev-iphN,
-.dev-iph7 {
+.dev-iphI {
   --h: 396px;
   --w: 200px;
 }
 
-.dev-iphI::before,
-.dev-iphN::before,
-.dev-iph7::before {
+.dev-iphI::before {
   background: #0a0a0a;
   border-radius: 38px;
   content: '';
@@ -735,14 +648,12 @@ body {
   position: absolute;
 }
 
-.dev-iphI .scr,
-.dev-iphN .scr {
+.dev-iphI .scr {
   border-radius: 30px;
   inset: 8px;
 }
 
-.dev-iphI .scr::after,
-.dev-iphN .scr::after {
+.dev-iphI .scr::after {
   background: #000;
   border-radius: 999px;
   content: '';
@@ -752,34 +663,6 @@ body {
   top: 8px;
   transform: translateX(-50%);
   width: 56px;
-}
-
-.dev-iphN .scr::after {
-  border-radius: 0 0 14px 14px;
-  height: 20px;
-  top: 0;
-  width: 90px;
-}
-
-.dev-iph7::before {
-  background: #2b2c2f;
-  border-radius: 30px;
-}
-
-.dev-iph7::after {
-  border: 2px solid #5a5b5f;
-  border-radius: 50%;
-  bottom: 12px;
-  content: '';
-  height: 34px;
-  left: 50%;
-  position: absolute;
-  transform: translateX(-50%);
-  width: 34px;
-}
-
-.dev-iph7 .scr {
-  inset: 54px 10px 62px;
 }
 
 /* windows */
@@ -876,8 +759,8 @@ body {
   }
 
   .dev-iphI,
-  .dev-iphN,
-  .dev-iph7 {
+  .dev-iphoneX,
+  .dev-iphone7 {
     --z: 0.9;
   }
 
@@ -1000,4 +883,42 @@ body {
 .rt.about-open .bar {
   opacity: 0;
   pointer-events: none;
+}
+
+/* real mockups: the frame picture sits below, the screen content is laid over it */
+.dev {
+  filter: drop-shadow(0 28px 34px rgb(0 0 0 / 38%));
+}
+
+.dev .frame {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.dev.framed .scr {
+  border-radius: 1.5%;
+}
+
+.dev-iphoneX .scr,
+.dev-iphone7 .scr {
+  border-radius: 7% / 3.5%;
+}
+
+.dev-iphone7 .scr {
+  border-radius: 0;
+}
+
+.dev-iphoneX .scr::after {
+  background: #000;
+  border-radius: 0 0 14% 14% / 0 0 60% 60%;
+  content: '';
+  height: 5.4%;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 52%;
 }
