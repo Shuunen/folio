@@ -1,6 +1,10 @@
 ---
-import { apps, cvFiles, formatDate, labels, otherProjects, resumes } from '../../site/content.ts'
+import '../../styles/gallery.css'
+import { cvFiles, labels, otherProjects, resumes } from '../../site/content.ts'
+import { eraNames } from '../../site/eras.ts'
 import { languages, type Language } from '../../site/language.ts'
+import { yearDigits } from '../../site/scroll.ts'
+import { buildTimeline } from '../../site/timeline.ts'
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }))
@@ -10,93 +14,283 @@ const lang = Astro.params.lang as Language
 const text = labels[lang]
 const resume = resumes[lang]
 const otherLang = lang === 'en' ? 'fr' : 'en'
-const links = [...(resume.basics.profiles ?? []).map(profile => ({ label: profile.network, url: profile.url })), ...(resume.basics.email === undefined ? [] : [{ label: 'Email', url: `mailto:${resume.basics.email}` }])]
-const resumeProjects = (resume.projects ?? []).filter(project => project.url !== undefined)
+const timeline = buildTimeline(lang, new Date())
+const [first] = timeline
+const profiles = resume.basics.profiles ?? []
+// the address is stored reversed and rebuilt by the script, so scrapers reading the html do not find it
+const hiddenEmail = [...(resume.basics.email ?? '')].toReversed().join('')
+const [firstName] = resume.basics.name.split(' ')
+const eraList = Object.entries(eraNames[lang])
+const digits = yearDigits(first?.displayYear ?? 0)
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/`} />
     <title>{resume.basics.name}</title>
     <meta name="description" content={resume.basics.label} />
   </head>
   <body>
-    <main>
-      <header>
-        <p><a href={`/${otherLang}/`} hreflang={otherLang}>{otherLang.toUpperCase()}</a></p>
-        <h1>{resume.basics.name}</h1>
-        <p>{resume.basics.label}</p>
-        <p>{resume.basics.summary}</p>
-        <p>
-          <a href={cvFiles[lang].html}>{text.cv}</a> · <a href={cvFiles[lang].pdf}>{text.cvPdf}</a>
-        </p>
-      </header>
+    <div class="rt" id="root" data-era="e1" data-filter="all" data-eras={JSON.stringify(Object.fromEntries(eraList))}>
+      <div class="layer l1"></div>
+      <div class="layer l2"></div>
+      <div class="layer l3"></div>
+      <div class="layer l4"></div>
+      <div class="layer l5"></div>
+      <div class="layer l6"></div>
+      <div class="layer l7"></div>
 
-      <section id="experience">
-        <h2>{text.experience}</h2>
-        <ul>
-          {
-            (resume.work ?? []).map(entry => (
-              <li>
-                <strong>{entry.position}</strong> · {entry.name} · {formatDate(entry.startDate, text.present)} – {formatDate(entry.endDate, text.present)}
-              </li>
-            ))
+      <div class="brand">
+        <div class="name">{resume.basics.name}</div>
+        <div class="odo" id="odo" aria-live="polite">
+          {digits.map(digit => <div class="col" style={`transform:translateY(-${digit * 1.1}em)`}>{Array.from({ length: 10 }, (_, number) => <span>{number}</span>)}</div>)}
+        </div>
+        <div class="era-name" id="era-name">{eraNames[lang].e1}</div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation">
+        <button type="button" id="about-open">{text.about}</button>
+        <a href={cvFiles[lang].html}>CV</a>
+        <a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a>
+      </nav>
+
+      <main class="gal" id="gal" aria-label={text.timeline} tabindex="0">
+        {
+          timeline.map(item => (
+            <section class="it" data-kind={item.kind} data-era={item.era} data-year={item.displayYear} id={item.id} style={`--pa:${item.palette.accent};--pb:${item.palette.bg};--pg:${item.palette.glow}`}>
+              {item.kind === 'intro' && (
+                <div class="hello">
+                  <h1>
+                    {text.greeting}
+                    <br />
+                    {text.iAm} {firstName}.
+                  </h1>
+                  <p>{resume.basics.label}</p>
+                  <p>{item.detail}</p>
+                  <p class="hint">{text.scrollHint} →</p>
+                </div>
+              )}
+              {item.kind !== 'intro' && item.device !== undefined && (
+                <>
+                  <div class="stage">
+                    <div class={`dev dev-${item.device.name}`}>
+                      <div class="scr">
+                        {item.kind === 'project' && <img src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
+                        {item.kind === 'pro' && (
+                          <div class="card-pro" style="background:radial-gradient(80% 80% at 30% 20%,var(--pg),var(--pb))">
+                            <div class="logo"><img src={item.logo} alt={item.caption} /></div>
+                            <strong>{item.detail}</strong>
+                            <span>{item.period}</span>
+                          </div>
+                        )}
+                        {item.kind === 'education' && (
+                          <div class="wcard">
+                            <strong>{item.caption}</strong>
+                            {item.detail}
+                            <br />
+                            {item.period}
+                          </div>
+                        )}
+                        {item.kind === 'end' && (
+                          <div class="crt">
+                            <div>3615 ROMAIN</div>
+                            <div>&nbsp;</div>
+                            {profiles.map(profile => <div><a href={profile.url}>&gt; {profile.network}</a></div>)}
+                            <div>&gt; <a href="#about" data-about>{text.email}</a><span class="blink"> █</span></div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cap">
+                    {item.tag !== '' && <div class="tag">{item.tag}</div>}
+                    <h2>
+                      {item.link === undefined ? item.caption : <a href={item.link}>{item.caption}</a>}
+                    </h2>
+                    {item.kind === 'project' && <p>{item.detail}</p>}
+                    {item.kind === 'pro' && <p>{item.note}</p>}
+                    {item.kind === 'education' && <p>{item.detail}</p>}
+                    {item.app !== undefined && <a class="open" href={item.app}>{text.open} ↗</a>}
+                    {item.kind === 'end' && <p>{item.detail}</p>}
+                  </div>
+                </>
+              )}
+            </section>
+          ))
+        }
+      </main>
+
+      <div class="bar">
+        <div class="filters" role="group" aria-label="Filtres">
+          <button type="button" data-filter="all" aria-pressed="true">{text.filterAll}</button>
+          <button type="button" data-filter="work" aria-pressed="false">{text.filterWork}</button>
+          <button type="button" data-filter="project" aria-pressed="false">{text.filterProjects}</button>
+          <button type="button" data-filter="education" aria-pressed="false">{text.filterEducation}</button>
+        </div>
+        <div class="rail" id="rail">
+          {timeline.map(item => <button type="button" data-target={item.id} data-kind={item.kind} aria-label={item.caption === '' ? text.timeline : item.caption} />)}
+        </div>
+      </div>
+
+      <div class="about" id="about" role="dialog" aria-modal="true" aria-label={text.about}>
+        <div class="about-card">
+          <img src="/me/avatar.jpg" alt={resume.basics.name} />
+          <div>
+            <h2>{resume.basics.name}</h2>
+            <p>{resume.basics.summary}</p>
+            <ul>
+              {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
+              <li><a href="#about" id="email" data-hidden={hiddenEmail}>{text.email}</a></li>
+              <li><a href={cvFiles[lang].html}>{text.cv}</a> · <a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+            </ul>
+            <p class="minor">
+              {text.otherProjects} :
+              {otherProjects.map((project, index) => <>{index > 0 && ', '}<a href={project.url}>{project.name}</a></>)}
+            </p>
+            <button class="back" type="button" id="about-close">← {text.close}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import { pickCurrent, yearDigits } from '../../site/scroll.ts'
+
+      /** where the current item sits in the viewport, as a share of its size */
+      const pivotRatio = 0.35
+      /** how much of an item must show before it fades in */
+      const fadeInRatio = 0.15
+      /** how far an arrow key moves the strip, in pixels */
+      const keyStep = 300
+      /** the height of an odometer digit, in em */
+      const digitHeight = 1.1
+      const phoneQuery = '(max-width: 760px)'
+
+      /**
+       * Find an element of the page that must exist.
+       * @param selector - the css selector
+       * @returns the element
+       */
+      function need<Element extends HTMLElement>(selector: string) {
+        const found = document.querySelector<Element>(selector)
+        if (found === null) throw new Error(`the gallery markup has no ${selector}`)
+        return found
+      }
+
+      const isVertical = () => globalThis.matchMedia(phoneQuery).matches
+      const isShown = (item: HTMLElement) => item.offsetParent !== null
+
+      /**
+       * Turn the odometer to a year.
+       * @param odo - the odometer element
+       * @param year - the year to show
+       */
+      function showYear(odo: HTMLElement, year: number) {
+        const columns = odo.querySelectorAll<HTMLElement>('.col')
+        for (const [index, digit] of yearDigits(year).entries()) columns[index]?.style.setProperty('transform', `translateY(-${digit * digitHeight}em)`)
+      }
+
+      /** Keep the era, the odometer and the rail in step with the item the visitor is looking at. */
+      function track() {
+        const root = need('#root')
+        const gallery = need('#gal')
+        const items = [...gallery.querySelectorAll<HTMLElement>('.it')]
+        const dots = [...need('#rail').querySelectorAll<HTMLButtonElement>('button')]
+        const eraNames: Record<string, string> = JSON.parse(root.dataset.eras ?? '{}')
+        let shownYear = -1
+
+        /** Find which item is current and show it. */
+        function update() {
+          const vertical = isVertical()
+          const shown = items.filter(item => isShown(item))
+          const position = vertical ? gallery.scrollTop : gallery.scrollLeft
+          const spans = shown.map(item => {
+            const start = (vertical ? item.offsetTop : item.offsetLeft) - position
+            return { end: start + (vertical ? item.offsetHeight : item.offsetWidth), start }
+          })
+          const pivot = (vertical ? globalThis.innerHeight : globalThis.innerWidth) * pivotRatio
+          const current = shown[pickCurrent(spans, pivot)]
+          if (current === undefined) return
+          const era = current.dataset.era ?? 'e1'
+          root.dataset.era = era
+          need('#era-name').textContent = eraNames[era] ?? ''
+          const year = Number(current.dataset.year)
+          if (year !== shownYear) showYear(need('#odo'), year)
+          shownYear = year
+          for (const dot of dots) {
+            const target = items.find(item => item.id === dot.dataset.target)
+            dot.hidden = target === undefined || !isShown(target)
+            dot.ariaCurrent = String(dot.dataset.target === current.id)
           }
-        </ul>
-      </section>
+        }
 
-      <section id="education">
-        <h2>{text.education}</h2>
-        <ul>
-          {
-            (resume.education ?? []).map(entry => (
-              <li>
-                <strong>{entry.studyType}</strong> · {entry.institution} · {formatDate(entry.startDate, text.present)} – {formatDate(entry.endDate, text.present)}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+        gallery.addEventListener('scroll', update, { passive: true })
+        globalThis.addEventListener('resize', update)
+        for (const button of document.querySelectorAll<HTMLButtonElement>('.filters button'))
+          button.addEventListener('click', () => {
+            root.dataset.filter = button.dataset.filter ?? 'all'
+            for (const other of document.querySelectorAll<HTMLButtonElement>('.filters button')) other.ariaPressed = String(other === button)
+            gallery.scrollTo({ left: 0, top: 0 })
+            update()
+          })
+        update()
+      }
 
-      <section id="apps">
-        <h2>{text.apps}</h2>
-        <ul>
-          {
-            apps.map(app => (
-              <li>
-                <a href={app.url}>{app.name}</a> · {app.description[lang]}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+      /** Move the strip with the wheel and the arrow keys, and fade the items in as they come. */
+      function move() {
+        const gallery = need('#gal')
+        const keySteps: Record<string, number> = { ArrowLeft: -keyStep, ArrowRight: keyStep }
+        // the wheel moves the strip sideways, like a film roll
+        gallery.addEventListener(
+          'wheel',
+          event => {
+            if (isVertical() || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
+            event.preventDefault()
+            gallery.scrollLeft += event.deltaY
+          },
+          { passive: false },
+        )
+        gallery.addEventListener('keydown', event => {
+          const step = keySteps[event.key]
+          if (isVertical() || step === undefined) return
+          event.preventDefault()
+          gallery.scrollLeft += step
+        })
+        const observer = new globalThis.IntersectionObserver(
+          entries => {
+            for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add('in')
+          },
+          { threshold: fadeInRatio },
+        )
+        for (const item of gallery.querySelectorAll('.it')) observer.observe(item)
+        for (const dot of document.querySelectorAll<HTMLButtonElement>('#rail button'))
+          dot.addEventListener('click', () => {
+            document.querySelector(`#${dot.dataset.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
+          })
+      }
 
-      <section id="projects">
-        <h2>{text.projects}</h2>
-        <ul>
-          {
-            resumeProjects.map(project => (
-              <li>
-                <a href={project.url}>{project.name}</a> · {project.description}
-              </li>
-            ))
-          }
-        </ul>
-        <h3>{text.otherProjects}</h3>
-        <ul>
-          {otherProjects.map(project => <li><a href={project.url}>{project.name}</a></li>)}
-        </ul>
-      </section>
+      /** Open and close the about overlay, and build the email link the html does not hold. */
+      function about() {
+        const root = need('#root')
+        const email = need<HTMLAnchorElement>('#email')
+        const setAbout = (open: boolean) => root.classList.toggle('about-open', open)
+        // the address never sits in the html as is
+        email.href = `mailto:${[...(email.dataset.hidden ?? '')].toReversed().join('')}`
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-about]')) {
+          link.href = email.href
+          link.addEventListener('click', () => setAbout(true))
+        }
+        need('#about-open').addEventListener('click', () => setAbout(true))
+        need('#about-close').addEventListener('click', () => setAbout(false))
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') setAbout(false)
+        })
+      }
 
-      <section id="contact">
-        <h2>{text.contact}</h2>
-        <ul>
-          {links.map(link => <li><a href={link.url}>{link.label}</a></li>)}
-        </ul>
-      </section>
-    </main>
+      await Promise.resolve([track(), move(), about()])
+    </script>
   </body>
 </html>

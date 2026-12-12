@@ -14,30 +14,77 @@ export type Resume = {
 
 /** the labels of the page that are not part of the resume */
 export const labels = {
-  en: { apps: 'Apps', contact: 'Contact', cv: 'Resume (HTML)', cvPdf: 'Resume (PDF)', education: 'Education', experience: 'Experience', open: 'Open', otherProjects: 'Other projects', present: 'now', projects: 'Projects' },
-  fr: { apps: 'Applications', contact: 'Contact', cv: 'CV (HTML)', cvPdf: 'CV (PDF)', education: 'Études', experience: 'Parcours', open: 'Ouvrir', otherProjects: 'Autres projets', present: 'aujourd’hui', projects: 'Projets' },
+  en: {
+    about: 'About',
+    apps: 'Apps',
+    city: 'Strasbourg',
+    close: 'Close',
+    contact: 'Contact',
+    cv: 'Resume (HTML)',
+    cvPdf: 'Resume (PDF)',
+    education: 'Education',
+    email: 'Email',
+    endLine: 'It all started in {year}.',
+    endNote: 'No form, an email, LinkedIn or GitHub is enough.',
+    experience: 'Experience',
+    filterAll: 'All',
+    filterEducation: 'Education',
+    filterProjects: 'Projects',
+    filterWork: 'Work',
+    greeting: 'Hello,',
+    iAm: 'I am',
+    intro: 'Tech lead and front-end specialist in Strasbourg. My jobs, side projects and studies, newest first, shown on the devices and in the style of their time.',
+    languageSwitch: 'Français',
+    ongoing: 'ongoing',
+    open: 'Open',
+    otherProjects: 'Other projects',
+    present: 'now',
+    projects: 'Projects',
+    scrollHint: 'Keep scrolling',
+    tagEducation: 'Education',
+    tagProject: 'Side project',
+    tagWork: 'Work',
+    timeline: 'Timeline',
+  },
+  fr: {
+    about: 'À propos',
+    apps: 'Applications',
+    city: 'Strasbourg',
+    close: 'Fermer',
+    contact: 'Contact',
+    cv: 'CV (HTML)',
+    cvPdf: 'CV (PDF)',
+    education: 'Études',
+    email: 'Courriel',
+    endLine: 'Tout a commencé en {year}.',
+    endNote: 'Pas de formulaire : un courriel, LinkedIn ou GitHub suffisent.',
+    experience: 'Parcours',
+    filterAll: 'Tout',
+    filterEducation: 'Études',
+    filterProjects: 'Projets',
+    filterWork: 'Pro',
+    greeting: 'Bonjour,',
+    iAm: 'je suis',
+    intro: 'Lead tech et spécialiste front-end à Strasbourg. Mes missions, mes projets perso et mes études, du plus récent au plus ancien, sur les écrans et dans le style de leur époque.',
+    languageSwitch: 'English',
+    ongoing: 'en cours',
+    open: 'Ouvrir',
+    otherProjects: 'Autres projets',
+    present: 'aujourd’hui',
+    projects: 'Projets',
+    scrollHint: 'Faites défiler',
+    tagEducation: 'Études',
+    tagProject: 'Projet perso',
+    tagWork: 'Expérience pro',
+    timeline: 'Frise chronologique',
+  },
 } as const satisfies Record<Language, Record<string, string>>
 
-/** the apps hosted in folio, each one lives on its own subdomain */
-export const apps = [{ description: { en: 'Apply successive regex substitutions to a text.', fr: 'Applique des substitutions regex successives à un texte.' }, name: 'regex-converter', url: 'https://regex-converter.romain.cloud' }] as const
-
-/** the other projects, they live on their own GitHub repository */
-export const otherProjects = [
-  'goals',
-  'recipes',
-  'image-compare',
-  'logo-tester',
-  'flood-it',
-  'jozzo',
-  'ging',
-  'repo-checker',
-  'user-scripts',
-  'snippets',
-  'ts-result-comparison',
-  'validation-lib-comparison',
-  'pokemon-gba-hack-comparison',
-  'rock-solid',
-].map(name => ({ name, url: `https://github.com/Shuunen/${name}` }))
+/** the projects without a picture in the gallery, they live on their own GitHub repository */
+export const otherProjects = ['image-compare', 'ging', 'repo-checker', 'user-scripts', 'ts-result-comparison', 'validation-lib-comparison', 'pokemon-gba-hack-comparison', 'rock-solid'].map(name => ({
+  name,
+  url: `https://github.com/Shuunen/${name}`,
+}))
 
 /** the CV files published for each language, relative to the site root */
 export const cvFiles = { en: { html: '/en/cv/', pdf: '/en/cv/romain-racamier-lafon-resume.pdf' }, fr: { html: '/fr/cv/', pdf: '/fr/cv/romain-racamier-lafon-cv.pdf' } } as const satisfies Record<Language, { html: string; pdf: string }>
