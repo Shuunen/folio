@@ -1,6 +1,6 @@
+import { cn } from '@shuunen/ui'
 // oxlint-disable arrow-body-style, max-lines-per-function
 import { motion } from 'motion/react'
-import { cn } from '../utils/cn'
 
 // source : https://ui.aceternity.com/components/typewriter-effect
 

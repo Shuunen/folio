@@ -3,14 +3,12 @@
   "author": "Romain Racamier-Lafon <romain.racamier@gmail.com>",
   "bugs": "https://github.com/Shuunen/regex-converter/issues",
   "dependencies": {
-    "class-variance-authority": "catalog:",
+    "@shuunen/ui": "workspace:*",
     "es-toolkit": "catalog:",
     "lucide-react": "catalog:",
     "motion": "catalog:",
-    "radix-ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tailwind-merge": "catalog:",
     "workbox-window": "catalog:"
   },
   "description": "Web app to apply successive regex text substitutions",
@@ -24,7 +22,6 @@
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
     "bun": "catalog:",
-    "clsx": "catalog:",
     "happy-dom": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",

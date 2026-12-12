@@ -1,5 +1,5 @@
+import { Textarea } from '@shuunen/ui'
 import { useEffect, useId, useState } from 'react'
-import { Textarea } from '../components/textarea'
 import { decodeFromUrl, encodeForUrl } from '../utils/url'
 import { emptyHistory, sampleInput } from './constants'
 import { Rules } from './rules'
