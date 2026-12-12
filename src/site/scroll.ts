@@ -24,14 +24,3 @@ export function pickCurrent(spans: readonly Span[], pivot: number) {
 export function yearDigits(year: number) {
   return String(year).padStart(yearLength, '0').slice(-yearLength).split('').map(Number)
 }
-
-/**
- * Tell how far the visitor has scrolled.
- * @param position - the current scroll position
- * @param maximum - the biggest possible scroll position
- * @returns a ratio between 0 and 1, 0 when nothing can scroll
- */
-export function scrollRatio(position: number, maximum: number) {
-  if (maximum <= 0) return 0
-  return Math.min(1, Math.max(0, position / maximum))
-}

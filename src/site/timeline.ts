@@ -15,6 +15,8 @@ export type TimelineItem = {
   device?: Device
   /** the year the odometer shows while the item is current */
   displayYear: number
+  /** true when the displayYear is the current year, so the page can refresh it when it is opened */
+  followsToday?: boolean
   era: Era
   id: string
   image?: string
@@ -61,7 +63,9 @@ export function companyKey(image: string | undefined) {
  */
 function startOf(date: string | undefined) {
   const month = (date ?? '').slice(0, monthLength)
-  return { month, year: Number(month.slice(0, yearLength)) }
+  const year = Number(month.slice(0, yearLength))
+  // an undated or malformed entry counts as the oldest era instead of poisoning the odometer with NaN
+  return { month, year: Number.isFinite(year) ? year : 0 }
 }
 
 /**
@@ -100,6 +104,7 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
         device: deviceFor(era, 'laptop'),
         displayYear: year,
         era,
+        followsToday: ongoing,
         id: key,
         kind: 'pro',
         logo: entry.image === undefined ? undefined : `/cv/${entry.image}`,
@@ -180,6 +185,22 @@ function educationItems(resume: Resume, lang: Language): Dated[] {
 }
 
 /**
+ * Make the ids of the items unique, a second item with the same id gets a numeric suffix.
+ * @param items - the items, in display order
+ * @returns the same items, the first one keeps its id
+ */
+function withUniqueIds(items: TimelineItem[]) {
+  const seen = new Set<string>(['intro', 'end'])
+  return items.map(item => {
+    const base = item.id === '' ? item.kind : item.id
+    let id = base
+    for (let count = 2; seen.has(id); count += 1) id = `${base}-${count}`
+    seen.add(id)
+    return { ...item, id }
+  })
+}
+
+/**
  * Build every step of the gallery for a language, newest first.
  * The job in progress comes first and shows the current year, whatever the date of the other items.
  * @param lang - the language of the page
@@ -195,8 +216,9 @@ export function buildTimeline(lang: Language, today: Date, resume: Resume = resu
     if (left.start !== right.start) return right.start.localeCompare(left.start)
     return kindOrder[left.item.kind] - kindOrder[right.item.kind]
   })
-  const oldestYear = Math.min(...sorted.map(({ item }) => item.year))
-  const intro: TimelineItem = { caption: '', detail: text.intro, displayYear: currentYear, era: eraOf(currentYear), id: 'intro', kind: 'intro', palette: neutralPalette, period: '', tag: '', year: currentYear }
+  // undated entries have no year, they must not become the year it all started
+  const oldestYear = Math.min(currentYear, ...sorted.map(({ item }) => item.year).filter(year => year > 0))
+  const intro: TimelineItem = { caption: '', detail: text.intro, displayYear: currentYear, era: eraOf(currentYear), followsToday: true, id: 'intro', kind: 'intro', palette: neutralPalette, period: '', tag: '', year: currentYear }
   const end: TimelineItem = {
     caption: text.endLine.replace('{year}', String(oldestYear)),
     detail: text.endNote,
@@ -210,5 +232,5 @@ export function buildTimeline(lang: Language, today: Date, resume: Resume = resu
     tag: '',
     year: oldestYear,
   }
-  return [intro, ...sorted.map(({ item }) => item), end]
+  return [intro, ...withUniqueIds(sorted.map(({ item }) => item)), end]
 }

@@ -64,7 +64,7 @@ const digits = yearDigits(first?.displayYear ?? 0)
       <main class="gal" id="gal" aria-label={text.timeline} tabindex="0">
         {
           timeline.map(item => (
-            <section class="it" data-kind={item.kind} data-era={item.era} data-year={item.displayYear} id={item.id} style={`--pa:${item.palette.accent};--pb:${item.palette.bg};--pg:${item.palette.glow}`}>
+            <section class="it" data-kind={item.kind} data-era={item.era} data-year={item.displayYear} data-follows-today={item.followsToday === true ? '' : undefined} id={item.id} style={`--pa:${item.palette.accent};--pb:${item.palette.bg};--pg:${item.palette.glow}`}>
               {item.kind === 'intro' && (
                 <div class="hello">
                   <h1>
@@ -207,6 +207,8 @@ const digits = yearDigits(first?.displayYear ?? 0)
         const root = need('#root')
         const gallery = need('#gal')
         const items = [...gallery.querySelectorAll<HTMLElement>('.it')]
+        // the page is built once, the items that show the current year must follow the real date
+        for (const item of items) if (item.dataset.followsToday !== undefined) item.dataset.year = String(new Date().getFullYear())
         const dots = [...need('#rail').querySelectorAll<HTMLButtonElement>('button')]
         const eraNames: Record<string, string> = JSON.parse(root.dataset.eras ?? '{}')
         let shownYear = -1
@@ -279,7 +281,7 @@ const digits = yearDigits(first?.displayYear ?? 0)
         for (const item of gallery.querySelectorAll('.it')) observer.observe(item)
         for (const dot of document.querySelectorAll<HTMLButtonElement>('#rail button'))
           dot.addEventListener('click', () => {
-            document.querySelector(`#${dot.dataset.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
+            document.querySelector(`#${globalThis.CSS.escape(dot.dataset.target ?? '')}`)?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
           })
       }
 

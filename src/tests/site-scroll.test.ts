@@ -1,4 +1,5 @@
-import { pickCurrent, scrollRatio, yearDigits } from '../site/scroll.ts'
+import { describe, expect, it } from 'vitest'
+import { pickCurrent, yearDigits } from '../site/scroll.ts'
 
 describe('pickCurrent', () => {
   const spans = [
@@ -33,19 +34,5 @@ describe('yearDigits', () => {
     [999, [0, 9, 9, 9]],
   ])('splits %i into %j', (year, expected) => {
     expect(yearDigits(year)).toStrictEqual(expected)
-  })
-})
-
-describe('scrollRatio', () => {
-  it.each([
-    [0, 1000, 0],
-    [500, 1000, 0.5],
-    [1000, 1000, 1],
-    [1200, 1000, 1],
-    [-20, 1000, 0],
-    [10, 0, 0],
-    [10, -5, 0],
-  ])('turns %i of %i into %d', (position, maximum, expected) => {
-    expect(scrollRatio(position, maximum)).toBe(expected)
   })
 })

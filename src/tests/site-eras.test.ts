@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { deviceFor, educationDeviceFor, eraNames, eraOf, eras, minitelDevice } from '../site/eras.ts'
 import { languages } from '../site/language.ts'
 

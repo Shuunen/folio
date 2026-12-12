@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
 import { eras } from '../site/eras.ts'
 import { languages } from '../site/language.ts'
@@ -114,5 +115,31 @@ describe('buildTimeline with a bare resume', () => {
 
   it('still opens with the intro and shows only the projects when there is no job and no diploma', () => {
     expect([intro?.kind, buildTimeline('en', today, { basics: { name: 'Test' } }).length]).toStrictEqual(['intro', projectsCount + 2])
+  })
+})
+
+describe('buildTimeline with ids and dates that need care', () => {
+  const twice = { basics: { name: 'Test' }, work: [{ image: 'icons/logo-niji.svg', startDate: '2020-01-01' }, { image: 'icons/logo-niji.svg', startDate: '2019-01-01' }, { startDate: '2018-01-01' }, { startDate: '2017-01-01' }] }
+
+  it('suffixes the id of an item that would repeat another one', () => {
+    const ids = buildTimeline('en', today, twice).map(item => item.id)
+    expect(ids.filter(id => id.startsWith('logo-niji'))).toStrictEqual(['logo-niji', 'logo-niji-2'])
+  })
+
+  it('gives a job without logo an id built from its kind, and keeps ids unique', () => {
+    const ids = buildTimeline('en', today, twice).map(item => item.id)
+    expect([ids.includes('pro'), ids.includes('pro-2'), new Set(ids).size === ids.length]).toStrictEqual([true, true, true])
+  })
+
+  it('treats a malformed start date as undated and does not let it become the oldest year', () => {
+    const timeline = buildTimeline('en', today, { basics: { name: 'Test' }, work: [{ endDate: '2001-01-01', startDate: 'abcd-01-01' }] })
+    expect([timeline.find(item => item.kind === 'pro')?.year, timeline.at(-1)?.year]).toStrictEqual([0, 2015])
+  })
+
+  it('marks the intro and the job in progress as following today, and nothing else', () => {
+    const followers = buildTimeline('en', today)
+      .filter(item => item.followsToday === true)
+      .map(item => item.kind)
+    expect(followers).toStrictEqual(['intro', 'pro'])
   })
 })
