@@ -1,7 +1,0 @@
-allowBuilds:
-  bun: true
-
-# vite-plugin-pwa > workbox-build pins a glob and a minimatch with known advisories, remove when workbox-build ships patched ones
-overrides:
-  glob: ^14.0.6
-  minimatch: ^11.0.8

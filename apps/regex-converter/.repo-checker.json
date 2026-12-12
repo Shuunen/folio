@@ -1,5 +1,0 @@
-{
-  "$schema": "./node_modules/repo-check/schema.json",
-  "license": "GPL-3.0",
-  "webUrl": "https://regex-converter.netlify.app"
-}
