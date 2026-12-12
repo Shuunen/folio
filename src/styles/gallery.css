@@ -578,62 +578,6 @@ body {
   }
 }
 
-/* imacs */
-.dev-imacal,
-.dev-imacg5 {
-  --h: 430px;
-  --w: 600px;
-}
-
-.dev-imacal::before,
-.dev-imacg5::before {
-  border-radius: 14px;
-  content: '';
-  height: 360px;
-  inset: 0 0 auto;
-  position: absolute;
-}
-
-.dev-imacal::after,
-.dev-imacg5::after {
-  bottom: 0;
-  clip-path: polygon(35% 0, 65% 0, 80% 100%, 20% 100%);
-  content: '';
-  height: 70px;
-  left: 20%;
-  position: absolute;
-  width: 60%;
-}
-
-.dev-imacal::before {
-  background: linear-gradient(#e2e5e9, #b4b9c0);
-}
-
-.dev-imacal::after {
-  background: linear-gradient(#d6dade, #8d939b);
-}
-
-.dev-imacal .scr {
-  border: 8px solid #0a0a0a;
-  inset: 26px 26px 70px;
-}
-
-.dev-imacg5::before {
-  background: #f3f3f0;
-  border-radius: 20px;
-  box-shadow: inset 0 -6px 14px rgb(0 0 0 / 14%);
-}
-
-.dev-imacg5::after {
-  background: linear-gradient(#f3f3f0, #cfcfca);
-}
-
-.dev-imacg5 .scr {
-  border: 8px solid #d3d3ce;
-  border-radius: 6px;
-  inset: 30px 30px 78px;
-}
-
 /* phones */
 .dev-iphI {
   --h: 396px;
@@ -705,38 +649,6 @@ body {
 
 .rt[data-era='e7'] .dev-window .scr {
   background: #000;
-}
-
-/* minitel */
-.dev-minitel {
-  --h: 380px;
-  --w: 420px;
-}
-
-.dev-minitel::before {
-  background: linear-gradient(#e3dfd2, #bdb8a8);
-  border-radius: 22px 22px 14px 14px;
-  content: '';
-  inset: 0;
-  position: absolute;
-}
-
-.dev-minitel::after {
-  background: repeating-linear-gradient(90deg, #6b675c 0 22px, #d8d4c6 22px 26px);
-  border-radius: 6px;
-  bottom: 18px;
-  content: '';
-  height: 64px;
-  left: 28px;
-  position: absolute;
-  right: 28px;
-}
-
-.dev-minitel .scr {
-  background: #000;
-  border: 10px solid #1a1a18;
-  border-radius: 26px;
-  inset: 26px 40px 110px;
 }
 
 /* mobile: vertical scroll */
@@ -921,4 +833,32 @@ body {
   top: 0;
   transform: translateX(-50%);
   width: 52%;
+}
+
+/* the glass of the old screens: a soft reflection, and scanlines on the minitel tube */
+.dev-imacal .scr::after,
+.dev-imacg5 .scr::after {
+  background: linear-gradient(118deg, rgb(255 255 255 / 16%) 0 38%, transparent 38.2%);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.dev-minitel .scr {
+  background: #000;
+  border-radius: 8% / 11%;
+}
+
+.dev-minitel .scr::after {
+  background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgb(0 0 0 / 55%)), repeating-linear-gradient(rgb(0 0 0 / 22%) 0 1px, transparent 1px 3px);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.dev-imacal .scr,
+.dev-imacg5 .scr {
+  border-radius: 0.5%;
 }

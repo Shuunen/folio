@@ -68,8 +68,8 @@ describe('mockup frames', () => {
   const devices = eras.flatMap(era => [deviceFor(era, 'laptop'), deviceFor(era, 'phone')])
   const framed = [...new Map(devices.filter(device => device.frame !== undefined).map(device => [device.name, device])).values()]
 
-  it('uses a real mockup picture for six devices and draws the others in css', () => {
-    expect(framed.map(device => device.name)).toStrictEqual(['macPro16', 'macProTouchBar', 'iphoneX', 'macAir', 'iphone7', 'imac21'])
+  it('uses a mockup picture for every device but the dynamic island phone, which is drawn in css', () => {
+    expect(framed.map(device => device.name)).toStrictEqual(['macPro16', 'macProTouchBar', 'iphoneX', 'macAir', 'iphone7', 'imac21', 'imacal', 'imacg5', 'minitel'])
   })
 
   it.each(framed)('keeps the screen of $name inside its picture', device => {
@@ -81,7 +81,7 @@ describe('mockup frames', () => {
     expect(framed.find(device => device.name === 'macPro16')?.height).toBe(343)
   })
 
-  it('leaves the css drawn devices without a frame', () => {
-    expect(devices.filter(device => device.frame === undefined).every(device => ['iphI', 'imacal', 'imacg5', 'minitel'].includes(device.name))).toBe(true)
+  it('leaves the css drawn phone without a frame', () => {
+    expect(devices.filter(device => device.frame === undefined).every(device => ['iphI'].includes(device.name))).toBe(true)
   })
 })

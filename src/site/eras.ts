@@ -71,13 +71,17 @@ const imac21 = mockup({ mobileScale: 0.52, name: 'imac21', picture: { height: 23
 const iphoneX = mockup({ mobileScale: 0.9, name: 'iphoneX', picture: { height: 2592, width: 1296 }, screen: { height: 2436, left: 86.29, top: 78.376, width: 1125 }, src: '/mockups/iphone-x.svg', width: 200 })
 const iphone7 = mockup({ mobileScale: 0.9, name: 'iphone7', picture: { height: 1764, width: 866 }, screen: { height: 1334, left: 57.005, top: 215.071, width: 750 }, src: '/mockups/iphone-7.svg', width: 200 })
 
+const imacAl = mockup({ mobileScale: 0.52, name: 'imacal', picture: { height: 1000, width: 1200 }, screen: { height: 665, left: 68, top: 64, width: 1064 }, src: '/mockups/imac-aluminum.svg', width: 520 })
+const imacG5 = mockup({ mobileScale: 0.52, name: 'imacg5', picture: { height: 1080, width: 1200 }, screen: { height: 660, left: 72, top: 68, width: 1056 }, src: '/mockups/imac-g5.svg', width: 520 })
+const minitel = mockup({ mobileScale: 0.8, name: 'minitel', picture: { height: 1000, width: 1000 }, screen: { height: 534, left: 116, top: 120, width: 768 }, src: '/mockups/minitel.svg', width: 420 })
+
 const laptops: Partial<Record<Era, Device>> = {
   e1: macPro16,
   e2: macProTouchBar,
   e3: macAir,
   e4: imac21,
-  e5: { height: 430, mobileScale: 0.52, name: 'imacal', width: 600 },
-  e6: { height: 424, mobileScale: 0.52, name: 'imacg5', width: 600 },
+  e5: imacAl,
+  e6: imacG5,
 }
 
 const phones: Partial<Record<Era, Device>> = {
@@ -85,8 +89,6 @@ const phones: Partial<Record<Era, Device>> = {
   e2: iphoneX,
   e3: iphone7,
 }
-
-const minitel: Device = { height: 380, mobileScale: 0.8, name: 'minitel', width: 420 }
 
 const window: Device = { height: 220, mobileScale: 0.9, name: 'window', width: 380 }
 
