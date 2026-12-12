@@ -167,6 +167,8 @@ const digits = yearDigits(first?.displayYear ?? 0)
       const fadeInRatio = 0.15
       /** how far an arrow key moves the strip, in pixels */
       const keyStep = 300
+      /** how far a wheel line moves the strip, in pixels */
+      const lineHeight = 40
       /** the height of an odometer digit, in em */
       const digitHeight = 1.1
       const phoneQuery = '(max-width: 760px)'
@@ -251,7 +253,9 @@ const digits = yearDigits(first?.displayYear ?? 0)
           event => {
             if (isVertical() || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
             event.preventDefault()
-            gallery.scrollLeft += event.deltaY
+            // a mouse wheel on Firefox reports lines and not pixels, a page is the width of the strip
+            const unit = [1, lineHeight, gallery.clientWidth][event.deltaMode] ?? 1
+            gallery.scrollLeft += event.deltaY * unit
           },
           { passive: false },
         )
@@ -292,7 +296,8 @@ const digits = yearDigits(first?.displayYear ?? 0)
         })
       }
 
-      await Promise.resolve([track(), move(), about()])
+      // move comes first, it is the one that makes the items visible
+      await Promise.resolve([move(), track(), about()])
     </script>
   </body>
 </html>

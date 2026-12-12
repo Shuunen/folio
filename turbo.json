@@ -3,6 +3,10 @@
   "noUpdateNotifier": true,
   "globalDependencies": ["package.json", "pnpm-lock.yaml", "tsconfig*.json"],
   "tasks": {
+    "//#build:site": {
+      "dependsOn": ["//#lint:install"],
+      "outputLogs": "errors-only"
+    },
     "//#check:resume:custom": {
       "dependsOn": ["//#lint:install"],
       "outputLogs": "errors-only"

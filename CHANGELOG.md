@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Scroll the gallery at a normal speed with a mouse wheel that reports lines, like Firefox does
+- Keep the gallery items visible when scripts are off, the fade-in only applies when scripting is enabled
+- Build the Astro site in `pnpm check`, so a broken page fails the CI and not the Netlify deploy
+
 ## [5.1.0] - 2026-12-12
 
 ### Changed in 5.1.0

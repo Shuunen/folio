@@ -53,7 +53,7 @@
     "astro": "astro",
     "build:site": "astro build",
     "build:assets": "pwa-assets-generator --preset minimal-2023 public/logo.svg && echo build:assets completed successfully",
-    "check": "turbo run --output-logs=errors-only lint:install lint:types lint:knip lint:format lint:issues check:resume:custom check:resume:resumed lint:md build:tsc build:vite test:unit lint:repo && echo check completed successfully",
+    "check": "turbo run --output-logs=errors-only lint:install lint:types lint:knip lint:format lint:issues check:resume:custom check:resume:resumed lint:md build:tsc build:vite build:site test:unit lint:repo && echo check completed successfully",
     "check:resume:custom": "bun src/bin/json-resume-validator.cli.ts \"data/*.json\" || exit 1 && echo custom check success",
     "check:resume:resumed": "bun src/bin/json-resume-resumed.cli.ts",
     "dev": "astro dev",

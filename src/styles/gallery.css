@@ -205,17 +205,23 @@ body {
 
 .it {
   flex: none;
-  opacity: 0;
   text-align: center;
-  transform: translateY(40px) scale(0.94);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.it.in {
-  opacity: 1;
-  transform: none;
+/* the fade-in is driven by a script, without one the items must stay visible */
+@media (scripting: enabled) {
+  .it {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .it.in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .rt[data-filter='work'] .it[data-kind='project'],
