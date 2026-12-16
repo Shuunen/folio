@@ -1,8 +1,10 @@
 ---
-import '../../styles/site.css'
-import { cvFiles, labels, legalEntity, otherProjects, resumes } from '../../site/content.ts'
+import ProjectStory from '../../components/project-story.astro'
+import WorkStory from '../../components/work-story.astro'
+import Site from '../../layouts/site.astro'
+import { cvFiles, labels } from '../../site/content.ts'
+import { buildFacts, homeStoryCount } from '../../site/facts.ts'
 import { languages, type Language } from '../../site/language.ts'
-import { buildTimeline } from '../../site/timeline.ts'
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }))
@@ -10,18 +12,11 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Language
 const text = labels[lang]
-const resume = resumes[lang]
-const otherLang = lang === 'en' ? 'fr' : 'en'
 const today = new Date()
-const timeline = buildTimeline(lang, today)
-const work = timeline.filter(item => item.kind === 'pro')
-const sideProjects = timeline.filter(item => item.kind === 'project')
-const education = timeline.filter(item => item.kind === 'education')
-const logos = [...new Map(work.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
-// the experience counts from the oldest job, not from the oldest diploma
-const years = today.getFullYear() - Math.min(...work.map(item => item.year).filter(year => year > 0))
-// the employer is the job in progress, the one without an end date
-const company = resume.work?.find(entry => entry.endDate === undefined)?.name
+const { company, education, email, profiles, resume, sideProjects: allProjects, work: allWork, years } = buildFacts(lang, today)
+const work = allWork.slice(0, homeStoryCount)
+const sideProjects = allProjects.slice(0, homeStoryCount)
+const logos = [...new Map(allWork.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
 // the title is cut in three lines of growing length, the specialty is split over the last two
 const [firstName = '', ...familyName] = resume.basics.name.split(' ')
 const [specialtyHead = '', ...specialtyTail] = text.specialty.split(' ')
@@ -33,7 +28,7 @@ const skillEntriesShown = 3
 const figures = [
   { label: text.leadRoles, value: '5' },
   { label: text.teamSize, value: text.teamSizeValue },
-  { label: text.experiences, value: String(work.length) },
+  { label: text.experiences, value: String(allWork.length) },
 ]
 // the skill groups shown as cards are the front-end, the tests and the tooling ones, three entries of each
 const skillGroupIndexes = [0, 1, skillToolingIndex]
@@ -41,35 +36,9 @@ const skillGroups = skillGroupIndexes.flatMap(index => {
   const group = resume.skills?.[index]
   return group === undefined ? [] : [{ keywords: (group.keywords ?? []).slice(0, skillEntriesShown), name: group.name }]
 })
-// the profiles of the resume that the page does not show, they stay on the resume itself
-const hiddenProfiles = new Set(['HumaCode'])
-const profiles = (resume.basics.profiles ?? []).filter(profile => !hiddenProfiles.has(profile.network))
-const email = resume.basics.email ?? ''
 ---
 
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Montserrat:wght@400;500;600&display=swap" />
-    <title>{resume.basics.name}</title>
-    <meta name="description" content={resume.basics.label} />
-  </head>
-  <body>
-    <nav class="nav" aria-label="Navigation">
-      <a href="#top">{resume.basics.name.split(' ')[0]}</a>
-      <a href="#work">{text.experience}</a>
-      <a href="#projects">{text.projects}</a>
-      <a href="#education">{text.education}</a>
-      <a href="#contact">{text.contact}</a>
-      <a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a>
-    </nav>
-
-    <main id="top">
+<Site lang={lang}>
       <header class="hero">
           <h1>
             <span>{firstName}<span class="sr-only"> {familyName.join(' ')}</span> {text.is}</span>{' '}
@@ -77,6 +46,7 @@ const email = resume.basics.email ?? ''
             <span>{specialtyTail.join(' ')}{company === undefined ? '' : ` ${text.at} ${company}`}</span>
           </h1>
           <p class="tagline">{text.tagline.replace('{years}', String(years))}</p>
+          <a class="button" href="#contact">{text.getInTouchButton}</a>
           <img class="portrait" src="/me/photo.webp" alt={resume.basics.name} width="1000" height="1000" />
         </header>
 
@@ -118,51 +88,20 @@ const email = resume.basics.email ?? ''
           <nav class="side" aria-label={text.experience}>
             <p class="side-title">{text.experience}</p>
             <ul>
-              {work.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
+              {allWork.map(item => <li><a href={work.includes(item) ? `#${item.id}` : `/${lang}/work/#${item.id}`}>{item.caption}</a></li>)}
             </ul>
             <p class="side-title">{text.projects}</p>
             <ul>
-              {sideProjects.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
+              {allProjects.map(item => <li><a href={sideProjects.includes(item) ? `#${item.id}` : `/${lang}/projects/#${item.id}`}>{item.caption}</a></li>)}
             </ul>
           </nav>
 
           <div class="stories">
-            {
-              work.map(item => (
-                <article class="story" id={item.id}>
-                  {item.logo !== undefined && <img class="logo" src={item.logo} alt={item.caption} loading="lazy" />}
-                  <h2>{item.detail}</h2>
-                  {item.note !== undefined && <p class="lead">{item.note}</p>}
-                  {item.highlights !== undefined && item.highlights.length > 0 && <ul class="achievements">{item.highlights.map(line => <li>{line}</li>)}</ul>}
-                  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'}`} />}
-                  <div class="facts">
-                    <strong>{item.caption}</strong>
-                    <span>{[item.location, item.contract].filter(Boolean).join(' · ')}</span>
-                    <span>{item.period}</span>
-                  </div>
-                </article>
-              ))
-            }
+            {work.map(item => <WorkStory item={item} />)}
+            <p class="more"><a class="button" href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))}</a></p>
             <h2 class="group-title" id="projects">{text.projects}</h2>
-            {
-              sideProjects.map(item => (
-                <article class="story" id={item.id}>
-                  <p class="tag">{item.tag}</p>
-                  <h2>{item.caption}</h2>
-                  <p class="lead">{item.detail}</p>
-                  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
-                  <div class="facts">
-                    <span>{item.period}</span>
-                    {item.link !== undefined && <a class="button" href={item.link}>GitHub ↗</a>}
-                    {item.app !== undefined && <a class="button" href={item.app}>{text.open} ↗</a>}
-                  </div>
-                </article>
-              ))
-            }
-            <p class="minor">
-              {text.otherProjects} :
-              {otherProjects.map((project, index) => <>{index > 0 && ', '}<a href={project.url}>{project.name}</a></>)}
-            </p>
+            {sideProjects.map(item => <ProjectStory item={item} open={text.open} />)}
+            <p class="more"><a class="button" href={`/${lang}/projects/`}>{text.seeAllProjects}</a></p>
           </div>
         </div>
       </section>
@@ -193,72 +132,4 @@ const email = resume.basics.email ?? ''
           </ul>
         </section>
       </div>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div class="footer-about">
-          <p class="footer-name">{resume.basics.name}</p>
-          <p>{text.role} {text.specialty}{company === undefined ? '' : ` ${text.at} ${company}`}</p>
-          <p>{text.tagline.replace('{years}', String(years))}</p>
-        </div>
-
-        <nav aria-label={text.navigation}>
-          <h2>{text.navigation}</h2>
-          <ul>
-            <li><a href="#work">{text.experience}</a></li>
-            <li><a href="#projects">{text.projects}</a></li>
-            <li><a href="#education">{text.education}</a></li>
-            <li><a href="#contact">{text.contact}</a></li>
-            <li><a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2>{text.contact}</h2>
-          <ul>
-            <li><a href={`mailto:${email}`}>{email}</a></li>
-            {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
-            <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
-            <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bar">
-        <div class="footer-company">
-          <p>{text.companyLine}</p>
-          <dl>
-            <div><dt>SIREN</dt><dd>{legalEntity.siren}</dd></div>
-            <div><dt>RCS {legalEntity.registryCity}</dt><dd>{legalEntity.siren}</dd></div>
-            <div><dt>SIRET</dt><dd>{legalEntity.siret}</dd></div>
-            <div><dt>{text.vat}</dt><dd>{legalEntity.vat}</dd></div>
-            <div><dt>{text.apeCode}</dt><dd>{legalEntity.apeCode}</dd></div>
-            <div><dt>{text.headOffice}</dt><dd>{legalEntity.address}</dd></div>
-          </dl>
-        </div>
-        <p>© {today.getFullYear()} {resume.basics.name} · {legalEntity.name}</p>
-        <p>
-          {text.publisher} : {resume.basics.name} ·
-          {text.hosting} : <a href={legalEntity.host.url} rel="noopener">{legalEntity.host.name}</a>, {legalEntity.host.address} ·
-          <a href={legalEntity.recordUrl} rel="noopener">{text.officialRecord}</a>
-        </p>
-      </div>
-    </footer>
-
-    <script>
-      // the side menu highlights the story that crosses the middle of the screen
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')]
-      const observer = new globalThis.IntersectionObserver(
-        entries => {
-          for (const entry of entries)
-            if (entry.isIntersecting)
-              for (const link of links) link.ariaCurrent = String(link.getAttribute('href') === `#${entry.target.id}`)
-        },
-        { rootMargin: '-45% 0px -50% 0px' },
-      )
-      for (const story of document.querySelectorAll('.story')) observer.observe(story)
-    </script>
-  </body>
-</html>
+</Site>

@@ -1,0 +1,18 @@
+---
+import type { TimelineItem } from '../site/timeline.ts'
+
+type Props = { item: TimelineItem; open: string }
+const { item, open } = Astro.props
+---
+
+<article class="story" id={item.id}>
+  <p class="tag">{item.tag}</p>
+  <h2>{item.caption}</h2>
+  <p class="lead">{item.detail}</p>
+  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
+  <div class="facts">
+    <span>{item.period}</span>
+    {item.link !== undefined && <a class="button" href={item.link}>GitHub ↗</a>}
+    {item.app !== undefined && <a class="button" href={item.app}>{open} ↗</a>}
+  </div>
+</article>

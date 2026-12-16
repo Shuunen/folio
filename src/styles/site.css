@@ -164,11 +164,16 @@ h3 {
   margin: 0;
 }
 
+.hero .button {
+  align-self: center;
+  margin-top: 2rem;
+}
+
 .portrait {
   display: block;
   /* the photo takes the room left under the title and is fitted whole, its bottom touches the bottom of the screen */
   flex: 1 1 0;
-  margin: 6.1rem auto 0;
+  margin: 2.5rem auto 0;
   /* never smaller than this, the hero grows instead and the page scrolls */
   min-height: 20rem;
   object-fit: contain;
@@ -738,4 +743,24 @@ section > h2 {
   .side {
     display: none;
   }
+}
+
+/*----- the links that open the full list of jobs or projects, and the pages that hold them -----*/
+
+.more {
+  margin: 2rem 0 0;
+  text-align: center;
+}
+
+.side .more {
+  text-align: left;
+}
+
+.listing {
+  margin-top: 0;
+  padding-top: 7rem;
+}
+
+.listing .group-title {
+  margin-top: 0;
 }

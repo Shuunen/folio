@@ -1,0 +1,34 @@
+---
+import WorkStory from '../../components/work-story.astro'
+import Site from '../../layouts/site.astro'
+import { labels } from '../../site/content.ts'
+import { buildFacts } from '../../site/facts.ts'
+import { languages, type Language } from '../../site/language.ts'
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }))
+}
+
+const lang = Astro.params.lang as Language
+const text = labels[lang]
+const { work } = buildFacts(lang, new Date())
+---
+
+<Site lang={lang} path="work/" title={text.experience}>
+  <section class="workspace listing">
+    <div class="wrap workspace-grid">
+      <nav class="side" aria-label={text.experience}>
+        <p class="side-title">{text.experience}</p>
+        <ul>
+          {work.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
+        </ul>
+        <p class="more"><a href={`/${lang}/#work`}>← {text.back}</a></p>
+      </nav>
+
+      <div class="stories">
+        <h1 class="group-title">{text.experience}</h1>
+        {work.map(item => <WorkStory item={item} />)}
+      </div>
+    </div>
+  </section>
+</Site>

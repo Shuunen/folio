@@ -1,0 +1,106 @@
+---
+import '../styles/site.css'
+import { cvFiles, labels, legalEntity } from '../site/content.ts'
+import { buildFacts } from '../site/facts.ts'
+import type { Language } from '../site/language.ts'
+
+type Props = { lang: Language; path?: string; title?: string }
+const { lang, path = '', title } = Astro.props
+const text = labels[lang]
+const { company, email, otherLang, profiles, resume, years } = buildFacts(lang, new Date())
+const home = `/${lang}/`
+const today = new Date()
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/${path}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Montserrat:wght@400;500;600&display=swap" />
+    <title>{title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`}</title>
+    <meta name="description" content={resume.basics.label} />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Navigation">
+      <a href={`${home}#top`}>{resume.basics.name.split(' ')[0]}</a>
+      <a href={`${home}#work`}>{text.experience}</a>
+      <a href={`${home}#projects`}>{text.projects}</a>
+      <a href={`${home}#education`}>{text.education}</a>
+      <a href={`${home}#contact`}>{text.contact}</a>
+      <a href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a>
+    </nav>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <p class="footer-name">{resume.basics.name}</p>
+          <p>{text.role} {text.specialty}{company === undefined ? '' : ` ${text.at} ${company}`}</p>
+          <p>{text.tagline.replace('{years}', String(years))}</p>
+        </div>
+
+        <nav aria-label={text.navigation}>
+          <h2>{text.navigation}</h2>
+          <ul>
+            <li><a href={`${home}#work`}>{text.experience}</a></li>
+            <li><a href={`${home}#projects`}>{text.projects}</a></li>
+            <li><a href={`${home}#education`}>{text.education}</a></li>
+            <li><a href={`${home}#contact`}>{text.contact}</a></li>
+            <li><a href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2>{text.contact}</h2>
+          <ul>
+            <li><a href={`mailto:${email}`}>{email}</a></li>
+            {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
+            <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
+            <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-company">
+          <p>{text.companyLine}</p>
+          <dl>
+            <div><dt>SIREN</dt><dd>{legalEntity.siren}</dd></div>
+            <div><dt>RCS {legalEntity.registryCity}</dt><dd>{legalEntity.siren}</dd></div>
+            <div><dt>SIRET</dt><dd>{legalEntity.siret}</dd></div>
+            <div><dt>{text.vat}</dt><dd>{legalEntity.vat}</dd></div>
+            <div><dt>{text.apeCode}</dt><dd>{legalEntity.apeCode}</dd></div>
+            <div><dt>{text.headOffice}</dt><dd>{legalEntity.address}</dd></div>
+          </dl>
+        </div>
+        <p>© {today.getFullYear()} {resume.basics.name} · {legalEntity.name}</p>
+        <p>
+          {text.publisher} : {resume.basics.name} ·
+          {text.hosting} : <a href={legalEntity.host.url} rel="noopener">{legalEntity.host.name}</a>, {legalEntity.host.address} ·
+          <a href={legalEntity.recordUrl} rel="noopener">{text.officialRecord}</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // the side menu highlights the story that crosses the middle of the screen
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')]
+      const observer = new globalThis.IntersectionObserver(
+        entries => {
+          for (const entry of entries)
+            if (entry.isIntersecting)
+              for (const link of links) link.ariaCurrent = String(link.getAttribute('href') === `#${entry.target.id}`)
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      )
+      for (const story of document.querySelectorAll('.story')) observer.observe(story)
+    </script>
+  </body>
+</html>
