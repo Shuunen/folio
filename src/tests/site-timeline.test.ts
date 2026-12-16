@@ -1,6 +1,6 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
-import { eras } from '../site/eras.ts'
 import { languages } from '../site/language.ts'
 import { projects } from '../site/projects.ts'
 import { buildTimeline, companyKey } from '../site/timeline.ts'
@@ -24,14 +24,14 @@ describe('companyKey', () => {
 
 describe.each(languages)('buildTimeline in %s', lang => {
   const timeline = buildTimeline(lang, today)
-  const middle = timeline.slice(1, -1)
+  const middle = timeline.slice(0, -1)
 
-  it('opens with the intro and closes with the farewell', () => {
-    expect([timeline[0]?.kind, timeline.at(-1)?.kind]).toStrictEqual(['intro', 'end'])
+  it('closes with the farewell', () => {
+    expect(timeline.at(-1)?.kind).toBe('end')
   })
 
-  it('shows the job in progress right after the intro, whatever the projects that started later', () => {
-    expect([timeline[1]?.kind, timeline[1]?.displayYear, timeline[1]?.era]).toStrictEqual(['pro', 2026, 'e1'])
+  it('shows the job in progress first, whatever the projects that started later', () => {
+    expect([timeline[0]?.kind, timeline[0]?.year]).toStrictEqual(['pro', 2026])
   })
 
   it('has one pro item per job, one education item per diploma and one project item per picture', () => {
@@ -45,11 +45,6 @@ describe.each(languages)('buildTimeline in %s', lang => {
   it('goes back in time after the job in progress', () => {
     const years = middle.slice(1).map(item => item.year)
     expect(years).toStrictEqual(years.toSorted((left, right) => right - left))
-  })
-
-  it('keeps an item next to the ones of its era so that no era is a single step', () => {
-    const counts = eras.map(era => timeline.filter(item => item.era === era).length)
-    expect(counts.every(count => count >= 2)).toBe(true)
   })
 
   it('gives every item a unique id', () => {
@@ -81,17 +76,28 @@ describe.each(languages)('buildTimeline in %s', lang => {
 
 describe('buildTimeline details', () => {
   it('labels the job in progress as ongoing and the others by their year', () => {
-    const [, current, second] = buildTimeline('en', today)
+    const [current, second] = buildTimeline('en', today)
     expect([current?.tag, second?.tag]).toStrictEqual(['Work · ongoing', 'Project · 2026'].map(tag => tag.replace('Project', 'Side project')))
   })
 
   it('shows the year of the build for the job in progress', () => {
-    expect(buildTimeline('fr', new Date('2030-01-01'))[1]?.displayYear).toBe(2030)
+    expect(buildTimeline('fr', new Date('2030-01-01'))[0]?.year).toBe(2030)
   })
 
-  it('adds the mobile picture of a project as its own item', () => {
-    const ids = buildTimeline('en', today).map(item => item.id)
-    expect(ids).toContain('stuff-finder-mobile')
+  it('shows the screenshot, the place and the contract of a job', () => {
+    const jouve = buildTimeline('en', today).find(item => item.id === 'logo-jouve')
+    expect([jouve?.image, jouve?.imagePosition, jouve?.location, jouve?.contract]).toStrictEqual(['/work/ants-01-w800.avif', 'center top', 'Mayenne', 'Apprenticeship · Work-study'])
+  })
+
+  it('keeps at most three achievements per job, without links nor tech stack lines', () => {
+    const jobs = buildTimeline('en', today).filter(item => item.kind === 'pro')
+    const lines = jobs.flatMap(item => item.highlights ?? [])
+    expect([jobs.every(item => (item.highlights?.length ?? 0) <= 3), lines.some(line => line.includes('http') || line.startsWith('Environment')), lines.length > 0]).toStrictEqual([true, false, true])
+  })
+
+  it('points every job screenshot to a file of the public folder', () => {
+    const shots = buildTimeline('en', today).filter(item => item.kind === 'pro' && item.image !== undefined)
+    expect([shots.length > 0, shots.every(item => existsSync(`public${item.image}`))]).toStrictEqual([true, true])
   })
 
   it('keeps the hosted app url of a project that has one', () => {
@@ -102,19 +108,19 @@ describe('buildTimeline details', () => {
 describe('buildTimeline with a bare resume', () => {
   const bare = { basics: { name: 'Test' }, education: [{ institution: 'School', startDate: '2001-09-01' }, { institution: 'Undated' }], work: [{ startDate: '2020-01-01' }, {}] }
   const timeline = buildTimeline('en', today, bare)
-  const [intro, job] = timeline
+  const [job] = timeline
   const diploma = timeline.find(item => item.kind === 'education')
 
-  it('shows a job without name, role, logo or known company on the neutral palette', () => {
-    expect([job?.caption, job?.detail, job?.logo, job?.note, job?.palette.bg]).toStrictEqual(['', '', undefined, undefined, '#071a31'])
+  it('shows a job without name, role, logo or known company with empty details', () => {
+    expect([job?.caption, job?.detail, job?.logo, job?.note, job?.image, job?.location, job?.contract, job?.highlights]).toStrictEqual(['', '', undefined, undefined, undefined, undefined, undefined, []])
   })
 
   it('shows a diploma without a study type with an empty detail', () => {
-    expect([diploma?.detail, diploma?.era]).toStrictEqual(['', 'e7'])
+    expect(diploma?.detail).toBe('')
   })
 
-  it('still opens with the intro and shows only the projects when there is no job and no diploma', () => {
-    expect([intro?.kind, buildTimeline('en', today, { basics: { name: 'Test' } }).length]).toStrictEqual(['intro', projectsCount + 2])
+  it('shows only the projects and the farewell when there is no job and no diploma', () => {
+    expect(buildTimeline('en', today, { basics: { name: 'Test' } })).toHaveLength(projectsCount + 1)
   })
 })
 
@@ -134,12 +140,5 @@ describe('buildTimeline with ids and dates that need care', () => {
   it('treats a malformed start date as undated and does not let it become the oldest year', () => {
     const timeline = buildTimeline('en', today, { basics: { name: 'Test' }, work: [{ endDate: '2001-01-01', startDate: 'abcd-01-01' }] })
     expect([timeline.find(item => item.kind === 'pro')?.year, timeline.at(-1)?.year]).toStrictEqual([0, 2015])
-  })
-
-  it('marks the intro and the job in progress as following today, and nothing else', () => {
-    const followers = buildTimeline('en', today)
-      .filter(item => item.followsToday === true)
-      .map(item => item.kind)
-    expect(followers).toStrictEqual(['intro', 'pro'])
   })
 })

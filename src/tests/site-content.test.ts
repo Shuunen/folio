@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cvFiles, formatDate, labels, otherProjects, resumes } from '../site/content.ts'
+import { cvFiles, formatDate, labels, legalEntity, otherProjects, resumes } from '../site/content.ts'
 import { languages, pickLanguage, redirectToLanguage } from '../site/language.ts'
 
 describe('pickLanguage', () => {
@@ -53,5 +53,39 @@ describe('site data', () => {
 
   it('publishes one html and one pdf resume per language', () => {
     expect(Object.keys(cvFiles)).toStrictEqual([...languages])
+  })
+})
+
+describe('legalEntity', () => {
+  const siren = legalEntity.siren.replaceAll(' ', '')
+
+  it('has a SIREN that passes the Luhn check of the public register', () => {
+    let sum = 0
+    for (const [index, digit] of siren.split('').toReversed().entries()) {
+      const value = Number(digit) * (index % 2 === 0 ? 1 : 2)
+      sum += value > 9 ? value - 9 : value
+    }
+    expect(sum % 10).toBe(0)
+  })
+
+  it('has a SIRET that starts with the SIREN and a VAT number built from it', () => {
+    const key = (12 + 3 * (Number(siren) % 97)) % 97
+    expect(legalEntity.siret.replaceAll(' ', '')).toMatch(new RegExp(`^${siren}\\d{5}$`, 'u'))
+    expect(legalEntity.vat.replaceAll(' ', '')).toBe(`FR${key}${siren}`)
+  })
+
+  it('is registered at the commercial court of Paris, where the head office is', () => {
+    expect(legalEntity.registryCity).toBe('Paris')
+    expect(legalEntity.address.endsWith('Paris')).toBe(true)
+  })
+
+  it('links to the public record of the same SIREN', () => {
+    expect(legalEntity.recordUrl.endsWith(siren)).toBe(true)
+  })
+
+  it('names the host with a postal address and a secure link', () => {
+    expect(legalEntity.host.name).toBe('Netlify, Inc.')
+    expect(legalEntity.host.address).toMatch(/^\d+ .+, USA$/u)
+    expect(legalEntity.host.url.startsWith('https://')).toBe(true)
   })
 })

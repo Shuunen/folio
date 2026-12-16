@@ -1,42 +1,43 @@
 import { slugify } from 'shuutils'
 import { formatDate, labels, resumes, type Resume } from './content.ts'
-import { deviceFor, educationDeviceFor, eraOf, minitelDevice, type Device, type Era } from './eras.ts'
 import type { Language } from './language.ts'
-import { companies, educationPalette, neutralPalette, projects, type Palette } from './projects.ts'
+import { companies, projects } from './projects.ts'
 
-type ItemKind = 'education' | 'end' | 'intro' | 'pro' | 'project'
+type ItemKind = 'education' | 'end' | 'pro' | 'project'
 
-/** one step of the gallery: a job, a personal project, a diploma, or the greeting and the farewell around them */
+/** one entry of the page: a job, a personal project, a diploma, or the farewell that closes them */
 export type TimelineItem = {
   /** the url of the hosted app of a project */
   app?: string
   caption: string
+  /** the type of contract of a job, like Freelance · On-site */
+  contract?: string
   detail: string
-  device?: Device
-  /** the year the odometer shows while the item is current */
-  displayYear: number
-  /** true when the displayYear is the current year, so the page can refresh it when it is opened */
-  followsToday?: boolean
-  era: Era
+  /** the main achievements of a job, without links nor tech stack line */
+  highlights?: string[]
   id: string
   image?: string
   imagePosition?: string
   kind: ItemKind
   /** where the title links to, the GitHub repository of a project */
   link?: string
+  /** where a job took place */
+  location?: string
   logo?: string
   note?: string
-  palette: Palette
   period: string
   /** what kind of item it is, in words */
   tag: string
-  /** the year the item started, it decides the era */
+  /** the year the item started, the current year for the job in progress */
   year: number
-  /** the color behind the picture of a device */
+  /** the color behind the picture of a project */
   surface?: string
 }
 
 type Dated = { item: TimelineItem; start: string }
+
+/** how many achievements a job card shows */
+const highlightsShown = 3
 
 /** sorts after every real month, so the job in progress comes first */
 const ongoingStart = '9999-12'
@@ -45,7 +46,7 @@ const ongoingStart = '9999-12'
 const monthLength = 7
 const yearLength = 4
 
-const kindOrder: Record<ItemKind, number> = { education: 2, end: 3, intro: 0, pro: 1, project: 1 }
+const kindOrder: Record<ItemKind, number> = { education: 2, end: 3, pro: 1, project: 1 }
 
 /**
  * Get the name of a company logo without its folder and its extension.
@@ -64,8 +65,20 @@ export function companyKey(image: string | undefined) {
 function startOf(date: string | undefined) {
   const month = (date ?? '').slice(0, monthLength)
   const year = Number(month.slice(0, yearLength))
-  // an undated or malformed entry counts as the oldest era instead of poisoning the odometer with NaN
+  // an undated or malformed entry gets the year 0 instead of NaN
   return { month, year: Number.isFinite(year) ? year : 0 }
+}
+
+/**
+ * Keep the achievements worth showing on a card.
+ * @param highlights - the highlights of a resume job
+ * @returns the first ones, without the tech stack line and the links
+ */
+function achievementsOf(highlights: readonly string[] | undefined) {
+  return (highlights ?? [])
+    .filter(line => !/^environment\s*:|^environnement\s*:/iu.test(line))
+    .map(line => line.replaceAll(/\s*https?:\/\/\S+/gu, '').trim())
+    .slice(0, highlightsShown)
 }
 
 /**
@@ -96,20 +109,19 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
     const { month, year: startYear } = startOf(entry.startDate)
     const ongoing = entry.endDate === undefined
     const year = ongoing ? currentYear : startYear
-    const era = eraOf(year)
     return {
       item: {
         caption: entry.name ?? '',
+        contract: entry.description,
         detail: entry.position ?? '',
-        device: deviceFor(era, 'laptop'),
-        displayYear: year,
-        era,
-        followsToday: ongoing,
+        highlights: achievementsOf(entry.highlights),
         id: key,
+        image: company?.shot?.image,
+        imagePosition: company?.shot?.position,
         kind: 'pro',
+        location: entry.location,
         logo: entry.image === undefined ? undefined : `/cv/${entry.image}`,
         note: company?.note[lang],
-        palette: company?.palette ?? neutralPalette,
         period: periodOf(entry, lang),
         tag: `${text.tagWork} · ${ongoing ? text.ongoing : year}`,
         year,
@@ -127,31 +139,26 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
 function projectItems(lang: Language): Dated[] {
   return projects.flatMap(project => {
     const year = Number(project.since.slice(0, yearLength))
-    const era = eraOf(year)
-    return project.shots.map(shot => {
-      const suffix = shot.label === undefined ? '' : ` · ${shot.label}`
-      return {
-        item: {
-          app: project.app,
-          caption: `${project.name}${suffix}`,
-          detail: project.description[lang],
-          device: deviceFor(era, shot.shape),
-          displayYear: year,
-          era,
-          id: shot.label === undefined ? project.name : `${project.name}-${shot.label}`,
-          image: shot.image,
-          imagePosition: shot.position,
-          kind: 'project',
-          link: `https://github.com/Shuunen/${project.name}`,
-          palette: project.palette,
-          period: String(year),
-          surface: shot.surface,
-          tag: `${labels[lang].tagProject} · ${year}`,
-          year,
-        },
-        start: project.since,
-      } satisfies Dated
-    })
+    return project.shots.map(
+      shot =>
+        ({
+          item: {
+            app: project.app,
+            caption: project.name,
+            detail: project.description[lang],
+            id: project.name,
+            image: shot.image,
+            imagePosition: shot.position,
+            kind: 'project',
+            link: `https://github.com/Shuunen/${project.name}`,
+            period: String(year),
+            surface: shot.surface,
+            tag: `${labels[lang].tagProject} · ${year}`,
+            year,
+          },
+          start: project.since,
+        }) satisfies Dated,
+    )
   })
 }
 
@@ -164,17 +171,12 @@ function projectItems(lang: Language): Dated[] {
 function educationItems(resume: Resume, lang: Language): Dated[] {
   return (resume.education ?? []).map(entry => {
     const { month, year } = startOf(entry.startDate)
-    const era = eraOf(year)
     return {
       item: {
         caption: entry.institution,
         detail: entry.studyType ?? '',
-        device: educationDeviceFor(era),
-        displayYear: year,
-        era,
         id: slugify(`${entry.institution}-${year}`),
         kind: 'education',
-        palette: educationPalette,
         period: periodOf(entry, lang),
         tag: `${labels[lang].tagEducation} · ${year}`,
         year,
@@ -190,7 +192,7 @@ function educationItems(resume: Resume, lang: Language): Dated[] {
  * @returns the same items, the first one keeps its id
  */
 function withUniqueIds(items: TimelineItem[]) {
-  const seen = new Set<string>(['intro', 'end'])
+  const seen = new Set<string>(['end'])
   return items.map(item => {
     const base = item.id === '' ? item.kind : item.id
     let id = base
@@ -206,7 +208,7 @@ function withUniqueIds(items: TimelineItem[]) {
  * @param lang - the language of the page
  * @param today - the date the page is built, it gives the year shown for the job in progress
  * @param resume - the resume to read the jobs and the diplomas from, the real one of the language by default
- * @returns the intro, then the dated items, then the farewell
+ * @returns the dated items, then the farewell
  */
 export function buildTimeline(lang: Language, today: Date, resume: Resume = resumes[lang]): TimelineItem[] {
   const text = labels[lang]
@@ -218,19 +220,14 @@ export function buildTimeline(lang: Language, today: Date, resume: Resume = resu
   })
   // undated entries have no year, they must not become the year it all started
   const oldestYear = Math.min(currentYear, ...sorted.map(({ item }) => item.year).filter(year => year > 0))
-  const intro: TimelineItem = { caption: '', detail: text.intro, displayYear: currentYear, era: eraOf(currentYear), followsToday: true, id: 'intro', kind: 'intro', palette: neutralPalette, period: '', tag: '', year: currentYear }
   const end: TimelineItem = {
     caption: text.endLine.replace('{year}', String(oldestYear)),
     detail: text.endNote,
-    device: minitelDevice,
-    displayYear: oldestYear,
-    era: eraOf(oldestYear),
     id: 'end',
     kind: 'end',
-    palette: neutralPalette,
     period: '',
     tag: '',
     year: oldestYear,
   }
-  return [intro, ...withUniqueIds(sorted.map(({ item }) => item)), end]
+  return [...withUniqueIds(sorted.map(({ item }) => item)), end]
 }

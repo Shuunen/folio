@@ -2,81 +2,111 @@ import resumeFr from '../../data/Romain Racamier-Lafon - CV - Développeur Web L
 import resumeEn from '../../data/Romain Racamier-Lafon - Resume - Web Developer Tech Lead (2026) (JsonResume).json'
 import type { Language } from './language.ts'
 
-type ResumeEntry = { endDate?: string; highlights?: string[]; image?: string; name?: string; position?: string; startDate?: string; summary?: string }
+type ResumeEntry = { description?: string; endDate?: string; highlights?: string[]; image?: string; location?: string; name?: string; position?: string; startDate?: string; summary?: string }
 
 export type Resume = {
   basics: { email?: string; label?: string; name: string; profiles?: { network: string; url: string }[]; summary?: string }
   education?: { endDate?: string; institution: string; startDate?: string; studyType?: string }[]
   meta?: { language?: string }
   projects?: { description?: string; name: string; url?: string }[]
+  skills?: { keywords?: string[]; name: string }[]
   work?: ResumeEntry[]
 }
+
+/** the company behind the portfolio, as the public register of the French companies lists it (annuaire-entreprises.data.gouv.fr) */
+export const legalEntity = {
+  address: '229 rue Saint-Honoré, 75001 Paris',
+  apeCode: '70.22Z',
+  host: { address: '101 2nd Street, San Francisco, CA 94105, USA', name: 'Netlify, Inc.', url: 'https://www.netlify.com' },
+  name: 'Humacode',
+  recordUrl: 'https://annuaire-entreprises.data.gouv.fr/entreprise/humacode-982417594',
+  registryCity: 'Paris',
+  siren: '982 417 594',
+  siret: '982 417 594 00024',
+  vat: 'FR41 982 417 594',
+} as const
 
 /** the labels of the page that are not part of the resume */
 export const labels = {
   en: {
-    about: 'About',
-    apps: 'Apps',
+    apeCode: 'NAF/APE code',
+    at: 'at',
     city: 'Strasbourg',
-    close: 'Close',
+    company: 'Company',
+    companyLine: 'Humacode, single-member limited liability company (EURL) with a share capital of €1,000',
     contact: 'Contact',
-    cv: 'Resume (HTML)',
-    cvPdf: 'Resume (PDF)',
+    cv: 'Resume HTML',
+    cvPdf: 'Resume PDF',
     education: 'Education',
     email: 'Email',
     endLine: 'It all started in {year}.',
     endNote: 'No form, an email, LinkedIn or GitHub is enough.',
-    experience: 'Experience',
-    filterAll: 'All',
-    filterEducation: 'Education',
-    filterProjects: 'Projects',
-    filterWork: 'Work',
-    greeting: 'Hello,',
-    iAm: 'I am',
-    intro: 'Tech lead and front-end specialist in Strasbourg. My jobs, side projects and studies, newest first, shown on the devices and in the style of their time.',
+    experience: 'Work',
+    experiences: 'professional experiences',
+    getInTouch: 'Want to get in touch? Drop me a line',
+    headOffice: 'Registered office',
+    hosting: 'Hosting',
+    inShort: 'In short',
+    is: 'is',
     languageSwitch: 'Français',
+    leadRoles: 'consecutive lead roles',
+    navigation: 'Navigation',
+    officialRecord: 'Official record',
     ongoing: 'ongoing',
     open: 'Open',
     otherProjects: 'Other projects',
     present: 'now',
     projects: 'Projects',
-    scrollHint: 'Keep scrolling',
+    publisher: 'Publication director',
+    role: 'Tech Lead',
+    specialty: 'Agentic Engineer',
     tagEducation: 'Education',
     tagProject: 'Side project',
     tagWork: 'Work',
-    timeline: 'Timeline',
+    tagline: '{years} years of web development. Based in Strasbourg.',
+    teamSize: 'developers led',
+    teamSizeValue: '2 to 8',
+    vat: 'VAT no.',
   },
   fr: {
-    about: 'À propos',
-    apps: 'Applications',
+    apeCode: 'Code NAF/APE',
+    at: 'chez',
     city: 'Strasbourg',
-    close: 'Fermer',
+    company: 'Société',
+    companyLine: 'Humacode, entreprise unipersonnelle à responsabilité limitée (EURL) au capital de 1 000 €',
     contact: 'Contact',
-    cv: 'CV (HTML)',
-    cvPdf: 'CV (PDF)',
+    cv: 'CV HTML',
+    cvPdf: 'CV PDF',
     education: 'Études',
     email: 'Courriel',
     endLine: 'Tout a commencé en {year}.',
     endNote: 'Pas de formulaire : un courriel, LinkedIn ou GitHub suffisent.',
-    experience: 'Parcours',
-    filterAll: 'Tout',
-    filterEducation: 'Études',
-    filterProjects: 'Projets',
-    filterWork: 'Pro',
-    greeting: 'Bonjour,',
-    iAm: 'je suis',
-    intro: 'Lead tech et spécialiste front-end à Strasbourg. Mes missions, mes projets perso et mes études, du plus récent au plus ancien, sur les écrans et dans le style de leur époque.',
+    experience: 'Expériences',
+    experiences: 'expériences professionnelles',
+    getInTouch: 'Envie d’échanger ? Écrivez-moi',
+    headOffice: 'Siège social',
+    hosting: 'Hébergement',
+    inShort: 'En bref',
+    is: 'est',
     languageSwitch: 'English',
+    leadRoles: 'rôles de lead consécutifs',
+    navigation: 'Navigation',
+    officialRecord: 'Fiche officielle',
     ongoing: 'en cours',
     open: 'Ouvrir',
     otherProjects: 'Autres projets',
     present: 'aujourd’hui',
     projects: 'Projets',
-    scrollHint: 'Faites défiler',
+    publisher: 'Directeur de la publication',
+    role: 'Lead tech',
+    specialty: 'Ingénieur Agentique',
     tagEducation: 'Études',
     tagProject: 'Projet perso',
     tagWork: 'Expérience pro',
-    timeline: 'Frise chronologique',
+    tagline: '{years} ans de développement web. Basé à Strasbourg.',
+    teamSize: 'développeurs encadrés',
+    teamSizeValue: '2 à 8',
+    vat: 'N° de TVA',
   },
 } as const satisfies Record<Language, Record<string, string>>
 
@@ -87,7 +117,10 @@ export const otherProjects = ['image-compare', 'ging', 'repo-checker', 'user-scr
 }))
 
 /** the CV files published for each language, relative to the site root */
-export const cvFiles = { en: { html: '/en/cv/', pdf: '/en/cv/romain-racamier-lafon-resume.pdf' }, fr: { html: '/fr/cv/', pdf: '/fr/cv/romain-racamier-lafon-cv.pdf' } } as const satisfies Record<Language, { html: string; pdf: string }>
+export const cvFiles = { en: { html: '/en/cv/index.html', pdf: '/en/cv/romain-racamier-lafon-resume.pdf' }, fr: { html: '/fr/cv/index.html', pdf: '/fr/cv/romain-racamier-lafon-cv.pdf' } } as const satisfies Record<
+  Language,
+  { html: string; pdf: string }
+>
 
 /** the JSON Resume of each language, straight from the data folder */
 export const resumes = { en: resumeEn, fr: resumeFr } as const satisfies Record<Language, Resume>

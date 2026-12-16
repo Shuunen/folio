@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Redesign the portfolio after jonnyczar.com: one vertical page, a floating pill nav, a three-line hero with a cut-out photo, a band of company logos, figure cards, and a work and side projects section with a sticky side menu and big white stories
+- Drop the gallery, the eras and the scroll helpers with their tests, and the unused mockups
+- Show on each work card the logo, the title, the note, three key achievements, a screenshot and an info bar with company, place, contract and period
+- Make the hero responsive: the photo keeps a minimum height on short screens, and on a narrow screen it follows the text without a hole
+- Replace the end line with a real footer: the person, the navigation, the ways to reach me, then the legal details of Humacode (EURL, SIREN, RCS Paris, SIRET, VAT, NAF/APE, head office), the publication director, the host and the email in clear
+- Keep the contact buttons apart when they wrap on two lines, and drop the parentheses around HTML and PDF
+
+### Added
+
+- Add the screenshots of the work cards as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files (eu-LISA is about 92 KB)
+- Hide the HumaCode profile from the contact links of the page, the resumes keep it
+
 ### Fixed
 
 - Type-check the Astro pages in `lint:types` with `@astrojs/ts-content-mapper`, which needs TypeScript 7.1 (`7.1.1-rc` for now)

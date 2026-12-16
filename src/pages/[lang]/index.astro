@@ -1,9 +1,7 @@
 ---
-import '../../styles/gallery.css'
-import { cvFiles, labels, otherProjects, resumes } from '../../site/content.ts'
-import { eraNames } from '../../site/eras.ts'
+import '../../styles/site.css'
+import { cvFiles, labels, legalEntity, otherProjects, resumes } from '../../site/content.ts'
 import { languages, type Language } from '../../site/language.ts'
-import { yearDigits } from '../../site/scroll.ts'
 import { buildTimeline } from '../../site/timeline.ts'
 
 export function getStaticPaths() {
@@ -14,14 +12,39 @@ const lang = Astro.params.lang as Language
 const text = labels[lang]
 const resume = resumes[lang]
 const otherLang = lang === 'en' ? 'fr' : 'en'
-const timeline = buildTimeline(lang, new Date())
-const [first] = timeline
-const profiles = resume.basics.profiles ?? []
-// the address is stored reversed and rebuilt by the script, so scrapers reading the html do not find it
-const hiddenEmail = [...(resume.basics.email ?? '')].toReversed().join('')
-const [firstName] = resume.basics.name.split(' ')
-const eraList = Object.entries(eraNames[lang])
-const digits = yearDigits(first?.displayYear ?? 0)
+const today = new Date()
+const timeline = buildTimeline(lang, today)
+const work = timeline.filter(item => item.kind === 'pro')
+const sideProjects = timeline.filter(item => item.kind === 'project')
+const education = timeline.filter(item => item.kind === 'education')
+const logos = [...new Map(work.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
+// the experience counts from the oldest job, not from the oldest diploma
+const years = today.getFullYear() - Math.min(...work.map(item => item.year).filter(year => year > 0))
+// the employer is the job in progress, the one without an end date
+const company = resume.work?.find(entry => entry.endDate === undefined)?.name
+// the title is cut in three lines of growing length, the specialty is split over the last two
+const [firstName = '', ...familyName] = resume.basics.name.split(' ')
+const [specialtyHead = '', ...specialtyTail] = text.specialty.split(' ')
+/** the position of the tooling group in the skills of the resume */
+const skillToolingIndex = 3
+/** how many entries of a skill group the card shows */
+const skillEntriesShown = 3
+// the key figures come from the summary of the resume, the number of jobs from its data
+const figures = [
+  { label: text.leadRoles, value: '5' },
+  { label: text.teamSize, value: text.teamSizeValue },
+  { label: text.experiences, value: String(work.length) },
+]
+// the skill groups shown as cards are the front-end, the tests and the tooling ones, three entries of each
+const skillGroupIndexes = [0, 1, skillToolingIndex]
+const skillGroups = skillGroupIndexes.flatMap(index => {
+  const group = resume.skills?.[index]
+  return group === undefined ? [] : [{ keywords: (group.keywords ?? []).slice(0, skillEntriesShown), name: group.name }]
+})
+// the profiles of the resume that the page does not show, they stay on the resume itself
+const hiddenProfiles = new Set(['HumaCode'])
+const profiles = (resume.basics.profiles ?? []).filter(profile => !hiddenProfiles.has(profile.network))
+const email = resume.basics.email ?? ''
 ---
 
 <html lang={lang}>
@@ -32,286 +55,210 @@ const digits = yearDigits(first?.displayYear ?? 0)
     <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&family=Open+Sans&family=Poppins&family=Roboto&family=VT323&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Montserrat:wght@400;500;600&display=swap" />
     <title>{resume.basics.name}</title>
     <meta name="description" content={resume.basics.label} />
   </head>
   <body>
-    <div class="rt" id="root" data-era="e1" data-filter="all" data-eras={JSON.stringify(Object.fromEntries(eraList))}>
-      <div class="layer l1"></div>
-      <div class="layer l2"></div>
-      <div class="layer l3"></div>
-      <div class="layer l4"></div>
-      <div class="layer l5"></div>
-      <div class="layer l6"></div>
-      <div class="layer l7"></div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#top">{resume.basics.name.split(' ')[0]}</a>
+      <a href="#work">{text.experience}</a>
+      <a href="#projects">{text.projects}</a>
+      <a href="#education">{text.education}</a>
+      <a href="#contact">{text.contact}</a>
+      <a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a>
+    </nav>
 
-      <div class="brand">
-        <div class="name">{resume.basics.name}</div>
-        <div class="odo" id="odo">
-          <span class="sr" id="odo-text" aria-live="polite">{first?.displayYear}</span>
-          {digits.map(digit => <div class="col" aria-hidden="true" style={`transform:translateY(-${digit * 1.1}em)`}>{Array.from({ length: 10 }, (_, number) => <span>{number}</span>)}</div>)}
-        </div>
-        <div class="era-name" id="era-name">{eraNames[lang].e1}</div>
+    <main id="top">
+      <header class="hero">
+          <h1>
+            <span>{firstName}<span class="sr-only"> {familyName.join(' ')}</span> {text.is}</span>{' '}
+            <span>{text.role} {specialtyHead}</span>{' '}
+            <span>{specialtyTail.join(' ')}{company === undefined ? '' : ` ${text.at} ${company}`}</span>
+          </h1>
+          <p class="tagline">{text.tagline.replace('{years}', String(years))}</p>
+          <img class="portrait" src="/me/photo.webp" alt={resume.basics.name} width="1000" height="1000" />
+        </header>
+
+      <ul class="logos">
+            {logos.map(item => <li><img src={item.logo} alt={item.caption} loading="lazy" /></li>)}
+          </ul>
+
+      <div class="wrap">
+
+        <section class="about" id="about">
+          <p>{resume.basics.summary}</p>
+        </section>
+
+        <section class="highlights">
+          <h2 class="sr-only">{text.inShort}</h2>
+          <ul class="cards highlights-grid">
+            {
+              figures.map(figure => (
+                <li class="card figure">
+                  <strong>{figure.value}</strong>
+                  <span>{figure.label}</span>
+                </li>
+              ))
+            }
+            {
+              skillGroups.map(group => (
+                <li class="card skill">
+                  <h3>{group.name}</h3>
+                  <p>{group.keywords.join(' · ')}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
       </div>
 
-      <nav class="nav" aria-label="Navigation">
-        <button type="button" id="about-open">{text.about}</button>
-        <a href={cvFiles[lang].html}>CV</a>
-        <a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a>
-      </nav>
-
-      <main class="gal" id="gal" aria-label={text.timeline} tabindex="0">
-        {
-          timeline.map(item => (
-            <section class="it" data-kind={item.kind} data-era={item.era} data-year={item.displayYear} data-follows-today={item.followsToday === true ? '' : undefined} id={item.id} style={`--pa:${item.palette.accent};--pb:${item.palette.bg};--pg:${item.palette.glow}`}>
-              {item.kind === 'intro' && (
-                <div class="hello">
-                  <h1>
-                    {text.greeting}
-                    <br />
-                    {text.iAm} {firstName}.
-                  </h1>
-                  <p>{resume.basics.label}</p>
-                  <p>{item.detail}</p>
-                  <p class="hint">{text.scrollHint} →</p>
-                </div>
-              )}
-              {item.kind !== 'intro' && item.device !== undefined && (
-                <>
-                  <div class="stage">
-                    <div class={`dev dev-${item.device.name}${item.device.frame === undefined ? '' : ' framed'}`} style={`--w:${item.device.width}px;--h:${item.device.height}px`}>
-                      {item.device.frame !== undefined && <img class="frame" src={item.device.frame.src} alt="" />}
-                      {item.kind === 'education' && item.device.name !== 'minitel' && <div class="wtitle">{item.caption}</div>}
-                      <div class="scr" style={item.device.frame === undefined ? undefined : `left:${item.device.frame.screen.left}%;top:${item.device.frame.screen.top}%;width:${item.device.frame.screen.width}%;height:${item.device.frame.screen.height}%`}>
-                        {item.kind === 'project' && <img src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
-                        {item.kind === 'pro' && (
-                          <div class="card-pro" style="background:radial-gradient(80% 80% at 30% 20%,var(--pg),var(--pb))">
-                            <div class="logo"><img src={item.logo} alt={item.caption} /></div>
-                            <strong>{item.detail}</strong>
-                            <span>{item.period}</span>
-                          </div>
-                        )}
-                        {item.kind === 'education' && (
-                          <div class="wcard">
-                            <strong>{item.caption}</strong>
-                            {item.detail}
-                            <br />
-                            {item.period}
-                          </div>
-                        )}
-                        {item.kind === 'end' && (
-                          <div class="crt">
-                            <div>3615 ROMAIN</div>
-                            <div>&nbsp;</div>
-                            {profiles.map(profile => <div><a href={profile.url}>&gt; {profile.network}</a></div>)}
-                            <div>&gt; <a href="#about" data-about>{text.email}</a><span class="blink"> █</span></div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <div class="cap">
-                    {item.tag !== '' && <div class="tag">{item.tag}</div>}
-                    <h2>
-                      {item.link === undefined ? item.caption : <a href={item.link}>{item.caption}</a>}
-                    </h2>
-                    {item.kind === 'project' && <p>{item.detail}</p>}
-                    {item.kind === 'pro' && <p>{item.note}</p>}
-                    {item.kind === 'education' && <p>{item.detail}</p>}
-                    {item.app !== undefined && <a class="open" href={item.app}>{text.open} ↗</a>}
-                    {item.kind === 'end' && <p>{item.detail}</p>}
-                  </div>
-                </>
-              )}
-            </section>
-          ))
-        }
-      </main>
-
-      <div class="bar">
-        <div class="filters" role="group" aria-label="Filtres">
-          <button type="button" data-filter="all" aria-pressed="true">{text.filterAll}</button>
-          <button type="button" data-filter="work" aria-pressed="false">{text.filterWork}</button>
-          <button type="button" data-filter="project" aria-pressed="false">{text.filterProjects}</button>
-          <button type="button" data-filter="education" aria-pressed="false">{text.filterEducation}</button>
-        </div>
-        <div class="rail" id="rail">
-          {timeline.map(item => <button type="button" data-target={item.id} data-kind={item.kind} aria-label={item.caption === '' ? text.timeline : item.caption} />)}
-        </div>
-      </div>
-
-      <div class="about" id="about" role="dialog" aria-modal="true" aria-label={text.about}>
-        <div class="about-card">
-          <img src="/me/avatar.jpg" alt={resume.basics.name} width="460" height="460" />
-          <div>
-            <h2>{resume.basics.name}</h2>
-            <p>{resume.basics.summary}</p>
+      <section class="workspace" id="work">
+        <div class="wrap workspace-grid">
+          <nav class="side" aria-label={text.experience}>
+            <p class="side-title">{text.experience}</p>
             <ul>
-              {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
-              <li><a href="#about" id="email" data-hidden={hiddenEmail}>{text.email}</a></li>
-              <li><a href={cvFiles[lang].html}>{text.cv}</a> · <a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+              {work.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
             </ul>
+            <p class="side-title">{text.projects}</p>
+            <ul>
+              {sideProjects.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
+            </ul>
+          </nav>
+
+          <div class="stories">
+            {
+              work.map(item => (
+                <article class="story" id={item.id}>
+                  {item.logo !== undefined && <img class="logo" src={item.logo} alt={item.caption} loading="lazy" />}
+                  <h2>{item.detail}</h2>
+                  {item.note !== undefined && <p class="lead">{item.note}</p>}
+                  {item.highlights !== undefined && item.highlights.length > 0 && <ul class="achievements">{item.highlights.map(line => <li>{line}</li>)}</ul>}
+                  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'}`} />}
+                  <div class="facts">
+                    <strong>{item.caption}</strong>
+                    <span>{[item.location, item.contract].filter(Boolean).join(' · ')}</span>
+                    <span>{item.period}</span>
+                  </div>
+                </article>
+              ))
+            }
+            <h2 class="group-title" id="projects">{text.projects}</h2>
+            {
+              sideProjects.map(item => (
+                <article class="story" id={item.id}>
+                  <p class="tag">{item.tag}</p>
+                  <h2>{item.caption}</h2>
+                  <p class="lead">{item.detail}</p>
+                  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
+                  <div class="facts">
+                    <span>{item.period}</span>
+                    {item.link !== undefined && <a class="button" href={item.link}>GitHub ↗</a>}
+                    {item.app !== undefined && <a class="button" href={item.app}>{text.open} ↗</a>}
+                  </div>
+                </article>
+              ))
+            }
             <p class="minor">
               {text.otherProjects} :
               {otherProjects.map((project, index) => <>{index > 0 && ', '}<a href={project.url}>{project.name}</a></>)}
             </p>
-            <button class="back" type="button" id="about-close">← {text.close}</button>
           </div>
         </div>
+      </section>
+
+      <div class="wrap">
+        <section id="education">
+          <h2>{text.education}</h2>
+          <ul class="cards">
+            {
+              education.map(item => (
+                <li class="card" id={item.id}>
+                  <h3>{item.caption}</h3>
+                  <p class="role">{item.detail}</p>
+                  <p class="meta">{item.period}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="contact" id="contact">
+          <h2>{text.getInTouch}</h2>
+          <ul>
+            <li><a class="button" href={`mailto:${email}`}>{text.email}</a></li>
+            {profiles.map(profile => <li><a class="button" href={profile.url}>{profile.network}</a></li>)}
+            <li><a class="button" href={cvFiles[lang].html}>{text.cv}</a></li>
+            <li><a class="button" href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+          </ul>
+        </section>
       </div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <p class="footer-name">{resume.basics.name}</p>
+          <p>{text.role} {text.specialty}{company === undefined ? '' : ` ${text.at} ${company}`}</p>
+          <p>{text.tagline.replace('{years}', String(years))}</p>
+        </div>
+
+        <nav aria-label={text.navigation}>
+          <h2>{text.navigation}</h2>
+          <ul>
+            <li><a href="#work">{text.experience}</a></li>
+            <li><a href="#projects">{text.projects}</a></li>
+            <li><a href="#education">{text.education}</a></li>
+            <li><a href="#contact">{text.contact}</a></li>
+            <li><a href={`/${otherLang}/`} hreflang={otherLang}>{text.languageSwitch}</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2>{text.contact}</h2>
+          <ul>
+            <li><a href={`mailto:${email}`}>{email}</a></li>
+            {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
+            <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
+            <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-company">
+          <p>{text.companyLine}</p>
+          <dl>
+            <div><dt>SIREN</dt><dd>{legalEntity.siren}</dd></div>
+            <div><dt>RCS {legalEntity.registryCity}</dt><dd>{legalEntity.siren}</dd></div>
+            <div><dt>SIRET</dt><dd>{legalEntity.siret}</dd></div>
+            <div><dt>{text.vat}</dt><dd>{legalEntity.vat}</dd></div>
+            <div><dt>{text.apeCode}</dt><dd>{legalEntity.apeCode}</dd></div>
+            <div><dt>{text.headOffice}</dt><dd>{legalEntity.address}</dd></div>
+          </dl>
+        </div>
+        <p>© {today.getFullYear()} {resume.basics.name} · {legalEntity.name}</p>
+        <p>
+          {text.publisher} : {resume.basics.name} ·
+          {text.hosting} : <a href={legalEntity.host.url} rel="noopener">{legalEntity.host.name}</a>, {legalEntity.host.address} ·
+          <a href={legalEntity.recordUrl} rel="noopener">{text.officialRecord}</a>
+        </p>
+      </div>
+    </footer>
 
     <script>
-      import { pickCurrent, yearDigits } from '../../site/scroll.ts'
-
-      /** where the current item sits in the viewport, as a share of its size */
-      const pivotRatio = 0.35
-      /** how much of an item must show before it fades in */
-      const fadeInRatio = 0.15
-      /** how far an arrow key moves the strip, in pixels */
-      const keyStep = 300
-      /** how far a wheel line moves the strip, in pixels */
-      const lineHeight = 40
-      /** the height of an odometer digit, in em */
-      const digitHeight = 1.1
-      const phoneQuery = '(max-width: 760px)'
-
-      /**
-       * Find an element of the page that must exist.
-       * @param selector - the css selector
-       * @returns the element
-       */
-      function need<Element extends HTMLElement>(selector: string) {
-        const found = document.querySelector<Element>(selector)
-        if (found === null) throw new Error(`the gallery markup has no ${selector}`)
-        return found
-      }
-
-      const isVertical = () => globalThis.matchMedia(phoneQuery).matches
-      const isShown = (item: HTMLElement) => item.offsetParent !== null
-
-      /**
-       * Turn the odometer to a year.
-       * @param odo - the odometer element
-       * @param year - the year to show
-       */
-      function showYear(odo: HTMLElement, year: number) {
-        need('#odo-text').textContent = String(year)
-        const columns = odo.querySelectorAll<HTMLElement>('.col')
-        for (const [index, digit] of yearDigits(year).entries()) columns[index]?.style.setProperty('transform', `translateY(-${digit * digitHeight}em)`)
-      }
-
-      /** Keep the era, the odometer and the rail in step with the item the visitor is looking at. */
-      function track() {
-        const root = need('#root')
-        const gallery = need('#gal')
-        const items = [...gallery.querySelectorAll<HTMLElement>('.it')]
-        // the page is built once, the items that show the current year must follow the real date
-        for (const item of items) if (item.dataset.followsToday !== undefined) item.dataset.year = String(new Date().getFullYear())
-        const dots = [...need('#rail').querySelectorAll<HTMLButtonElement>('button')]
-        const eraNames: Record<string, string> = JSON.parse(root.dataset.eras ?? '{}')
-        let shownYear = -1
-
-        /** Find which item is current and show it. */
-        function update() {
-          const vertical = isVertical()
-          const shown = items.filter(item => isShown(item))
-          const position = vertical ? gallery.scrollTop : gallery.scrollLeft
-          const spans = shown.map(item => {
-            const start = (vertical ? item.offsetTop : item.offsetLeft) - position
-            return { end: start + (vertical ? item.offsetHeight : item.offsetWidth), start }
-          })
-          const pivot = (vertical ? globalThis.innerHeight : globalThis.innerWidth) * pivotRatio
-          const current = shown[pickCurrent(spans, pivot)]
-          if (current === undefined) return
-          const era = current.dataset.era ?? 'e1'
-          root.dataset.era = era
-          need('#era-name').textContent = eraNames[era] ?? ''
-          const year = Number(current.dataset.year)
-          if (year !== shownYear) showYear(need('#odo'), year)
-          shownYear = year
-          for (const dot of dots) {
-            const target = items.find(item => item.id === dot.dataset.target)
-            dot.hidden = target === undefined || !isShown(target)
-            dot.ariaCurrent = String(dot.dataset.target === current.id)
-          }
-        }
-
-        gallery.addEventListener('scroll', update, { passive: true })
-        globalThis.addEventListener('resize', update)
-        for (const button of document.querySelectorAll<HTMLButtonElement>('.filters button'))
-          button.addEventListener('click', () => {
-            root.dataset.filter = button.dataset.filter ?? 'all'
-            for (const other of document.querySelectorAll<HTMLButtonElement>('.filters button')) other.ariaPressed = String(other === button)
-            gallery.scrollTo({ left: 0, top: 0 })
-            update()
-          })
-        update()
-      }
-
-      /** Move the strip with the wheel and the arrow keys, and fade the items in as they come. */
-      function move() {
-        const gallery = need('#gal')
-        const keySteps: Record<string, number> = { ArrowLeft: -keyStep, ArrowRight: keyStep }
-        // the wheel moves the strip sideways, like a film roll
-        gallery.addEventListener(
-          'wheel',
-          event => {
-            if (isVertical() || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
-            event.preventDefault()
-            // a mouse wheel on Firefox reports lines and not pixels, a page is the width of the strip
-            const unit = [1, lineHeight, gallery.clientWidth][event.deltaMode] ?? 1
-            gallery.scrollLeft += event.deltaY * unit
-          },
-          { passive: false },
-        )
-        gallery.addEventListener('keydown', event => {
-          const step = keySteps[event.key]
-          if (isVertical() || step === undefined) return
-          event.preventDefault()
-          gallery.scrollLeft += step
-        })
-        const observer = new globalThis.IntersectionObserver(
-          entries => {
-            for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add('in')
-          },
-          { threshold: fadeInRatio },
-        )
-        for (const item of gallery.querySelectorAll('.it')) observer.observe(item)
-        for (const dot of document.querySelectorAll<HTMLButtonElement>('#rail button'))
-          dot.addEventListener('click', () => {
-            document.querySelector(`#${globalThis.CSS.escape(dot.dataset.target ?? '')}`)?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
-          })
-      }
-
-      /** Open and close the about overlay, and build the email link the html does not hold. */
-      function about() {
-        const root = need('#root')
-        const email = need<HTMLAnchorElement>('#email')
-        const setAbout = (open: boolean) => root.classList.toggle('about-open', open)
-        // the address never sits in the html as is
-        email.href = `mailto:${[...(email.dataset.hidden ?? '')].toReversed().join('')}`
-        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-about]'))
-          link.addEventListener('click', event => {
-            event.preventDefault()
-            setAbout(true)
-          })
-        need('#about-open').addEventListener('click', () => setAbout(true))
-        need('#about-close').addEventListener('click', () => setAbout(false))
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape') setAbout(false)
-        })
-      }
-
-      // move comes first, it is the one that makes the items visible
-      // each part starts on its own, so one that throws does not leave the others unwired
-      for (const start of [move, track, about])
-        try {
-          start()
-        } catch (error) {
-          console.error(error)
-        }
+      // the side menu highlights the story that crosses the middle of the screen
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')]
+      const observer = new globalThis.IntersectionObserver(
+        entries => {
+          for (const entry of entries)
+            if (entry.isIntersecting)
+              for (const link of links) link.ariaCurrent = String(link.getAttribute('href') === `#${entry.target.id}`)
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      )
+      for (const story of document.querySelectorAll('.story')) observer.observe(story)
     </script>
   </body>
 </html>
