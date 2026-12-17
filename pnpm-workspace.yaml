@@ -21,6 +21,8 @@ packages:
 # them with "catalog:" so the whole workspace upgrades in one place
 catalog:
   '@astrojs/ts-content-mapper': ^0.2.1
+  '@fontsource-variable/archivo': ^5.3.1
+  '@fontsource-variable/montserrat': ^5.3.1
   '@base-ui/react': ^1.9.0
   '@jsonresume/jsonresume-theme-tokyo-modernist': ^1.0.12
   '@jsonresume/schema': ^1.11.0

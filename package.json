@@ -3,6 +3,8 @@
   "author": "Romain Racamier-Lafon <romain.racamier@gmail.com>",
   "bugs": "https://github.com/Shuunen/folio/issues",
   "dependencies": {
+    "@fontsource-variable/archivo": "catalog:",
+    "@fontsource-variable/montserrat": "catalog:",
     "astro": "catalog:"
   },
   "description": "My personal portfolio",

@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/montserrat/wght.css'
 import '../styles/site.css'
 import { cvFiles, labels, legalEntity } from '../site/content.ts'
 import { buildFacts } from '../site/facts.ts'
@@ -10,6 +12,9 @@ const text = labels[lang]
 const { company, email, otherLang, profiles, resume, years } = buildFacts(lang, new Date())
 const home = `/${lang}/`
 const today = new Date()
+const pageTitle = title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const preview = new URL('/me/photo.webp', Astro.site)
 ---
 
 <html lang={lang}>
@@ -18,13 +23,22 @@ const today = new Date()
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/${path}`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Montserrat:wght@400;500;600&display=swap" />
-    <title>{title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`}</title>
+    <link rel="canonical" href={canonical} />
+    <title>{pageTitle}</title>
     <meta name="description" content={resume.basics.label} />
+    <meta name="theme-color" content="#fff8ef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={resume.basics.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={resume.basics.label} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:alt" content={resume.basics.name} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
+    <a class="skip-link" href="#top">{text.skipToContent}</a>
     <nav class="nav" aria-label="Navigation">
       <a href={`${home}#top`}>{resume.basics.name.split(' ')[0]}</a>
       <a href={`${home}#work`}>{text.experience}</a>

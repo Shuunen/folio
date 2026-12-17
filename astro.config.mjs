@@ -6,4 +6,6 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   // dist/resumes is owned by the json-resume renderer, keep the site output beside it
   outDir: './dist/site',
+  // the public address of the portfolio, needed for the canonical link and the preview image of the shared links
+  site: 'https://rrl-folio.netlify.app',
 })
