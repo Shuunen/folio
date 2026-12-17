@@ -21,7 +21,7 @@ Always invoke a skill FIRST for matching requests, never answer directly.
 
 ## Layout
 
-- `data/`: the resumes themselves, one JSON Resume file per language, plus the photos and, in `data/icons/`, the company logos the work & volunteer entries point at through their `image` field.
+- `data/`: the resumes themselves, one JSON Resume file per language, plus the photos. The company logos live in `public/cv/icons/` (named `logo-<company>.svg`), one copy shared by the resumes, through their `image` field, and by the site.
 - `src/bin/json-resume-validator.cli.ts`: validates the resumes against the official schema plus a few essential checks the schema does not enforce.
 - `src/bin/json-resume-render.cli.ts`: renders every resume with every theme to HTML and PDF, and builds an index page of preview cards.
 - `src/themes/blue-buzz/`: a local JSON Resume theme, linked into the root package.

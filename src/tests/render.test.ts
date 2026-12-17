@@ -5,6 +5,14 @@ import { afterEach, beforeEach } from 'vitest'
 import { buildCard, buildIndex, escapeHtml, findBrowser, isLocalImage, langOrder, localAssets, parseArgs, readResume, renderWith, selectThemes, type Theme } from '../bin/json-resume-render.cli.ts'
 
 describe(parseArgs, () => {
+  it('reads the logos folder from -i and --icons, public/cv/icons by default', () => {
+    expect.hasAssertions()
+    expect(parseArgs([]).icons).toBe('public/cv/icons')
+    expect(parseArgs(['-i', 'logos']).icons).toBe('logos')
+    expect(parseArgs(['--icons', 'other']).icons).toBe('other')
+    expect(parseArgs(['--icons', 'other']).files).not.toContain('other')
+  })
+
   it('falls back to the default output folder and the default input glob', () => {
     expect.hasAssertions()
     const { files, out, wantsHelp } = parseArgs([])
@@ -128,10 +136,15 @@ describe(localAssets, () => {
     expect(localAssets(content, inputPath).map(asset => asset.target)).toStrictEqual(['me.jpg', 'icons/acme.png'.replaceAll('/', path.sep), 'icons/ngo.svg'.replaceAll('/', path.sep)])
   })
 
-  it('resolves each target next to the resume file', () => {
+  it('resolves the profile photo next to the resume file', () => {
+    expect.hasAssertions()
+    expect(localAssets({ basics: { image: 'me.jpg' } }, inputPath)[0]?.source).toBe(path.resolve(path.sep, 'home', 'ada', 'data', 'me.jpg'))
+  })
+
+  it('reads an icons/ logo from the shared logos folder, not from next to the resume', () => {
     expect.hasAssertions()
     const content = { work: [{ image: 'icons/acme.png' }] }
-    expect(localAssets(content, inputPath)[0]?.source).toBe(path.resolve(path.sep, 'home', 'ada', 'data', 'icons', 'acme.png'))
+    expect(localAssets(content, inputPath, path.resolve(path.sep, 'shared', 'logos'))[0]?.source).toBe(path.resolve(path.sep, 'shared', 'logos', 'acme.png'))
   })
 
   it('keeps a logo shared by two entries only once', () => {

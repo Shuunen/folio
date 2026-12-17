@@ -210,7 +210,7 @@ describe(start, () => {
       'with-logo.json': { ...resume, work: [{ image: 'icons/acme.svg', name: 'Acme', position: 'Lead' }] },
     })
     const out = path.join(directory, 'out')
-    await expect(start(['--out', out, path.join(directory, '*.json')], [localTheme])).resolves.toBe(0)
+    await expect(start(['--out', out, '--icons', path.join(directory, 'icons'), path.join(directory, '*.json')], [localTheme])).resolves.toBe(0)
     await expect(readFile(path.join(out, 'icons', 'acme.svg'), 'utf8')).resolves.toBe('<svg/>')
   })
 

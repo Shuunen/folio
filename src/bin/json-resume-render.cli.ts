@@ -78,6 +78,8 @@ const previewScale = 1
 /** the parenthesis are wrapped in brackets so glob does not read them as an extglob group */
 const defaultInput = 'data/*[(]JsonResume[)].json'
 const defaultOutput = 'dist/resumes'
+/** the company logos, shared by the resumes and by the site, a resume points at them with an `icons/` image path */
+const defaultIcons = 'public/cv/icons'
 
 const usage = `${colors.bold}json-resume-render${colors.reset} : render JSON Resume files to html & pdf with every theme listed in the README
 
@@ -87,6 +89,7 @@ ${colors.bold}Usage${colors.reset}
 ${colors.bold}Options${colors.reset}
   -h, --help          show this help
   -o, --out <folder>  output folder, defaults to ${defaultOutput}
+  -i, --icons <folder>  folder of the company logos a resume reaches with icons/…, defaults to ${defaultIcons}
   -t, --theme <name>  only render with these themes, repeatable or comma separated, defaults to all of them
 
 ${colors.bold}Environment${colors.reset}
@@ -101,28 +104,33 @@ ${colors.bold}Examples${colors.reset}
 /**
  * Parse the command line arguments
  * @param args - the raw arguments, without the node & script entries
- * @returns the input files, the output folder and the help flag
+ * @returns the input files, the output folder, the logos folder and the help flag
  */
 export function parseArgs(args: string[]) {
   const inputs: string[] = []
   const themeNames: string[] = []
   let out = defaultOutput
+  let icons = defaultIcons
   let wantsHelp = false
-  // the argument right after -o / --out or -t / --theme is that option value, not an input file
-  let pending: 'out' | 'theme' | undefined = undefined
+  // the argument right after -o / --out, -i / --icons or -t / --theme is that option value, not an input file
+  let pending: 'icons' | 'out' | 'theme' | undefined = undefined
   for (const arg of args)
     if (pending === 'out') {
       out = arg
+      pending = undefined
+    } else if (pending === 'icons') {
+      icons = arg
       pending = undefined
     } else if (pending === 'theme') {
       themeNames.push(...arg.split(',').filter(name => name.length > 0))
       pending = undefined
     } else if (arg === '-h' || arg === '--help') wantsHelp = true
     else if (arg === '-o' || arg === '--out') pending = 'out'
+    else if (arg === '-i' || arg === '--icons') pending = 'icons'
     else if (arg === '-t' || arg === '--theme') pending = 'theme'
     else inputs.push(arg)
   const files = (inputs.length === 0 ? [defaultInput] : inputs).flatMap(input => (existsSync(input) ? [input] : globSync(input)))
-  return { files: [...new Set(files)].toSorted(), out, themeNames, wantsHelp }
+  return { files: [...new Set(files)].toSorted(), icons, out, themeNames, wantsHelp }
 }
 
 /**
@@ -237,24 +245,28 @@ export function isLocalImage(image: string) {
 /**
  * Collect the local images a resume points at : the profile photo and the company logos of the work & volunteer entries
  * @param content - the parsed resume
- * @param inputPath - the absolute path of the resume file, the images are resolved next to it
+ * @param inputPath - the absolute path of the resume file, the photo is resolved next to it
+ * @param icons - the folder of the company logos, an `icons/…` image is read from there
  * @returns the assets to copy, deduplicated, in the order they appear
  */
-export function localAssets(content: Resume, inputPath: string) {
+export function localAssets(content: Resume, inputPath: string, icons = defaultIcons) {
   const images = [content.basics?.image, ...(content.work ?? []).map(entry => entry.image), ...(content.volunteer ?? []).map(entry => entry.image)]
   const targets = images.flatMap(image => (image !== undefined && isLocalImage(image) ? [path.normalize(image)] : []))
-  return [...new Set(targets)].map(target => ({ source: path.resolve(path.dirname(inputPath), target), target }))
+  const iconsPrefix = `icons${path.sep}`
+  const sourceOf = (target: string) => (target.startsWith(iconsPrefix) ? path.resolve(cwd(), icons, target.slice(iconsPrefix.length)) : path.resolve(path.dirname(inputPath), target))
+  return [...new Set(targets)].map(target => ({ source: sourceOf(target), target }))
 }
 
 /**
  * Read a resume file and figure out its language, from `meta.language` or, failing that, the `en.json` / `fr.json` ending of `meta.canonical`
  * @param file - the resume file to read
+ * @param icons - the folder of the company logos
  * @returns the resume content, its language, its output slug and its local images if any
  */
-export async function readResume(file: string) {
+export async function readResume(file: string, icons = defaultIcons) {
   const inputPath = path.resolve(cwd(), file)
   const content = JSON.parse(await readFile(inputPath, 'utf8')) as Resume
-  const assets = localAssets(content, inputPath)
+  const assets = localAssets(content, inputPath, icons)
   const canonical = content.meta?.canonical ?? ''
   const lang = content.meta?.language ?? /\/(?<lang>[a-z]{2})\.json$/u.exec(canonical)?.groups?.lang ?? 'xx'
   const slug = path
@@ -348,13 +360,14 @@ type Resumes = Awaited<ReturnType<typeof readResume>>[]
 /**
  * Read every given resume file, reporting the unreadable ones instead of failing on them
  * @param files - the resume file paths
+ * @param icons - the folder of the company logos
  * @returns the resumes that could be read
  */
-async function readResumes(files: string[]) {
+async function readResumes(files: string[], icons: string) {
   const results = await Promise.all(
     files.map(async file => {
       try {
-        return await readResume(file)
+        return await readResume(file, icons)
       } catch (error) {
         stdout.write(`${colors.red}✗${colors.reset} cannot read ${file} ${colors.dim}${error instanceof Error ? error.message : String(error)}${colors.reset}\n`)
         return undefined
@@ -467,7 +480,7 @@ async function renderAll(context: { outPath: string; resumes: Resumes; themeList
  * @returns the process exit code
  */
 export async function start(args: string[], themeList: Theme[] = themes) {
-  const { files, out, themeNames, wantsHelp } = parseArgs(args)
+  const { files, icons, out, themeNames, wantsHelp } = parseArgs(args)
   if (wantsHelp) {
     stdout.write(usage)
     return 0
@@ -480,7 +493,7 @@ export async function start(args: string[], themeList: Theme[] = themes) {
   if (selected.length === 0) return reportNoTheme(themeList, themeNames)
   const outPath = path.resolve(cwd(), out)
   await mkdir(outPath, { recursive: true })
-  const resumes = await readResumes(files)
+  const resumes = await readResumes(files, icons)
   if (resumes.length === 0) {
     stdout.write(`${colors.red}✗${colors.reset} no readable resume file\n`)
     return 1
