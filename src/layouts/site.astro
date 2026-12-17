@@ -11,6 +11,7 @@ const { lang, path = '', title } = Astro.props
 const text = labels[lang]
 const { company, email, otherLang, profiles, resume, years } = buildFacts(lang, new Date())
 const home = `/${lang}/`
+const [firstName = '', ...familyName] = resume.basics.name.split(' ')
 const today = new Date()
 const pageTitle = title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`
 const canonical = new URL(Astro.url.pathname, Astro.site)
@@ -39,14 +40,18 @@ const preview = new URL('/me/photo.webp', Astro.site)
   </head>
   <body>
     <a class="skip-link" href="#top">{text.skipToContent}</a>
-    <nav class="nav" aria-label="Navigation">
-      <a href={`${home}#top`}>{resume.basics.name.split(' ')[0]}</a>
-      <a href={`${home}#work`}>{text.experience}</a>
-      <a href={`${home}#projects`}>{text.projects}</a>
-      <a href={`${home}#education`}>{text.education}</a>
-      <a href={`${home}#contact`}>{text.contact}</a>
-      <a href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a>
-    </nav>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="mark" href={`${home}#top`}>{firstName} <span>{familyName.join(' ')}</span></a>
+        <nav aria-label="Navigation">
+          <a href={`${home}#work`}>{text.experience}</a>
+          <a href={`${home}#projects`}>{text.projects}</a>
+          <a href={`${home}#education`}>{text.education}</a>
+          <a href={`${home}#contact`}>{text.contact}</a>
+          <a class="lang" href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a>
+        </nav>
+      </div>
+    </header>
 
     <main id="top">
       <slot />
@@ -103,18 +108,5 @@ const preview = new URL('/me/photo.webp', Astro.site)
       </div>
     </footer>
 
-    <script>
-      // the side menu highlights the story that crosses the middle of the screen
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')]
-      const observer = new globalThis.IntersectionObserver(
-        entries => {
-          for (const entry of entries)
-            if (entry.isIntersecting)
-              for (const link of links) link.ariaCurrent = String(link.getAttribute('href') === `#${entry.target.id}`)
-        },
-        { rootMargin: '-45% 0px -50% 0px' },
-      )
-      for (const story of document.querySelectorAll('.story')) observer.observe(story)
-    </script>
   </body>
 </html>

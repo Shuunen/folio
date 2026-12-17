@@ -2,8 +2,11 @@ import { resumes, type Resume } from './content.ts'
 import type { Language } from './language.ts'
 import { buildTimeline } from './timeline.ts'
 
-/** how many professional experiences and side projects the home page shows, the rest lives on its own page */
-export const homeStoryCount = 2
+/** how many professional experiences the home page shows, the rest lives on its own page */
+export const homeWorkCount = 4
+
+/** how many side projects the home page shows, the rest lives on its own page */
+export const homeProjectCount = 3
 
 /** the profiles of the resume that the page does not show, they stay on the resume itself */
 const hiddenProfiles = new Set(['HumaCode'])

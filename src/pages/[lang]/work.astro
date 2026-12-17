@@ -15,20 +15,9 @@ const { work } = buildFacts(lang, new Date())
 ---
 
 <Site lang={lang} path="work/" title={text.experience}>
-  <section class="workspace listing">
-    <div class="wrap workspace-grid">
-      <nav class="side" aria-label={text.experience}>
-        <p class="side-title">{text.experience}</p>
-        <ul>
-          {work.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
-        </ul>
-        <p class="more"><a href={`/${lang}/#work`}>← {text.back}</a></p>
-      </nav>
-
-      <div class="stories">
-        <h1 class="group-title">{text.experience}</h1>
-        {work.map(item => <WorkStory item={item} />)}
-      </div>
-    </div>
-  </section>
+  <div class="wrap listing">
+    <p class="back"><a href={`/${lang}/#work`}>← {text.back}</a></p>
+    <div class="head"><h1>{text.experience}</h1></div>
+    {work.map(item => <WorkStory item={item} />)}
+  </div>
 </Site>

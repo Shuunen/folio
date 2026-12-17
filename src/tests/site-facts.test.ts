@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFacts, homeStoryCount } from '../site/facts.ts'
+import { buildFacts, homeProjectCount, homeWorkCount } from '../site/facts.ts'
 import { languages } from '../site/language.ts'
 
 describe('buildFacts', () => {
@@ -14,8 +14,8 @@ describe('buildFacts', () => {
 
   it('has more jobs and projects than the home page shows, so the full pages are worth a link', () => {
     const facts = buildFacts('en', today)
-    expect(facts.work.length).toBeGreaterThan(homeStoryCount)
-    expect(facts.sideProjects.length).toBeGreaterThan(homeStoryCount)
+    expect(facts.work.length).toBeGreaterThan(homeWorkCount)
+    expect(facts.sideProjects.length).toBeGreaterThan(homeProjectCount)
   })
 
   it.each([

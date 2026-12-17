@@ -3,7 +3,7 @@ import ProjectStory from '../../components/project-story.astro'
 import WorkStory from '../../components/work-story.astro'
 import Site from '../../layouts/site.astro'
 import { cvFiles, labels } from '../../site/content.ts'
-import { buildFacts, homeStoryCount } from '../../site/facts.ts'
+import { buildFacts, homeProjectCount, homeWorkCount } from '../../site/facts.ts'
 import { languages, type Language } from '../../site/language.ts'
 
 export function getStaticPaths() {
@@ -14,23 +14,21 @@ const lang = Astro.params.lang as Language
 const text = labels[lang]
 const today = new Date()
 const { company, education, email, profiles, resume, sideProjects: allProjects, work: allWork, years } = buildFacts(lang, today)
-const work = allWork.slice(0, homeStoryCount)
-const sideProjects = allProjects.slice(0, homeStoryCount)
+const work = allWork.slice(0, homeWorkCount)
+const otherWork = allWork.slice(homeWorkCount)
+const sideProjects = allProjects.slice(0, homeProjectCount)
 const logos = [...new Map(allWork.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
-// the title is cut in three lines of growing length, the specialty is split over the last two
-const [firstName = '', ...familyName] = resume.basics.name.split(' ')
-const [specialtyHead = '', ...specialtyTail] = text.specialty.split(' ')
 /** the position of the tooling group in the skills of the resume */
 const skillToolingIndex = 3
-/** how many entries of a skill group the card shows */
-const skillEntriesShown = 3
+/** how many entries of a skill group the page shows */
+const skillEntriesShown = 6
 // the key figures come from the summary of the resume, the number of jobs from its data
 const figures = [
   { label: text.leadRoles, value: '5' },
   { label: text.teamSize, value: text.teamSizeValue },
   { label: text.experiences, value: String(allWork.length) },
 ]
-// the skill groups shown as cards are the front-end, the tests and the tooling ones, three entries of each
+// the skill groups shown are the front-end, the tests and the tooling ones
 const skillGroupIndexes = [0, 1, skillToolingIndex]
 const skillGroups = skillGroupIndexes.flatMap(index => {
   const group = resume.skills?.[index]
@@ -39,97 +37,111 @@ const skillGroups = skillGroupIndexes.flatMap(index => {
 ---
 
 <Site lang={lang}>
-      <header class="hero">
-          <h1>
-            <span>{firstName}<span class="sr-only"> {familyName.join(' ')}</span> {text.is}</span>{' '}
-            <span>{text.role} {specialtyHead}</span>{' '}
-            <span>{specialtyTail.join(' ')}{company === undefined ? '' : ` ${text.at} ${company}`}</span>
-          </h1>
-          <p class="tagline">{text.tagline.replace('{years}', String(years))}</p>
-          <a class="button" href="#contact">{text.getInTouchButton}</a>
-          <img class="portrait" src="/me/photo.webp" alt={resume.basics.name} width="1000" height="1000" />
-        </header>
+  <header class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">{text.city}</p>
+      <h1>
+        <span class="sr-only">{resume.basics.name} {text.is} </span>{text.role}, <em>{text.specialty}</em>{company === undefined ? '' : <>{' '}{text.at} <span class="nowrap">{company}</span></>}.
+      </h1>
+      <p class="tagline">{text.tagline.replace('{years}', String(years))}</p>
+      <p class="actions">
+        <a class="button" href="#contact">{text.getInTouchButton}</a>
+        <a class="link" href={cvFiles[lang].pdf}>{text.cvPdf}</a>
+      </p>
+    </div>
+    <div class="portrait"><img src="/me/photo.webp" alt={resume.basics.name} width="1000" height="1000" /></div>
+  </header>
 
-      <ul class="logos">
-            {logos.map(item => <li><img src={item.logo} alt={item.caption} loading="lazy" /></li>)}
-          </ul>
+  <div class="logos">
+    <div class="wrap logos-inner">
+      <p>{text.workedWith}</p>
+      <ul>
+        {logos.map(item => <li><img src={item.logo} alt={item.caption} loading="lazy" /></li>)}
+      </ul>
+    </div>
+  </div>
 
-      <div class="wrap">
+  <section class="wrap intro" id="about">
+    <h2>{text.inShort}</h2>
+    <div class="intro-body">
+      <p>{resume.basics.summary}</p>
+      <ul class="figures">
+        {
+          figures.map(figure => (
+            <li>
+              <strong>{figure.value}</strong>
+              <span>{figure.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-        <section class="about" id="about">
-          <p>{resume.basics.summary}</p>
-        </section>
-
-        <section class="highlights">
-          <h2 class="sr-only">{text.inShort}</h2>
-          <ul class="cards highlights-grid">
-            {
-              figures.map(figure => (
-                <li class="card figure">
-                  <strong>{figure.value}</strong>
-                  <span>{figure.label}</span>
-                </li>
-              ))
-            }
-            {
-              skillGroups.map(group => (
-                <li class="card skill">
-                  <h3>{group.name}</h3>
-                  <p>{group.keywords.join(' · ')}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+  <section class="wrap block" id="work">
+    <div class="head">
+      <h2>{text.experience}</h2>
+      <a href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))} →</a>
+    </div>
+    {work.map(item => <WorkStory item={item} level="h3" />)}
+    <div class="more-work">
+      <strong>+{otherWork.length}</strong>
+      <div>
+        <p>{text.moreExperiences}</p>
+        <p class="names">{otherWork.map(item => item.caption).join(' · ')}</p>
       </div>
+      <a class="button" href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))} →</a>
+    </div>
+  </section>
 
-      <section class="workspace" id="work">
-        <div class="wrap workspace-grid">
-          <nav class="side" aria-label={text.experience}>
-            <p class="side-title">{text.experience}</p>
-            <ul>
-              {allWork.map(item => <li><a href={work.includes(item) ? `#${item.id}` : `/${lang}/work/#${item.id}`}>{item.caption}</a></li>)}
-            </ul>
-            <p class="side-title">{text.projects}</p>
-            <ul>
-              {allProjects.map(item => <li><a href={sideProjects.includes(item) ? `#${item.id}` : `/${lang}/projects/#${item.id}`}>{item.caption}</a></li>)}
-            </ul>
-          </nav>
+  <section class="wrap block" id="projects">
+    <div class="head">
+      <h2>{text.projects}</h2>
+      <a href={`/${lang}/projects/`}>{text.seeAllProjects} →</a>
+    </div>
+    <div class="projects">
+      {sideProjects.map(item => <ProjectStory item={item} level="h3" open={text.open} />)}
+    </div>
+  </section>
 
-          <div class="stories">
-            {work.map(item => <WorkStory item={item} />)}
-            <p class="more"><a class="button" href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))}</a></p>
-            <h2 class="group-title" id="projects">{text.projects}</h2>
-            {sideProjects.map(item => <ProjectStory item={item} open={text.open} />)}
-            <p class="more"><a class="button" href={`/${lang}/projects/`}>{text.seeAllProjects}</a></p>
-          </div>
-        </div>
-      </section>
+  <section class="wrap block" id="skills">
+    <div class="head"><h2>{text.skills}</h2></div>
+    <ul class="skills">
+      {
+        skillGroups.map(group => (
+          <li>
+            <h3>{group.name}</h3>
+            <p>{group.keywords.join(' · ')}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-      <div class="wrap">
-        <section id="education">
-          <h2>{text.education}</h2>
-          <ul class="cards">
-            {
-              education.map(item => (
-                <li class="card" id={item.id}>
-                  <h3>{item.caption}</h3>
-                  <p class="role">{item.detail}</p>
-                  <p class="meta">{item.period}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+  <section class="wrap block" id="education">
+    <div class="head"><h2>{text.education}</h2></div>
+    <ul class="education">
+      {
+        education.map(item => (
+          <li id={item.id}>
+            <p class="period">{item.period}</p>
+            <h3>{item.caption}</h3>
+            <p class="detail">{item.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-        <section class="contact" id="contact">
-          <h2>{text.getInTouch}</h2>
-          <ul>
-            <li><a class="button" href={`mailto:${email}`}>{text.email}</a></li>
-            {profiles.map(profile => <li><a class="button" href={profile.url}>{profile.network}</a></li>)}
-            <li><a class="button" href={cvFiles[lang].html}>{text.cv}</a></li>
-            <li><a class="button" href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
-          </ul>
-        </section>
-      </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>{text.getInTouch}</h2>
+      <a class="mail" href={`mailto:${email}`}>{email}</a>
+      <ul>
+        {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
+        <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
+        <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+      </ul>
+    </div>
+  </section>
 </Site>

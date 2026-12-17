@@ -52,6 +52,7 @@ export const labels = {
     is: 'is',
     languageSwitch: 'Français',
     leadRoles: 'consecutive lead roles',
+    moreExperiences: 'more professional experiences',
     navigation: 'Navigation',
     officialRecord: 'Official record',
     ongoing: 'ongoing',
@@ -63,6 +64,7 @@ export const labels = {
     role: 'Tech Lead',
     seeAllProjects: 'See all projects',
     seeAllWork: 'See all {count} experiences',
+    skills: 'Skills',
     skipToContent: 'Skip to content',
     specialty: 'Agentic Engineer',
     tagEducation: 'Education',
@@ -72,6 +74,7 @@ export const labels = {
     teamSize: 'developers led',
     teamSizeValue: '2 to 8',
     vat: 'VAT no.',
+    workedWith: 'Companies I have worked with',
   },
   fr: {
     apeCode: 'Code NAF/APE',
@@ -97,6 +100,7 @@ export const labels = {
     is: 'est',
     languageSwitch: 'English',
     leadRoles: 'rôles de lead consécutifs',
+    moreExperiences: 'autres expériences professionnelles',
     navigation: 'Navigation',
     officialRecord: 'Fiche officielle',
     ongoing: 'en cours',
@@ -108,6 +112,7 @@ export const labels = {
     role: 'Lead tech',
     seeAllProjects: 'Voir tous les projets',
     seeAllWork: 'Voir les {count} expériences',
+    skills: 'Compétences',
     skipToContent: 'Aller au contenu',
     specialty: 'Ingénieur Agentique',
     tagEducation: 'Études',
@@ -117,6 +122,7 @@ export const labels = {
     teamSize: 'développeurs encadrés',
     teamSizeValue: '2 à 8',
     vat: 'N° de TVA',
+    workedWith: 'Entreprises avec lesquelles j’ai travaillé',
   },
 } as const satisfies Record<Language, Record<string, string>>
 

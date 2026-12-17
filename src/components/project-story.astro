@@ -1,18 +1,21 @@
 ---
 import type { TimelineItem } from '../site/timeline.ts'
 
-type Props = { item: TimelineItem; open: string }
-const { item, open } = Astro.props
+type Props = { item: TimelineItem; level?: 'h2' | 'h3'; open: string }
+const { item, level: Heading = 'h2', open } = Astro.props
 ---
 
-<article class="story" id={item.id}>
+<article class="project" id={item.id}>
+  {item.image !== undefined && (
+    <figure style={`background:${item.surface ?? 'transparent'}`}>
+      <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'}`} />
+    </figure>
+  )}
   <p class="tag">{item.tag}</p>
-  <h2>{item.caption}</h2>
+  <Heading>{item.caption}</Heading>
   <p class="lead">{item.detail}</p>
-  {item.image !== undefined && <img class="shot" src={item.image} alt="" loading="lazy" style={`object-position:${item.imagePosition ?? 'center top'};background:${item.surface ?? 'transparent'}`} />}
-  <div class="facts">
-    <span>{item.period}</span>
-    {item.link !== undefined && <a class="button" href={item.link}>GitHub ↗</a>}
-    {item.app !== undefined && <a class="button" href={item.app}>{open} ↗</a>}
-  </div>
+  <p class="links">
+    {item.link !== undefined && <a href={item.link}>GitHub ↗</a>}
+    {item.app !== undefined && <a href={item.app}>{open} ↗</a>}
+  </p>
 </article>

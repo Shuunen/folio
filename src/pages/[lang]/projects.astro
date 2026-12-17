@@ -15,24 +15,15 @@ const { sideProjects } = buildFacts(lang, new Date())
 ---
 
 <Site lang={lang} path="projects/" title={text.projects}>
-  <section class="workspace listing">
-    <div class="wrap workspace-grid">
-      <nav class="side" aria-label={text.projects}>
-        <p class="side-title">{text.projects}</p>
-        <ul>
-          {sideProjects.map(item => <li><a href={`#${item.id}`}>{item.caption}</a></li>)}
-        </ul>
-        <p class="more"><a href={`/${lang}/#projects`}>← {text.back}</a></p>
-      </nav>
-
-      <div class="stories">
-        <h1 class="group-title">{text.projects}</h1>
-        {sideProjects.map(item => <ProjectStory item={item} open={text.open} />)}
-        <p class="minor">
-          {text.otherProjects} :
-          {otherProjects.map((project, index) => <>{index > 0 && ', '}<a href={project.url}>{project.name}</a></>)}
-        </p>
-      </div>
+  <div class="wrap listing">
+    <p class="back"><a href={`/${lang}/#projects`}>← {text.back}</a></p>
+    <div class="head"><h1>{text.projects}</h1></div>
+    <div class="projects">
+      {sideProjects.map(item => <ProjectStory item={item} open={text.open} />)}
     </div>
-  </section>
+    <p class="minor">
+      {text.otherProjects} :
+      {otherProjects.map((project, index) => <>{index > 0 && ', '}<a href={project.url}>{project.name}</a></>)}
+    </p>
+  </div>
 </Site>
