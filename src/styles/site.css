@@ -151,6 +151,7 @@ em {
   align-items: center;
   display: inline-flex;
   font-size: 1.05rem;
+  gap: 0.3em;
   /* 44px tall at least, the size of a finger */
   min-height: 2.75rem;
   text-decoration: none;
@@ -310,7 +311,7 @@ em {
   background: var(--accent);
   border-radius: 999px 999px 0 0;
   content: '';
-  inset: 6% 4% 0;
+  inset: 14% 0 0;
   position: absolute;
 }
 
