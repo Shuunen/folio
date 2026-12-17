@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildFacts, homeProjectCount, homeWorkCount, skillChips, yearsSince } from '../site/facts.ts'
+import { resumes } from '../site/content.ts'
+import { buildFacts, homeProjectCount, homeWorkCount, shownSkills, skillChips, yearsSince } from '../site/facts.ts'
 import { languages } from '../site/language.ts'
 
 describe('buildFacts', () => {
@@ -41,6 +42,10 @@ describe('buildFacts', () => {
     expect(facts.company).toBeUndefined()
     expect(facts.email).toBe('')
     expect(facts.profiles).toStrictEqual([])
+  })
+
+  it('counts no experience when no job has a start date', () => {
+    expect(buildFacts('en', today, { basics: { name: 'Nobody' }, work: [{ name: 'Acme' }] }).years).toBe(0)
   })
 })
 
@@ -84,5 +89,20 @@ describe('the figures of the home page', () => {
 
   it('counts a job without position as no lead role', () => {
     expect(buildFacts('en', today, { basics: { name: 'Nobody' }, work: [{ name: 'Acme' }] }).leadRoles).toBe(0)
+  })
+})
+
+describe('shownSkills', () => {
+  it.each(languages)('picks the front-end, tests and tooling groups of the %s resume', language => {
+    expect(shownSkills(resumes[language]).map(group => group.chips.length > 0)).toStrictEqual([true, true, true])
+  })
+
+  it('finds the groups by name whatever their order, and leaves out the missing ones', () => {
+    const skills = [{ keywords: ['Vitest'], name: 'Tests & qualité' }, { keywords: ['Vue'], name: 'Front-end' }, { name: 'Other' }]
+    expect(shownSkills({ basics: { name: 'Nobody' }, skills }).map(group => group.name)).toStrictEqual(['Front-end', 'Tests & qualité'])
+  })
+
+  it('shows a group without keywords as an empty one', () => {
+    expect(shownSkills({ basics: { name: 'Nobody' }, skills: [{ name: 'Front-end' }] })).toStrictEqual([{ chips: [], name: 'Front-end' }])
   })
 })

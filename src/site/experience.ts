@@ -75,7 +75,8 @@ function sortHighlights(highlights: readonly string[] | undefined) {
  * @returns the details of the job, without its neighbours
  */
 function experienceOf(item: TimelineItem, resume: Resume): Omit<Experience, 'next' | 'previous'> {
-  const entry = resume.work?.find(job => job.name === item.caption)
+  // only the jobs reach this point, and every job knows its place in the resume
+  const entry = resume.work?.[Number(item.workIndex)]
   const { achievements, environment, impact } = sortHighlights(entry?.highlights)
   return {
     achievements,
@@ -106,6 +107,14 @@ export function buildExperiences(lang: Language, today: Date, resume: Resume = r
   const jobs = buildTimeline(lang, today, resume)
     .filter(item => item.kind === 'pro')
     .map(item => experienceOf(item, resume))
+  const seen = new Map<string, number>()
+  for (const job of jobs) {
+    if (job.slug === '') throw new Error(`the job "${job.caption}" has no name to build its page url from`)
+    const count = (seen.get(job.slug) ?? 0) + 1
+    seen.set(job.slug, count)
+    // a second stint at the same company gets its own page
+    if (count > 1) job.slug = `${job.slug}-${count}`
+  }
   const linkOf = (job: Omit<Experience, 'next' | 'previous'> | undefined) => (job === undefined ? undefined : { caption: job.caption, slug: job.slug })
   return jobs.map((job, index) => ({ ...job, next: linkOf(jobs[index + 1]), previous: linkOf(jobs[index - 1]) }))
 }

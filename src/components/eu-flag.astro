@@ -55,11 +55,18 @@ const { label } = Astro.props as { label: string }
         star.setAttribute('cy', String(centerY - Math.cos(angle) * starRadius + lift(along, time)))
       }
     }
+    let running = false
     const frame = (time: number) => {
       draw(time)
-      globalThis.requestAnimationFrame(frame)
+      if (running) globalThis.requestAnimationFrame(frame)
     }
     if (still) draw(0)
-    else globalThis.requestAnimationFrame(frame)
+    else
+      // the cloth only waves while the flag is on screen
+      new globalThis.IntersectionObserver(entries => {
+        const visible = entries.some(entry => entry.isIntersecting)
+        if (visible && !running) globalThis.requestAnimationFrame(frame)
+        running = visible
+      }).observe(flag)
   }
 </script>

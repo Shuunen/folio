@@ -4,7 +4,7 @@ import '@fontsource-variable/montserrat/wght.css'
 import '../styles/site.css'
 import { cvFiles, labels, legalEntity } from '../site/content.ts'
 import { buildFacts } from '../site/facts.ts'
-import type { Language } from '../site/language.ts'
+import { locales, type Language } from '../site/language.ts'
 
 type Props = { lang: Language; path?: string; title?: string }
 const { lang, path = '', title } = Astro.props
@@ -35,13 +35,18 @@ const preview = new URL('/me/photo.webp', Astro.site)
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={resume.basics.label} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang} />
+    <meta property="og:locale" content={locales[lang]} />
     <meta property="og:image" content={preview} />
     <meta property="og:image:alt" content={resume.basics.name} />
     <meta name="twitter:card" content="summary" />
     <script is:inline>
       // before the first paint, so the page never flashes the wrong theme
       document.documentElement.className += ' js'
+      // once the page has loaded, if the bundled script never ran, the blocks it reveals would stay invisible, so give up on hiding them
+      if (document.documentElement.dataset.ready === undefined)
+        globalThis.addEventListener('load', () => {
+          if (document.documentElement.dataset.ready === undefined) document.documentElement.classList.remove('js')
+        })
       try {
         const theme = localStorage.getItem('theme')
         if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
@@ -97,7 +102,7 @@ const preview = new URL('/me/photo.webp', Astro.site)
         <div>
           <h2>{text.contact}</h2>
           <ul>
-            <li><a href={`mailto:${email}`}>Gmail</a></li>
+            <li><a href={`mailto:${email}`}>{text.writeEmail}</a></li>
             {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
             <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
             <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
@@ -139,6 +144,7 @@ const preview = new URL('/me/photo.webp', Astro.site)
           // the storage is blocked, the choice lasts until the page closes
         }
       })
+      root.dataset.ready = 'true'
       // the blocks rise a little when they come into view
       const reveal = new globalThis.IntersectionObserver(
         entries => {

@@ -89,12 +89,6 @@ describe('buildTimeline details', () => {
     expect([jouve?.image, jouve?.imagePosition, jouve?.location, jouve?.contract]).toStrictEqual(['/work/ants-01-w800.avif', 'center top', 'Mayenne', 'Apprenticeship · Work-study'])
   })
 
-  it('keeps at most three achievements per job, without links nor tech stack lines', () => {
-    const jobs = buildTimeline('en', today).filter(item => item.kind === 'pro')
-    const lines = jobs.flatMap(item => item.highlights ?? [])
-    expect([jobs.every(item => (item.highlights?.length ?? 0) <= 3), lines.some(line => line.includes('http') || line.startsWith('Environment')), lines.length > 0]).toStrictEqual([true, false, true])
-  })
-
   it('points every job screenshot to a file of the public folder', () => {
     const shots = buildTimeline('en', today).filter(item => item.kind === 'pro' && item.image !== undefined)
     expect([shots.length > 0, shots.every(item => existsSync(`public${item.image}`))]).toStrictEqual([true, true])
@@ -112,7 +106,7 @@ describe('buildTimeline with a bare resume', () => {
   const diploma = timeline.find(item => item.kind === 'education')
 
   it('shows a job without name, role, logo or known company with empty details', () => {
-    expect([job?.caption, job?.detail, job?.logo, job?.note, job?.image, job?.location, job?.contract, job?.highlights]).toStrictEqual(['', '', undefined, undefined, undefined, undefined, undefined, []])
+    expect([job?.caption, job?.detail, job?.logo, job?.note, job?.image, job?.location, job?.contract]).toStrictEqual(['', '', undefined, undefined, undefined, undefined, undefined])
   })
 
   it('shows a diploma without a study type with an empty detail', () => {

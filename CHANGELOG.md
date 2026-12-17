@@ -6,30 +6,30 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- Redesign the portfolio after jonnyczar.com: one vertical page, a floating pill nav, a three-line hero with a cut-out photo, a band of company logos, figure cards, and a work and side projects section with a sticky side menu and big white stories
-- Drop the gallery, the eras and the scroll helpers with their tests, and the unused mockups
-- Show on each work card the logo, the title, the note, three key achievements, a screenshot and an info bar with company, place, contract and period
-- Make the hero responsive: the photo keeps a minimum height on short screens, and on a narrow screen it follows the text without a hole
+- Redesign the portfolio as an editorial page: a top bar, a hero with a portrait in an arch, rows for the jobs and a block listing the other experiences, in a light and a dark theme
+- Show on each job card the logo, the title, the note, a screenshot and the info of the company, the place, the contract and the period, and list the full jobs and side projects on their own pages
 - Replace the end line with a real footer: the person, the navigation, the ways to reach me, then the legal details of Humacode (EURL, SIREN, RCS Paris, SIRET, VAT, NAF/APE, head office), the publication director, the host and the email in clear
-- Keep the contact buttons apart when they wrap on two lines, and drop the parentheses around HTML and PDF
+- Keep a single folder of company logos, `public/cv/icons/`, cropped of their empty margins and shared by the resumes and the site
+- Self-host the fonts, add the canonical and social preview tags and a skip link
+- Build the site in `pnpm check`, so a broken page fails the CI
 
 ### Added
 
-- Add the screenshots of the work cards as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files (eu-LISA is about 92 KB)
+- Add a detail page for each job and each side project, with the tools as chips, the result and the neighbour jobs, a second stint at the same company gets its own url
+- Add the client logos, the key figures that count up, the skill chips with the daily tools first, a terminal that answers a few commands and an animated EU flag next to the employer
+- Add the `--icons` option to the resume render to pick the folder of the company logos
+- Add the screenshots of the jobs as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files
 - Hide the HumaCode profile from the contact links of the page, the resumes keep it
 
 ### Fixed
 
-- Type-check the Astro pages in `lint:types` with `@astrojs/ts-content-mapper`, which needs TypeScript 7.1 (`7.1.1-rc` for now)
-- Keep the gallery ids unique, refresh the current year when the page opens, treat a malformed start date as undated, redirect to English without scripts, and drop the unused `scrollRatio` helper
-- Start the gallery movement, tracking and about overlay separately, so one that fails does not leave the others dead
-- Open only the about overlay from the Minitel email link, and not the mail client too
-- Load the fonts of the eras, announce the year once to screen readers, and drop the meta refresh that raced the language redirect
-- Serve `regex-converter` with a plain `script-src 'self'` and remove the `csp-nonce` plugin, a nonce committed in `_headers` protected nothing
-- Use the catalog for `@vite-pwa/assets-generator` and `repo-check`, and update the docs for `pnpm dev` and `pnpm dev:resumes`
-- Scroll the gallery at a normal speed with a mouse wheel that reports lines, like Firefox does
-- Keep the gallery items visible when scripts are off, the fade-in only applies when scripting is enabled
-- Build the Astro site in `pnpm check`, so a broken page fails the CI and not the Netlify deploy
+- Type-check the Astro pages in `lint:types` with `@astrojs/ts-content-mapper`, which needs TypeScript 7.1 (`7.1.1-rc` for now), and declare the Astro client types so the CSS imports type-check without a generated `.astro` folder
+- Keep Space and the keyboard activation working on buttons and links, the terminal only takes the keys typed elsewhere on the page
+- Answer `unknown command` in the terminal for names like `constructor`, and read the localised labels of the flag and the terminal input
+- Give the Open Graph locale its territory (`en_US`, `fr_FR`), and count no years of experience for a resume without dated job instead of `-Infinity`
+- Make the facts of the page follow the resume they are given, and pick the skill groups of the home page by name instead of by position
+- Cache the output of the site build in `turbo.json`, show the revealed blocks again when the page script fails and wave the flag only while it is on screen
+- Use the catalog for `@vite-pwa/assets-generator` and `repo-check`, serve `regex-converter` with a plain `script-src 'self'` and remove the `csp-nonce` plugin, a nonce committed in `_headers` protected nothing
 
 ## [5.1.0] - 2026-12-12
 

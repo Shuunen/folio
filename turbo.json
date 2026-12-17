@@ -5,7 +5,8 @@
   "tasks": {
     "//#build:site": {
       "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
+      "outputLogs": "errors-only",
+      "outputs": ["dist/site/**"]
     },
     "//#check:resume:custom": {
       "dependsOn": ["//#lint:install"],

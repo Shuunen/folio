@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { cvFiles, formatDate, labels, legalEntity, otherProjects, resumes } from '../site/content.ts'
-import { languages, pickLanguage, redirectToLanguage } from '../site/language.ts'
+import { languages, locales, pickLanguage, redirectToLanguage } from '../site/language.ts'
 
 describe('pickLanguage', () => {
   it.each([
@@ -92,5 +92,11 @@ describe('legalEntity', () => {
     expect(legalEntity.host.name).toBe('Netlify, Inc.')
     expect(legalEntity.host.address).toMatch(/^\d+ .+, USA$/u)
     expect(legalEntity.host.url.startsWith('https://')).toBe(true)
+  })
+})
+
+describe('locales', () => {
+  it.each(languages)('gives the %s page an Open Graph locale with a territory', language => {
+    expect(locales[language]).toMatch(new RegExp(`^${language}_[A-Z]{2}$`, 'u'))
   })
 })

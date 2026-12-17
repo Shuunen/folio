@@ -48,6 +48,22 @@ describe('buildExperiences with a small resume', () => {
     expect([job?.impact, job?.summary, job?.next, job?.previous]).toStrictEqual([undefined, undefined, undefined, undefined])
   })
 
+  it('gives a second stint at the same company its own page and its own highlights', () => {
+    const work = [
+      { endDate: '2019-01-01', highlights: ['First stint'], name: 'Acme', startDate: '2018-01-01' },
+      { highlights: ['Second stint'], name: 'Acme', startDate: '2021-01-01' },
+    ]
+    const jobs = buildExperiences('en', today, { basics: { name: 'Nobody' }, work })
+    expect(jobs.map(job => [job.slug, job.achievements])).toStrictEqual([
+      ['acme', ['Second stint']],
+      ['acme-2', ['First stint']],
+    ])
+  })
+
+  it('refuses a job without a name, it has no url', () => {
+    expect(() => buildExperiences('en', today, { basics: { name: 'Nobody' }, work: [{ startDate: '2020-01-01' }] })).toThrow('has no name')
+  })
+
   it('copes with a resume without job', () => {
     expect(buildExperiences('en', today, { basics: { name: 'Nobody' } })).toStrictEqual([])
   })

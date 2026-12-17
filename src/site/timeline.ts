@@ -15,8 +15,6 @@ export type TimelineItem = {
   detail: string
   /** the punchy title of the card of a job */
   headline?: string
-  /** the main achievements of a job, without links nor tech stack line */
-  highlights?: string[]
   id: string
   image?: string
   imagePosition?: string
@@ -33,15 +31,14 @@ export type TimelineItem = {
   /** what kind of item it is, in words */
   tag: string
   /** the year the item started, the current year for the job in progress */
+  /** the position of the job in the work list of the resume */
+  workIndex?: number
   year: number
   /** the color behind the picture of a project */
   surface?: string
 }
 
 type Dated = { item: TimelineItem; start: string }
-
-/** how many achievements a job card shows */
-const highlightsShown = 3
 
 /** sorts after every real month, so the job in progress comes first */
 const ongoingStart = '9999-12'
@@ -74,18 +71,6 @@ function startOf(date: string | undefined) {
 }
 
 /**
- * Keep the achievements worth showing on a card.
- * @param highlights - the highlights of a resume job
- * @returns the first ones, without the tech stack line and the links
- */
-function achievementsOf(highlights: readonly string[] | undefined) {
-  return (highlights ?? [])
-    .filter(line => !/^environment\s*:|^environnement\s*:/iu.test(line))
-    .map(line => line.replaceAll(/\s*https?:\/\/\S+/gu, '').trim())
-    .slice(0, highlightsShown)
-}
-
-/**
  * Write the period of a resume entry.
  * @param entry - the dates of the entry
  * @param entry.endDate - the end of the entry, undefined when it is ongoing
@@ -107,7 +92,7 @@ function periodOf(entry: { endDate?: string; startDate?: string }, lang: Languag
  */
 function workItems(resume: Resume, lang: Language, currentYear: number): Dated[] {
   const text = labels[lang]
-  return (resume.work ?? []).map(entry => {
+  return (resume.work ?? []).map((entry, index) => {
     const key = companyKey(entry.image)
     const company = companies[key]
     const { month, year: startYear } = startOf(entry.startDate)
@@ -119,7 +104,6 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
         contract: entry.description,
         detail: entry.position ?? '',
         headline: company?.headline?.[lang],
-        highlights: achievementsOf(entry.highlights),
         id: key,
         image: company?.shot?.image,
         imagePosition: company?.shot?.position,
@@ -130,6 +114,7 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
         note: company?.note[lang],
         period: periodOf(entry, lang),
         tag: `${text.tagWork} · ${ongoing ? text.ongoing : year}`,
+        workIndex: index,
         year,
       },
       start: ongoing ? ongoingStart : month,

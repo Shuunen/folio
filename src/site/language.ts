@@ -3,6 +3,9 @@ export const languages = ['en', 'fr'] as const
 
 export type Language = (typeof languages)[number]
 
+/** the Open Graph locale of each language, which wants a territory too */
+export const locales: Record<Language, string> = { en: 'en_US', fr: 'fr_FR' }
+
 /**
  * Pick the language matching a browser language list.
  * @param browserLanguages - the languages of the browser, most preferred first

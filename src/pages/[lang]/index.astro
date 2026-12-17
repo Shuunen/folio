@@ -4,7 +4,7 @@ import ProjectCard from '../../components/project-card.astro'
 import WorkCard from '../../components/work-card.astro'
 import Site from '../../layouts/site.astro'
 import { clientLogos, cvFiles, deliveredProjects, europeanCompanies, labels } from '../../site/content.ts'
-import { buildFacts, homeProjectCount, homeWorkCount, skillChips, skillsShown } from '../../site/facts.ts'
+import { buildFacts, homeProjectCount, homeWorkCount, shownSkills } from '../../site/facts.ts'
 import { languages, type Language } from '../../site/language.ts'
 
 export function getStaticPaths() {
@@ -20,13 +20,7 @@ const otherWork = allWork.slice(homeWorkCount)
 const sideProjects = allProjects.slice(0, homeProjectCount)
 // the employers first, then the clients met through the consulting firms, what does not fit in two rows is cut by the style
 const employerLogos = [...new Map(allWork.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
-/** the position of the tooling group in the skills of the resume */
-const skillToolingIndex = 3
-// the skill groups shown are the front-end, the tests and the tooling ones
-const skillGroups = [0, 1, skillToolingIndex].flatMap(index => {
-  const group = resume.skills?.[index]
-  return group === undefined ? [] : [{ chips: skillChips(group.keywords ?? [], skillsShown), name: group.name }]
-})
+const skillGroups = shownSkills(resume)
 const figures = [
   { label: text.figureYears, suffix: '', value: years },
   { label: text.figureLeads, suffix: '', value: leadRoles },
@@ -36,6 +30,7 @@ const figures = [
 const firstOther = otherWork[0]?.caption ?? ''
 const lastOther = otherWork.at(-1)?.caption ?? ''
 const terminal = {
+  inputLabel: text.terminalInput,
   replies: { coffee: text.termCoffee, contact: text.termContact, help: text.termHelp, stack: text.termStack, sudo: text.termSudo, whoami: text.termWhoami, years: text.termYears.replace('{years}', String(years)) },
   unknown: text.terminalUnknown,
 }
@@ -51,7 +46,7 @@ const showFlag = company !== undefined && europeanCompanies.includes(company)
           company === undefined ? '' : (
             <>
               <br />
-              {text.at} <span class="nowrap">{company}{showFlag && <> <EuFlag label="European Union" /></>}</span>
+              {text.at} <span class="nowrap">{company}{showFlag && <> <EuFlag label={text.europeanUnion} /></>}</span>
             </>
           )
         }
@@ -213,7 +208,7 @@ const showFlag = company !== undefined && europeanCompanies.includes(company)
   // the terminal of the footer answers a few commands, it needs the script so it stays hidden without it
   const terminalBox = document.querySelector<HTMLElement>('[data-terminal]')
   if (terminalBox !== null) {
-    const data = JSON.parse(terminalBox.dataset.terminal ?? '{}') as { replies: Record<string, string>; unknown: string }
+    const data = JSON.parse(terminalBox.dataset.terminal ?? '{}') as { inputLabel: string; replies: Record<string, string>; unknown: string }
     const body = terminalBox.querySelector<HTMLElement>('.term-body')
     terminalBox.hidden = false
     const print = (content: string) => {
@@ -229,7 +224,7 @@ const showFlag = company !== undefined && europeanCompanies.includes(company)
       input.autocomplete = 'off'
       input.spellcheck = false
       input.placeholder = '█'
-      input.setAttribute('aria-label', 'terminal')
+      input.setAttribute('aria-label', data.inputLabel)
       line.innerHTML = '<span class="term-prompt">➜</span><span class="term-path">~</span>'
       line.append(input)
       body?.append(line)
@@ -239,7 +234,7 @@ const showFlag = company !== undefined && europeanCompanies.includes(company)
         const typed = document.createElement('span')
         typed.textContent = input.value
         input.replaceWith(typed)
-        if (command !== '') print(data.replies[command] ?? data.unknown.replace('{command}', command))
+        if (command !== '') print(Object.hasOwn(data.replies, command) ? (data.replies[command] ?? '') : data.unknown.replace('{command}', command))
         prompt(true)
       })
       if (focus) input.focus({ preventScroll: true })
