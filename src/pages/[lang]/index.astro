@@ -244,11 +244,11 @@ const showFlag = company !== undefined && europeanCompanies.includes(company)
       })
       if (focus) input.focus({ preventScroll: true })
     }
-    // every printable key typed on the page lands in the terminal, unless the user is typing somewhere else
+    // every printable key typed on the page lands in the terminal, unless the user is typing somewhere else or on a control, and never Space, which scrolls and activates controls
     document.addEventListener('keydown', event => {
       const target = event.target as HTMLElement
-      const typing = target.closest('input, textarea, select, [contenteditable]') !== null
-      if (typing || event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey || terminalBox.offsetParent === null) return
+      const typing = target.closest('input, textarea, select, button, a, summary, [contenteditable]') !== null
+      if (typing || event.key.length !== 1 || event.key === ' ' || event.ctrlKey || event.metaKey || event.altKey || terminalBox.offsetParent === null) return
       body?.querySelector('input')?.focus({ preventScroll: true })
     })
     terminalBox.addEventListener('click', () => body?.querySelector('input')?.focus())
