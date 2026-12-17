@@ -1,0 +1,38 @@
+---
+import Site from '../../../layouts/site.astro'
+import { labels } from '../../../site/content.ts'
+import { buildFacts } from '../../../site/facts.ts'
+import { languages, type Language } from '../../../site/language.ts'
+import type { TimelineItem } from '../../../site/timeline.ts'
+
+export function getStaticPaths() {
+  const today = new Date()
+  return languages.flatMap(lang => buildFacts(lang, today).sideProjects.map(project => ({ params: { lang, slug: project.id }, props: { project } })))
+}
+
+const lang = Astro.params.lang as Language
+const { project } = Astro.props as { project: TimelineItem }
+const text = labels[lang]
+---
+
+<Site lang={lang} path={`projects/${project.id}/`} title={project.caption}>
+  <div class="wrap xp">
+    <p class="back"><a href={`/${lang}/projects/`}>← {text.allProjects}</a></p>
+    <div class="xp-hero">
+      <div>
+        <p class="eyebrow">{project.tag}</p>
+        <h1>{project.caption}</h1>
+        <p class="summary">{project.detail}</p>
+        <p class="actions">
+          {project.app !== undefined && <a class="button" href={project.app}>{text.open} ↗</a>}
+          {project.link !== undefined && <a class={project.app === undefined ? 'button' : 'button ghost'} href={project.link}>GitHub ↗</a>}
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt>{text.projectYear}</dt><dd>{project.period}</dd></div>
+        {project.link !== undefined && <div><dt>{text.projectCode}</dt><dd><a href={project.link}>GitHub</a></dd></div>}
+      </dl>
+    </div>
+    {project.image !== undefined && <img class="cover" src={project.image} alt="" style={`background:${project.surface ?? 'var(--paper-deep)'};object-position:${project.imagePosition ?? 'center top'}`} />}
+  </div>
+</Site>

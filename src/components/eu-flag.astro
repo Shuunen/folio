@@ -1,0 +1,65 @@
+---
+const { label } = Astro.props as { label: string }
+---
+
+<svg class="eu-flag" viewBox="-8 -8 44 41" role="img" aria-label={label}>
+  <g class="flag-grow">
+    <g transform="rotate(-9 2.3 32)">
+      <path class="flag-cloth" fill="#039" d="M3 2.5h24v16H3z"></path>
+      <g class="flag-stars" fill="#fc0"><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle><circle r="0.85"></circle></g>
+      <rect x="1.5" y="0.5" width="1.6" height="31" rx="0.8" fill="currentColor"></rect>
+      <circle cx="2.3" cy="1" r="1.4" fill="currentColor"></circle>
+    </g>
+  </g>
+</svg>
+
+<script>
+  // the flag is redrawn at every frame as a real vector shape, its cloth ripples like in the wind and the stars ride the wave
+  const flagLeft = 3
+  const flagTop = 2.5
+  const flagWidth = 24
+  const flagHeight = 16
+  const starCount = 12
+  const starRadius = 5
+  const steps = 24
+  const amplitude = 1.5
+  const ripple = 0.5
+  const speed = 0.004
+  const fullTurn = 360
+  const halfTurn = 180
+  const starAngle = (Math.PI * (fullTurn / starCount)) / halfTurn
+  const centerX = 15
+  const centerY = 10.5
+  const still = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // how far the cloth is lifted at a distance along the flag, nothing at the pole and more at the free end
+  const lift = (along: number, time: number) => amplitude * (along / flagWidth) * Math.sin(along * ripple - time * speed)
+
+  for (const flag of document.querySelectorAll('.eu-flag')) {
+    const cloth = flag.querySelector('.flag-cloth')
+    const stars = [...flag.querySelectorAll('.flag-stars circle')]
+    const draw = (time: number) => {
+      const top: string[] = []
+      const bottom: string[] = []
+      for (let step = 0; step <= steps; step += 1) {
+        const along = (flagWidth * step) / steps
+        const dy = lift(along, time)
+        top.push(`${flagLeft + along} ${flagTop + dy}`)
+        bottom.unshift(`${flagLeft + along} ${flagTop + flagHeight + dy}`)
+      }
+      cloth?.setAttribute('d', `M${top.join('L')}L${bottom.join('L')}Z`)
+      for (const [index, star] of stars.entries()) {
+        const angle = index * starAngle
+        const along = centerX - flagLeft + Math.sin(angle) * starRadius
+        star.setAttribute('cx', String(flagLeft + along))
+        star.setAttribute('cy', String(centerY - Math.cos(angle) * starRadius + lift(along, time)))
+      }
+    }
+    const frame = (time: number) => {
+      draw(time)
+      globalThis.requestAnimationFrame(frame)
+    }
+    if (still) draw(0)
+    else globalThis.requestAnimationFrame(frame)
+  }
+</script>

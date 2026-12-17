@@ -1,5 +1,5 @@
 ---
-import WorkStory from '../../components/work-story.astro'
+import WorkCard from '../../components/work-card.astro'
 import Site from '../../layouts/site.astro'
 import { labels } from '../../site/content.ts'
 import { buildFacts } from '../../site/facts.ts'
@@ -18,6 +18,8 @@ const { work } = buildFacts(lang, new Date())
   <div class="wrap listing">
     <p class="back"><a href={`/${lang}/#work`}>← {text.back}</a></p>
     <div class="head"><h1>{text.experience}</h1></div>
-    {work.map(item => <WorkStory item={item} />)}
+    <div class="cards">
+      {work.map(item => <WorkCard item={item} lang={lang} />)}
+    </div>
   </div>
 </Site>

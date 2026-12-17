@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { resumes } from '../site/content.ts'
+import { buildExperiences, experienceSlug } from '../site/experience.ts'
+import { languages } from '../site/language.ts'
+
+const today = new Date('2026-12-12')
+
+describe.each(languages)('buildExperiences in %s', lang => {
+  const experiences = buildExperiences(lang, today)
+
+  it('has one page per job of the resume, with its own url', () => {
+    expect(experiences).toHaveLength(resumes[lang].work?.length ?? 0)
+    expect(new Set(experiences.map(experience => experience.slug)).size).toBe(experiences.length)
+  })
+
+  it('links every job to the one before and the one after, none past the ends', () => {
+    expect([experiences[0]?.previous, experiences.at(-1)?.next]).toStrictEqual([undefined, undefined])
+    expect(experiences[0]?.next?.slug).toBe(experiences[1]?.slug)
+    expect(experiences[1]?.previous?.slug).toBe(experiences[0]?.slug)
+  })
+
+  it('keeps the tech stack line out of the achievements and splits it into tools', () => {
+    const euLisa = experiences.find(experience => experience.slug === 'eu-lisa')
+    expect(euLisa?.environment).toContain('TypeScript')
+    expect(euLisa?.achievements.some(line => /^environ/iu.test(line))).toBe(false)
+  })
+
+  it('gives the impact apart from the achievements, without its label', () => {
+    const batvoice = experiences.find(experience => experience.slug === 'batvoice-ai')
+    expect(batvoice?.impact).toBeTypeOf('string')
+    expect(batvoice?.impact).not.toMatch(/^impact/iu)
+    expect(batvoice?.achievements.some(line => /^impact/iu.test(line))).toBe(false)
+  })
+
+  it('removes the links from the achievements', () => {
+    expect(experiences.flatMap(experience => experience.achievements).some(line => line.includes('http'))).toBe(false)
+  })
+
+  it('shows a headline on every card, the one written for the company or else its note', () => {
+    expect(experiences.every(experience => experience.headline !== '')).toBe(true)
+  })
+})
+
+describe('buildExperiences with a small resume', () => {
+  it('copes with a job without highlights, without summary and without company note', () => {
+    const [job] = buildExperiences('en', today, { basics: { name: 'Nobody' }, work: [{ name: 'Acme', position: 'Developer', startDate: '2020-01-01' }] })
+    expect(job).toMatchObject({ achievements: [], environment: [], headline: 'Developer', slug: 'acme' })
+    expect([job?.impact, job?.summary, job?.next, job?.previous]).toStrictEqual([undefined, undefined, undefined, undefined])
+  })
+
+  it('copes with a resume without job', () => {
+    expect(buildExperiences('en', today, { basics: { name: 'Nobody' } })).toStrictEqual([])
+  })
+})
+
+describe('experienceSlug', () => {
+  it.each([
+    ['Eu-Lisa', 'eu-lisa'],
+    ['Batvoice AI', 'batvoice-ai'],
+    ['Amundi WeSave', 'amundi-wesave'],
+  ])('turns %s into %s', (caption, expected) => {
+    expect(experienceSlug(caption)).toBe(expected)
+  })
+})

@@ -1,9 +1,10 @@
 ---
-import ProjectStory from '../../components/project-story.astro'
-import WorkStory from '../../components/work-story.astro'
+import EuFlag from '../../components/eu-flag.astro'
+import ProjectCard from '../../components/project-card.astro'
+import WorkCard from '../../components/work-card.astro'
 import Site from '../../layouts/site.astro'
-import { cvFiles, labels } from '../../site/content.ts'
-import { buildFacts, homeProjectCount, homeWorkCount } from '../../site/facts.ts'
+import { clientLogos, cvFiles, deliveredProjects, europeanCompanies, labels } from '../../site/content.ts'
+import { buildFacts, homeProjectCount, homeWorkCount, skillChips, skillsShown } from '../../site/facts.ts'
 import { languages, type Language } from '../../site/language.ts'
 
 export function getStaticPaths() {
@@ -13,27 +14,32 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Language
 const text = labels[lang]
 const today = new Date()
-const { company, education, email, profiles, resume, sideProjects: allProjects, work: allWork, years } = buildFacts(lang, today)
+const { company, education, email, freelanceYears, leadRoles, profiles, resume, sideProjects: allProjects, work: allWork, years } = buildFacts(lang, today)
 const work = allWork.slice(0, homeWorkCount)
 const otherWork = allWork.slice(homeWorkCount)
 const sideProjects = allProjects.slice(0, homeProjectCount)
-const logos = [...new Map(allWork.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
+// the employers first, then the clients met through the consulting firms, what does not fit in two rows is cut by the style
+const employerLogos = [...new Map(allWork.filter(item => item.logo !== undefined).map(item => [item.logo, item])).values()]
 /** the position of the tooling group in the skills of the resume */
 const skillToolingIndex = 3
-/** how many entries of a skill group the page shows */
-const skillEntriesShown = 6
-// the key figures come from the summary of the resume, the number of jobs from its data
-const figures = [
-  { label: text.leadRoles, value: '5' },
-  { label: text.teamSize, value: text.teamSizeValue },
-  { label: text.experiences, value: String(allWork.length) },
-]
 // the skill groups shown are the front-end, the tests and the tooling ones
-const skillGroupIndexes = [0, 1, skillToolingIndex]
-const skillGroups = skillGroupIndexes.flatMap(index => {
+const skillGroups = [0, 1, skillToolingIndex].flatMap(index => {
   const group = resume.skills?.[index]
-  return group === undefined ? [] : [{ keywords: (group.keywords ?? []).slice(0, skillEntriesShown), name: group.name }]
+  return group === undefined ? [] : [{ chips: skillChips(group.keywords ?? [], skillsShown), name: group.name }]
 })
+const figures = [
+  { label: text.figureYears, suffix: '', value: years },
+  { label: text.figureLeads, suffix: '', value: leadRoles },
+  { label: text.figureFreelance, suffix: '', value: freelanceYears },
+  { label: text.figureProjects, suffix: '+', value: deliveredProjects },
+]
+const firstOther = otherWork[0]?.caption ?? ''
+const lastOther = otherWork.at(-1)?.caption ?? ''
+const terminal = {
+  replies: { coffee: text.termCoffee, contact: text.termContact, help: text.termHelp, stack: text.termStack, sudo: text.termSudo, whoami: text.termWhoami, years: text.termYears.replace('{years}', String(years)) },
+  unknown: text.terminalUnknown,
+}
+const showFlag = company !== undefined && europeanCompanies.includes(company)
 ---
 
 <Site lang={lang}>
@@ -41,41 +47,47 @@ const skillGroups = skillGroupIndexes.flatMap(index => {
     <div class="hero-text">
       <p class="eyebrow">{text.city}</p>
       <h1>
-        <span class="sr-only">{resume.basics.name} {text.is} </span>{text.role}, <em>{text.specialty}</em>{company === undefined ? '' : <>{' '}{text.at} <span class="nowrap">{company}</span></>}.
+        <span class="sr-only">{resume.basics.name} {text.is} </span>{text.role},<br /><em>{text.specialty}</em>{
+          company === undefined ? '' : (
+            <>
+              <br />
+              {text.at} <span class="nowrap">{company}{showFlag && <> <EuFlag label="European Union" /></>}</span>
+            </>
+          )
+        }
       </h1>
-      <p class="tagline">{text.tagline.replace('{years}', String(years))}</p>
+      <p class="tagline">{text.tagline}</p>
       <p class="actions">
         <a class="button" href="#contact">{text.getInTouchButton}</a>
-        <a class="link" href={cvFiles[lang].pdf}>{text.cvPdf}</a>
+        <a class="button ghost" href={cvFiles[lang].pdf}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg>
+          {text.cvPdf}
+        </a>
       </p>
     </div>
     <div class="portrait"><img src="/me/photo.webp" alt={resume.basics.name} width="1000" height="1000" /></div>
   </header>
 
-  <div class="logos">
+  <div class="logos" aria-label={text.workedWith} role="group">
     <div class="wrap logos-inner">
-      <p>{text.workedWith}</p>
       <ul>
-        {logos.map(item => <li><img src={item.logo} alt={item.caption} loading="lazy" /></li>)}
+        {employerLogos.map(item => <li><img src={item.logo} alt={item.caption} loading="lazy" /></li>)}
+        {clientLogos.map(client => <li><img src={client.src} alt={client.name} loading="lazy" /></li>)}
       </ul>
     </div>
   </div>
 
-  <section class="wrap intro" id="about">
-    <h2>{text.inShort}</h2>
-    <div class="intro-body">
-      <p>{resume.basics.summary}</p>
-      <ul class="figures">
-        {
-          figures.map(figure => (
-            <li>
-              <strong>{figure.value}</strong>
-              <span>{figure.label}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <section class="wrap stats" id="about">
+    <ul class="figures">
+      {
+        figures.map(figure => (
+          <li class="reveal">
+            <strong data-count={figure.value} data-suffix={figure.suffix}>{figure.value}{figure.suffix}</strong>
+            <span>{figure.label}</span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="wrap block" id="work">
@@ -83,35 +95,37 @@ const skillGroups = skillGroupIndexes.flatMap(index => {
       <h2>{text.experience}</h2>
       <a href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))} →</a>
     </div>
-    {work.map(item => <WorkStory item={item} level="h3" />)}
-    <div class="more-work">
-      <strong>+{otherWork.length}</strong>
-      <div>
-        <p>{text.moreExperiences}</p>
-        <p class="names">{otherWork.map(item => item.caption).join(' · ')}</p>
-      </div>
-      <a class="button" href={`/${lang}/work/`}>{text.seeAllWork.replace('{count}', String(allWork.length))} →</a>
+    <div class="cards">
+      {work.map(item => <WorkCard item={item} lang={lang} />)}
     </div>
+    <a class="pile reveal" href={`/${lang}/work/`}>
+      <div class="in">
+        <strong>+{otherWork.length}</strong>
+        <span>{text.moreRange.replace('{first}', firstOther).replace('{last}', lastOther)} <i>{text.seeAll} →</i></span>
+      </div>
+    </a>
   </section>
 
   <section class="wrap block" id="projects">
     <div class="head">
       <h2>{text.projects}</h2>
-      <a href={`/${lang}/projects/`}>{text.seeAllProjects} →</a>
+      <a href={`/${lang}/projects/`}>{text.seeAllProjects.replace('{count}', String(allProjects.length))} →</a>
     </div>
-    <div class="projects">
-      {sideProjects.map(item => <ProjectStory item={item} level="h3" open={text.open} />)}
+    <div class="cards">
+      {sideProjects.map(item => <ProjectCard item={item} lang={lang} />)}
     </div>
   </section>
 
   <section class="wrap block" id="skills">
-    <div class="head"><h2>{text.skills}</h2></div>
+    <div class="head"><h2>{text.skills}</h2><p class="note">{text.dailyToolsNote}</p></div>
     <ul class="skills">
       {
         skillGroups.map(group => (
-          <li>
+          <li class="reveal">
             <h3>{group.name}</h3>
-            <p>{group.keywords.join(' · ')}</p>
+            <ul class="chips">
+              {group.chips.map(chip => <li class={chip.daily ? 'chip daily' : 'chip'}>{chip.name}</li>)}
+            </ul>
           </li>
         ))
       }
@@ -136,12 +150,108 @@ const skillGroups = skillGroupIndexes.flatMap(index => {
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>{text.getInTouch}</h2>
-      <a class="mail" href={`mailto:${email}`}>{email}</a>
-      <ul>
-        {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
-        <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
-        <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
+      <ul class="contact-buttons">
+        <li><a href={`mailto:${email}`}>{text.writeEmail}</a></li>
+        {profiles.map(profile => <li class="alt"><a href={profile.url}>{profile.network}</a></li>)}
+        <li class="alt"><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
       </ul>
+      <div class="term" hidden data-terminal={JSON.stringify(terminal)} aria-label={text.terminalLabel} role="group">
+        <div class="term-dots"><i></i><i></i><i></i></div>
+        <div class="term-body"></div>
+      </div>
     </div>
   </section>
 </Site>
+
+<script>
+  /** the number of frames the figures take to count up, in milliseconds */
+  const countDuration = 1400
+  /** the cubic ease-out power */
+  const easePower = 3
+  /** the middle of the portrait, to measure where the pointer is from there */
+  const half = 0.5
+
+  // the key figures count up when they come into view
+  const countUp = new globalThis.IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const element = entry.target as HTMLElement
+        countUp.unobserve(element)
+        const target = Number(element.dataset.count)
+        const suffix = element.dataset.suffix ?? ''
+        const start = performance.now()
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - start) / countDuration)
+          element.textContent = `${Math.round(target * (1 - (1 - progress) ** easePower))}${progress < 1 ? '' : suffix}`
+          if (progress < 1) globalThis.requestAnimationFrame(step)
+        }
+        globalThis.requestAnimationFrame(step)
+      }
+    },
+    { threshold: 0.4 },
+  )
+  if (!globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches) 
+    for (const element of document.querySelectorAll<HTMLElement>('[data-count]')) {
+      element.textContent = '0'
+      countUp.observe(element)
+    }
+  
+
+  // the arch and the photo follow the pointer a little
+  const portrait = document.querySelector<HTMLElement>('.portrait')
+  portrait?.addEventListener('pointermove', event => {
+    const box = portrait.getBoundingClientRect()
+    portrait.style.setProperty('--px', String((event.clientX - box.left) / box.width - half))
+    portrait.style.setProperty('--py', String((event.clientY - box.top) / box.height - half))
+  })
+  portrait?.addEventListener('pointerleave', () => {
+    portrait.style.removeProperty('--px')
+    portrait.style.removeProperty('--py')
+  })
+
+  // the terminal of the footer answers a few commands, it needs the script so it stays hidden without it
+  const terminalBox = document.querySelector<HTMLElement>('[data-terminal]')
+  if (terminalBox !== null) {
+    const data = JSON.parse(terminalBox.dataset.terminal ?? '{}') as { replies: Record<string, string>; unknown: string }
+    const body = terminalBox.querySelector<HTMLElement>('.term-body')
+    terminalBox.hidden = false
+    const print = (content: string) => {
+      const out = document.createElement('div')
+      out.className = 'term-out'
+      out.textContent = content
+      body?.append(out)
+    }
+    const prompt = (focus: boolean) => {
+      const line = document.createElement('div')
+      line.className = 'term-line'
+      const input = document.createElement('input')
+      input.autocomplete = 'off'
+      input.spellcheck = false
+      input.placeholder = '█'
+      input.setAttribute('aria-label', 'terminal')
+      line.innerHTML = '<span class="term-prompt">➜</span><span class="term-path">~</span>'
+      line.append(input)
+      body?.append(line)
+      input.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return
+        const command = input.value.trim().toLowerCase()
+        const typed = document.createElement('span')
+        typed.textContent = input.value
+        input.replaceWith(typed)
+        if (command !== '') print(data.replies[command] ?? data.unknown.replace('{command}', command))
+        prompt(true)
+      })
+      if (focus) input.focus({ preventScroll: true })
+    }
+    // every printable key typed on the page lands in the terminal, unless the user is typing somewhere else
+    document.addEventListener('keydown', event => {
+      const target = event.target as HTMLElement
+      const typing = target.closest('input, textarea, select, [contenteditable]') !== null
+      if (typing || event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey || terminalBox.offsetParent === null) return
+      body?.querySelector('input')?.focus({ preventScroll: true })
+    })
+    terminalBox.addEventListener('click', () => body?.querySelector('input')?.focus())
+    prompt(false)
+  }
+</script>

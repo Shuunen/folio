@@ -1,15 +1,45 @@
-import { resumes, type Resume } from './content.ts'
+import { dailyTools, freelanceSince, resumes, type Resume } from './content.ts'
 import type { Language } from './language.ts'
 import { buildTimeline } from './timeline.ts'
 
 /** how many professional experiences the home page shows, the rest lives on its own page */
-export const homeWorkCount = 4
+export const homeWorkCount = 3
+
+/** how many months a year has */
+const monthsInYear = 12
+
+/** how many skills of a group the home page shows */
+export const skillsShown = 11
 
 /** how many side projects the home page shows, the rest lives on its own page */
 export const homeProjectCount = 3
 
 /** the profiles of the resume that the page does not show, they stay on the resume itself */
 const hiddenProfiles = new Set(['HumaCode'])
+
+/**
+ * Count the whole years since a month, rounded to the nearest one.
+ * @param since - the month it started, as YYYY-MM
+ * @param today - the date the site is built
+ * @returns the years elapsed, 0 when it has not started yet
+ */
+export function yearsSince(since: string, today: Date) {
+  const [year = 0, month = 1] = since.split('-').map(Number)
+  const months = (today.getFullYear() - year) * monthsInYear + (today.getMonth() + 1 - month)
+  return Math.max(0, Math.round(months / monthsInYear))
+}
+
+/**
+ * Turn the keywords of a skill group into the chips of the page, the daily tools first.
+ * @param keywords - the keywords of the group, each one can hold several comma separated skills
+ * @param shown - how many chips to keep
+ * @returns the chips, with a flag for the tools used every day
+ */
+export function skillChips(keywords: readonly string[], shown: number) {
+  const names = keywords.flatMap(keyword => keyword.split(',').map(name => name.trim())).filter(name => name !== '')
+  const chips = names.map(name => ({ daily: dailyTools.includes(name), name }))
+  return [...chips.filter(chip => chip.daily), ...chips.filter(chip => !chip.daily)].slice(0, shown)
+}
 
 /**
  * Gather what every page of the portfolio needs from the resume of a language.
@@ -28,6 +58,8 @@ export function buildFacts(lang: Language, today: Date, resume: Resume = resumes
     company: resume.work?.find(entry => entry.endDate === undefined)?.name,
     education: timeline.filter(item => item.kind === 'education'),
     email: resume.basics.email ?? '',
+    freelanceYears: yearsSince(freelanceSince, today),
+    leadRoles: (resume.work ?? []).filter(entry => /lead/iu.test(entry.position ?? '')).length,
     otherLang: lang === 'en' ? 'fr' : ('en' as Language),
     profiles: (resume.basics.profiles ?? []).filter(profile => !hiddenProfiles.has(profile.network)),
     resume,

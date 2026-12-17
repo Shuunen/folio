@@ -13,6 +13,8 @@ export type TimelineItem = {
   /** the type of contract of a job, like Freelance · On-site */
   contract?: string
   detail: string
+  /** the punchy title of the card of a job */
+  headline?: string
   /** the main achievements of a job, without links nor tech stack line */
   highlights?: string[]
   id: string
@@ -24,6 +26,8 @@ export type TimelineItem = {
   /** where a job took place */
   location?: string
   logo?: string
+  /** a figure of the card of a job, like 8 developers led */
+  metric?: { label: string; value: string }
   note?: string
   period: string
   /** what kind of item it is, in words */
@@ -114,6 +118,7 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
         caption: entry.name ?? '',
         contract: entry.description,
         detail: entry.position ?? '',
+        headline: company?.headline?.[lang],
         highlights: achievementsOf(entry.highlights),
         id: key,
         image: company?.shot?.image,
@@ -121,6 +126,7 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
         kind: 'pro',
         location: entry.location,
         logo: entry.image === undefined ? undefined : `/cv/${entry.image}`,
+        metric: company?.metric === undefined ? undefined : { label: company.metric.label[lang], value: company.metric.value },
         note: company?.note[lang],
         period: periodOf(entry, lang),
         tag: `${text.tagWork} · ${ongoing ? text.ongoing : year}`,

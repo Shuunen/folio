@@ -1,5 +1,5 @@
 ---
-import ProjectStory from '../../components/project-story.astro'
+import ProjectCard from '../../components/project-card.astro'
 import Site from '../../layouts/site.astro'
 import { labels, otherProjects } from '../../site/content.ts'
 import { buildFacts } from '../../site/facts.ts'
@@ -18,8 +18,8 @@ const { sideProjects } = buildFacts(lang, new Date())
   <div class="wrap listing">
     <p class="back"><a href={`/${lang}/#projects`}>← {text.back}</a></p>
     <div class="head"><h1>{text.projects}</h1></div>
-    <div class="projects">
-      {sideProjects.map(item => <ProjectStory item={item} open={text.open} />)}
+    <div class="cards">
+      {sideProjects.map(item => <ProjectCard item={item} lang={lang} />)}
     </div>
     <p class="minor">
       {text.otherProjects} :

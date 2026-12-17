@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFacts, homeProjectCount, homeWorkCount } from '../site/facts.ts'
+import { buildFacts, homeProjectCount, homeWorkCount, skillChips, yearsSince } from '../site/facts.ts'
 import { languages } from '../site/language.ts'
 
 describe('buildFacts', () => {
@@ -41,5 +41,48 @@ describe('buildFacts', () => {
     expect(facts.company).toBeUndefined()
     expect(facts.email).toBe('')
     expect(facts.profiles).toStrictEqual([])
+  })
+})
+
+describe('yearsSince', () => {
+  it.each([
+    ['2024-01', '2026-12-17', 3],
+    ['2024-01', '2026-09-15', 3],
+    ['2024-01', '2026-06-15', 2],
+    ['2024-01', '2023-05-01', 0],
+  ])('counts %s up to %s as %i years', (since, date, expected) => {
+    expect(yearsSince(since, new Date(date))).toBe(expected)
+  })
+})
+
+describe('skillChips', () => {
+  it('splits the comma separated keywords and puts the daily tools first', () => {
+    const chips = skillChips(['Angular, TypeScript', 'Vue 3, Nuxt'], 10)
+    expect(chips.map(chip => chip.name)).toStrictEqual(['TypeScript', 'Vue 3', 'Angular', 'Nuxt'])
+    expect(chips.map(chip => chip.daily)).toStrictEqual([true, true, false, false])
+  })
+
+  it('keeps only the asked number of chips and drops the empty ones', () => {
+    expect(skillChips(['a, , b, c'], 2).map(chip => chip.name)).toStrictEqual(['a', 'b'])
+  })
+})
+
+describe('the figures of the home page', () => {
+  const today = new Date('2026-06-15')
+
+  it.each(languages)('counts the lead roles of the %s resume', language => {
+    expect(buildFacts(language, today).leadRoles).toBe(8)
+  })
+
+  it('counts the years of freelance up to the build date', () => {
+    expect(buildFacts('en', new Date('2026-12-17')).freelanceYears).toBe(3)
+  })
+
+  it('counts no lead role in a resume without job', () => {
+    expect(buildFacts('en', today, { basics: { name: 'Nobody' } }).leadRoles).toBe(0)
+  })
+
+  it('counts a job without position as no lead role', () => {
+    expect(buildFacts('en', today, { basics: { name: 'Nobody' }, work: [{ name: 'Acme' }] }).leadRoles).toBe(0)
   })
 })

@@ -1,0 +1,67 @@
+---
+import Site from '../../../layouts/site.astro'
+import { labels } from '../../../site/content.ts'
+import { buildExperiences, type Experience } from '../../../site/experience.ts'
+import { languages, type Language } from '../../../site/language.ts'
+
+export function getStaticPaths() {
+  const today = new Date()
+  return languages.flatMap(lang => buildExperiences(lang, today).map(experience => ({ params: { lang, slug: experience.slug }, props: { experience } })))
+}
+
+const lang = Astro.params.lang as Language
+const { experience } = Astro.props as { experience: Experience }
+const text = labels[lang]
+const facts = [
+  { label: text.experienceRole, value: experience.position },
+  { label: text.experiencePeriod, value: experience.period },
+  { label: text.experiencePlace, value: experience.location },
+  { label: text.experienceContract, value: experience.contract },
+].filter(fact => fact.value !== undefined && fact.value !== '')
+---
+
+<Site lang={lang} path={`experiences/${experience.slug}/`} title={experience.caption}>
+  <div class="wrap xp">
+    <p class="back"><a href={`/${lang}/work/`}>← {text.allExperiences}</a></p>
+    <div class="xp-hero">
+      <div>
+        {experience.logo !== undefined && <img class="logo" src={experience.logo} alt={experience.caption} />}
+        <p class="eyebrow">{experience.caption}</p>
+        <h1>{experience.headline}</h1>
+        {experience.summary !== undefined && <p class="summary">{experience.summary}</p>}
+      </div>
+      <dl class="facts">
+        {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+      </dl>
+    </div>
+    {experience.image !== undefined && <img class="cover" src={experience.image} alt={text.shotAlt.replace('{company}', experience.caption)} style={`object-position:${experience.imagePosition ?? 'center top'}`} />}
+    <div class="xp-body">
+      <h2>{text.whatIDid}</h2>
+      <ul class="achievements">
+        {experience.achievements.map(line => <li>{line}</li>)}
+      </ul>
+      {
+        experience.impact !== undefined && (
+          <>
+            <h2>{text.results}</h2>
+            <p class="impact">{experience.impact}</p>
+          </>
+        )
+      }
+      {
+        experience.environment.length > 0 && (
+          <>
+            <h2>{text.environment}</h2>
+            <ul class="chips">
+              {experience.environment.map(tool => <li class="chip">{tool}</li>)}
+            </ul>
+          </>
+        )
+      }
+    </div>
+    <nav class="xp-nav" aria-label={text.experience}>
+      {experience.previous !== undefined && <a href={`/${lang}/experiences/${experience.previous.slug}/`}><small>← {text.previousExperience}</small>{experience.previous.caption}</a>}
+      {experience.next !== undefined && <a class="next" href={`/${lang}/experiences/${experience.next.slug}/`}><small>{text.nextExperience} →</small>{experience.next.caption}</a>}
+    </nav>
+  </div>
+</Site>

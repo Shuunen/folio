@@ -79,8 +79,11 @@ export const projects: readonly Project[] = [
   },
 ]
 
-/** a line about the work done at each company, and a screenshot of what was built there when there is one */
-export const companies: Record<string, { note: Record<Language, string>; shot?: { image: string; position?: string } }> = {
+/** a figure shown on the card of a job, like 8 developers */
+type Metric = { label: Record<Language, string>; value: string }
+
+/** a headline for the card of a job, a figure, a line about the work done at each company, and a screenshot of what was built there when there is one */
+export const companies: Record<string, { headline?: Record<Language, string>; metric?: Metric; note: Record<Language, string>; shot?: { image: string; position?: string } }> = {
   'logo-alyotech': {
     note: { en: 'SINOE redesign for ADEME, AccessiWeb Bronze certification.', fr: 'Refonte du site SINOE de l’ADEME, certification AccessiWeb Bronze.' },
     shot: { image: '/work/ademe-01-w800.avif' },
@@ -90,20 +93,28 @@ export const companies: Record<string, { note: Record<Language, string>; shot?: 
     shot: { image: '/work/optus-01-w800.avif' },
   },
   'logo-amundi': {
+    headline: { en: 'A fully typed application', fr: 'Une application entièrement typée' },
+    metric: { label: { en: 'people', fr: 'personnes' }, value: '4' },
     note: { en: 'Co-tech lead of a team of 4, migration to TypeScript.', fr: 'Co-lead tech d’une équipe de 4 personnes, migration vers TypeScript.' },
 
     shot: { image: '/work/wesave-01-w800.avif' },
   },
   'logo-batvoice': {
+    headline: { en: 'Vue 2 to Vue 3, no breakage', fr: 'Vue 2 vers Vue 3, sans casse' },
+    metric: { label: { en: 'people', fr: 'personnes' }, value: '3' },
     note: { en: 'Complete migration of the application from Vue 2 to Vue 3.', fr: 'Migration complète de l’application de Vue 2 vers Vue 3.' },
 
     shot: { image: '/work/batvoice.svg' },
   },
   'logo-collectif-energie': {
+    headline: { en: 'One monorepo, six people aligned', fr: 'Un seul monorepo, six personnes alignées' },
+    metric: { label: { en: 'people', fr: 'personnes' }, value: '6' },
     note: { en: 'Tech lead of a team of 6 around a monorepo.', fr: 'Lead tech d’une équipe de 6 personnes autour d’un monorepo.' },
     shot: { image: '/work/collectif-energie-01-w800.avif' },
   },
   'logo-eu-lisa': {
+    headline: { en: 'Tech lead, European applications', fr: 'Lead tech, applications européennes' },
+    metric: { label: { en: 'developers led', fr: 'développeurs encadrés' }, value: '8' },
     note: { en: 'Tech lead of a team of 8 developers, involved in the recruitment.', fr: 'Lead tech d’une équipe de 8 développeurs, participation au recrutement.' },
 
     shot: { image: '/work/eulisa.svg' },

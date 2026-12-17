@@ -14,9 +14,28 @@
   --rule: #ddd0ba;
   --accent: #c23b18;
   --accent-on-dark: #ff8a65;
-  --btn-hover: #2f4573;
+  --card: #fff;
+  /* the text on a block painted with the ink color */
+  --on-ink: #fff8ef;
+  /* the dark blocks, the contact area and the footer */
+  --night: #14213d;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --text: 'Montserrat Variable', system-ui, sans-serif;
+}
+
+/* the dark theme, picked with the button of the top bar and remembered by the browser */
+[data-theme='dark'] {
+  --ink: #fff3e4;
+  --ink-soft: #b9b4c4;
+  --paper: #0e1630;
+  --paper-deep: #18224a;
+  --rule: #2a3566;
+  --accent: #ff8a65;
+  --card: #162049;
+  --on-ink: #0e1630;
+  --night: #070c1d;
+  color-scheme: dark;
 }
 
 html {
@@ -33,16 +52,30 @@ html {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 
   .project:hover .shot {
     transform: none;
   }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .flag-grow,
+  .term input::placeholder {
+    animation: none !important;
+  }
 }
 
 body {
   background: var(--paper);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
   color: var(--ink);
   font-family: var(--text);
   font-size: 1rem;
@@ -61,10 +94,10 @@ h3,
 .mark,
 .mail,
 .figures strong,
-.more-work strong {
+.pile strong {
   color: var(--ink);
   font-family: var(--display);
-  font-stretch: 125%;
+  font-stretch: 112%;
   font-weight: 700;
   letter-spacing: -0.03em;
   margin: 0;
@@ -110,7 +143,7 @@ em {
 .skip-link {
   background: var(--ink);
   border-radius: 999px;
-  color: #fff;
+  color: var(--on-ink);
   left: 1rem;
   padding: 0.75rem 1.25rem;
   position: fixed;
@@ -121,7 +154,7 @@ em {
 }
 
 .skip-link:focus-visible {
-  color: #fff;
+  color: var(--on-ink);
   outline-color: var(--accent);
   transform: translateY(0);
 }
@@ -129,7 +162,7 @@ em {
 /*----- top bar -----*/
 
 .bar {
-  background: rgb(255 248 239 / 90%);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
   position: sticky;
@@ -140,6 +173,7 @@ em {
 .bar-inner {
   align-items: center;
   display: flex;
+  gap: 1rem;
   height: 4.25rem;
   justify-content: space-between;
   margin: 0 auto;
@@ -155,6 +189,7 @@ em {
   /* 44px tall at least, the size of a finger */
   min-height: 2.75rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mark span {
@@ -191,46 +226,132 @@ em {
 
 .bar nav .lang:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
-/* on a phone the bar keeps the first name, the work, the contact and the language, the other sections are one scroll away */
-@media (max-width: 40rem) {
+/* the round button that flips the theme, the moon in the light theme and the sun in the dark one */
+.theme-toggle {
+  align-items: center;
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-grid;
+  flex: none;
+  height: 2.75rem;
+  place-items: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  width: 2.75rem;
+}
+
+.theme-toggle:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.theme-toggle svg {
+  height: 1.15rem;
+  width: 1.15rem;
+}
+
+.theme-toggle .sun,
+[data-theme='dark'] .theme-toggle .moon {
+  display: none;
+}
+
+[data-theme='dark'] .theme-toggle .sun {
+  display: block;
+}
+
+.bar-actions {
+  align-items: center;
+  display: flex;
+  gap: 1.1rem;
+}
+
+/* on a phone the bar keeps the name, the theme and the language, the sections are one scroll away */
+@media (max-width: 48rem) {
   .bar-inner {
     padding: 0 1rem;
   }
 
-  .mark span {
+  .bar nav a:not(.lang) {
     display: none;
   }
 
-  .bar nav {
-    gap: 1rem;
+  .bar-actions {
+    gap: 0.6rem;
   }
+}
 
-  .bar nav a:nth-child(2),
-  .bar nav a:nth-child(3) {
+/* on a really small screen the name loses the end of its family name to stay on one line */
+@media (max-width: 26rem) {
+  .mark .more-name {
     display: none;
   }
 }
 
 /*----- buttons and links -----*/
 
+/* a button casts an echo of its own outline, it presses into it on hover */
 .button {
+  align-items: center;
   background: var(--ink);
+  border: 1.5px solid var(--ink);
   border-radius: 999px;
-  color: #fff;
-  display: inline-block;
-  font-weight: 500;
+  box-shadow:
+    4px 4px 0 0 var(--paper),
+    4px 4px 0 1.5px var(--ink);
+  color: var(--on-ink);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.55rem;
   /* 44px tall at least, the size of a finger */
-  padding: 0.75rem 1.5rem;
+  padding: 0.8rem 1.5rem;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background-color 0.2s,
+    color 0.2s;
+  white-space: nowrap;
 }
 
 .button:hover {
   background: var(--accent);
-  color: #fff;
+  border-color: var(--accent);
+  box-shadow:
+    1px 1px 0 0 var(--paper),
+    1px 1px 0 1.5px var(--accent);
+  color: var(--paper);
+  transform: translate(3px, 3px);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow:
+    1px 1px 0 0 var(--paper),
+    1px 1px 0 1.5px var(--ink);
+  color: var(--on-ink);
+}
+
+.button svg {
+  height: 1.1rem;
+  transition: transform 0.25s;
+  width: 1.1rem;
+}
+
+.button:hover svg {
+  transform: translateY(3px);
 }
 
 .link,
@@ -262,10 +383,10 @@ em {
 /*----- hero -----*/
 
 .hero {
-  align-items: end;
+  align-items: center;
   display: grid;
-  gap: 3rem;
-  grid-template-columns: 1.3fr 0.8fr;
+  gap: 2rem 3rem;
+  grid-template-columns: 1.2fr 1fr;
   padding-top: 4rem;
 }
 
@@ -279,28 +400,49 @@ em {
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
   font-weight: 800;
   line-height: 1.08;
-  margin: 1.5rem 0 1.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.eu-flag {
+  display: inline-block;
+  /* the box leaves some room above the pole for the bounce, so nothing is cut */
+  height: 1.37em;
+  /* the negative margins keep the box from stretching the line, the spacing of the title stays even */
+  margin: -0.45em 0 -0.15em 0;
+  vertical-align: -0.2em;
+  width: auto;
+}
+
+/* the pole and its flag pop out of the ground when the page loads, with a little bounce, then the flag flutters in the wind */
+.flag-grow {
+  animation: sprout 0.8s 0.3s cubic-bezier(0.34, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes sprout {
+  from {
+    transform: translateY(42px);
+  }
 }
 
 .tagline {
   color: var(--ink-soft);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1.5;
   margin: 0 0 2.25rem;
-  max-width: 30rem;
 }
 
 .actions {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1.2rem;
   margin: 0;
 }
 
+/* the head rises above the arch, the arch and the photo follow the pointer a little */
 .portrait {
   justify-self: end;
   position: relative;
@@ -313,18 +455,21 @@ em {
   content: '';
   inset: 14% 0 0;
   position: absolute;
+  transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px)) rotate(calc(var(--px, 0) * 2deg));
+  transition: transform 0.2s;
 }
 
 .portrait img {
   display: block;
   height: auto;
   position: relative;
+  transform: translate(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 8px));
+  transition: transform 0.2s;
   width: 100%;
 }
 
 @media (max-width: 60rem) {
   .hero {
-    gap: 2.5rem;
     grid-template-columns: minmax(0, 1fr);
     padding-top: 2.5rem;
   }
@@ -335,7 +480,21 @@ em {
   }
 }
 
-/*----- the companies -----*/
+@media (max-width: 26rem) {
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .actions {
+    gap: 0.9rem;
+  }
+
+  .button {
+    padding: 0.8rem 1.2rem;
+  }
+}
+
+/*----- the companies: two rows, what does not fit is cut, the clients come last so they go first -----*/
 
 .logos {
   border-bottom: 1px solid var(--rule);
@@ -344,56 +503,55 @@ em {
 }
 
 .logos-inner {
-  align-items: center;
-  display: flex;
-  gap: 1.5rem;
   padding-block: 1.6rem;
-}
-
-.logos p {
-  color: var(--ink-soft);
-  flex: 0 0 8rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.35;
-  margin: 0;
 }
 
 .logos ul {
   align-items: center;
   display: flex;
-  flex: 1;
   flex-wrap: wrap;
-  gap: 1.25rem 1.25rem;
-  justify-content: space-between;
+  gap: 1.2rem 2.8rem;
+  /* two rows of 2.5rem and the gap between them */
+  height: calc(2 * 2.5rem + 1.2rem);
+  justify-content: center;
   list-style: none;
   margin: 0;
+  overflow: hidden;
   padding: 0;
+}
+
+.logos li {
+  align-items: center;
+  display: flex;
+  flex: none;
+  height: 2.5rem;
 }
 
 .logos img {
   display: block;
-  filter: grayscale(1) brightness(0.35);
-  height: 1.6rem;
-  max-width: 5.2rem;
+  filter: grayscale(1);
+  height: 1.9rem;
+  max-width: 7.5rem;
   object-fit: contain;
-  opacity: 0.8;
+  opacity: 0.65;
+  transition:
+    filter 0.2s,
+    opacity 0.2s;
 }
 
-@media (max-width: 60rem) {
-  .logos-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
+.logos img:hover {
+  filter: none;
+  opacity: 1;
+}
 
-  .logos p {
-    flex: none;
-  }
+[data-theme='dark'] .logos img,
+[data-theme='dark'] .card .logo {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.7;
+}
 
-  .logos ul {
-    justify-content: flex-start;
-  }
+[data-theme='dark'] .logos img:hover {
+  opacity: 1;
 }
 
 /*----- sections -----*/
@@ -423,285 +581,210 @@ em {
   font-weight: 500;
 }
 
-.intro {
-  display: grid;
-  gap: 3rem 4rem;
-  grid-template-columns: 0.8fr 1.2fr;
-  padding-top: 6rem;
+/*----- the stacked cards: a card is a pile, the two sheets behind it peek out -----*/
+
+.figures,
+.cards,
+.pile {
+  --stack: 6px 6px 0 0 var(--card), 6px 6px 0 1px var(--rule), 12px 12px 0 0 var(--card), 12px 12px 0 1px var(--rule);
+  --stack-hover: 9px 9px 0 0 var(--card), 9px 9px 0 1px var(--rule), 15px 15px 0 0 var(--card), 15px 15px 0 1px var(--rule);
 }
 
-.intro h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-  line-height: 1.1;
+.figures li,
+.card,
+.pile .in {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+  box-shadow: var(--stack);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
 }
 
-.intro-body p {
-  color: var(--ink-soft);
-  font-size: 1.15rem;
-  margin: 0;
-  max-width: 40rem;
+.figures li:hover,
+.card:hover,
+.pile:hover .in {
+  box-shadow: var(--stack-hover);
+  transform: translate(-3px, -3px);
+}
+
+/*----- the key figures -----*/
+
+.stats {
+  padding-top: 4.5rem;
 }
 
 .figures {
-  border-top: 1px solid var(--ink);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 1.9rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
-  margin: 2.5rem 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 0 14px 14px 0;
 }
 
 .figures li {
-  border-right: 1px solid var(--rule);
-  padding: 1.25rem 1.25rem 0;
-}
-
-.figures li:first-child {
-  padding-left: 0;
-}
-
-.figures li:last-child {
-  border: 0;
+  padding: 1.5rem 1.2rem;
 }
 
 .figures strong {
   color: var(--accent);
   display: block;
-  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
   line-height: 1;
 }
 
 .figures span {
-  color: var(--ink-soft);
-  font-size: 0.85rem;
+  color: var(--ink);
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-top: 0.4rem;
+  opacity: 0.8;
 }
 
-@media (max-width: 60rem) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 4rem;
-  }
-}
-
-/* on a phone the three figures stack, their labels are too long for three columns */
-@media (max-width: 40rem) {
+@media (max-width: 48rem) {
   .figures {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .figures li,
-  .figures li:first-child {
-    align-items: baseline;
-    border-bottom: 1px solid var(--rule);
-    border-right: 0;
-    display: flex;
-    gap: 1rem;
-    padding: 1rem 0;
-  }
-
-  .figures li:last-child {
-    border-bottom: 0;
-  }
-
-  .figures strong {
-    flex: 0 0 8.5rem;
-    white-space: nowrap;
+    gap: 1.8rem 1.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/*----- work: one row per job, the period, the company and the title, then the achievements -----*/
+/*----- cards: the jobs and the side projects share them, on the home page and on the full lists -----*/
 
-.job {
-  border-bottom: 1px solid var(--rule);
+.cards {
   display: grid;
-  gap: 1rem 2.5rem;
-  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.3fr);
-  padding: 2.25rem 0;
-}
-
-.period {
-  font-family: var(--display);
-  font-stretch: 125%;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.place {
-  color: var(--ink-soft);
-  font-size: 0.85rem;
-  margin: 0.25rem 0 0;
-}
-
-.company {
-  align-items: center;
-  display: flex;
-  font-size: 0.9rem;
-  font-weight: 600;
-  gap: 0.75rem;
-  margin: 0 0 0.75rem;
-}
-
-.company .logo {
-  height: 1.4rem;
-  max-width: 5.5rem;
-  object-fit: contain;
-}
-
-.job h2,
-.job h3 {
-  font-size: 1.3rem;
-  line-height: 1.2;
-}
-
-.lead {
-  color: var(--ink-soft);
-  margin: 0.5rem 0 0;
-}
-
-.achievements {
-  color: var(--ink-soft);
-  display: grid;
-  font-size: 0.95rem;
-  gap: 0.6rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.achievements li {
-  padding-left: 1.4rem;
-  position: relative;
-}
-
-.achievements li::before {
-  color: var(--accent);
-  content: '—';
-  left: 0;
-  position: absolute;
-}
-
-.job .shot {
-  aspect-ratio: 16 / 7;
-  border-radius: 0.25rem;
-  grid-column: 2 / -1;
-  object-fit: cover;
-  width: 100%;
-}
-
-/* under the jobs of the home page, the rest of the career in one line, so nobody thinks the list stops here */
-.more-work {
-  align-items: center;
-  background: var(--paper-deep);
-  border-radius: 0.25rem;
-  display: grid;
-  gap: 1rem 2.5rem;
-  grid-template-columns: 11rem minmax(0, 1fr) auto;
-  margin-top: 2rem;
-  padding: 1.75rem 0;
-}
-
-.more-work strong {
-  color: var(--accent);
-  font-size: clamp(2.2rem, 3.6vw, 3rem);
-  line-height: 1;
-  padding-left: 1.5rem;
-}
-
-.more-work p {
-  margin: 0;
-}
-
-.more-work .names {
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
-}
-
-.more-work .button {
-  margin-right: 1.5rem;
-}
-
-@media (max-width: 60rem) {
-  .job,
-  .more-work {
-    gap: 0.75rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .job .shot {
-    grid-column: auto;
-  }
-
-  .more-work {
-    padding: 1.5rem;
-  }
-
-  .more-work strong {
-    padding: 0;
-  }
-
-  .more-work .button {
-    margin: 0;
-  }
-
-  .more-work .button {
-    justify-self: start;
-  }
-}
-
-/*----- projects -----*/
-
-.projects {
-  display: grid;
-  gap: 3rem 2.5rem;
+  gap: 2.2rem 2rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 2.5rem;
+  padding-right: 14px;
 }
 
-.project figure {
-  aspect-ratio: 4 / 3;
-  background: var(--paper-deep);
-  border-radius: 0.25rem;
-  margin: 0 0 1.1rem;
-  overflow: hidden;
+.card {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
 }
 
-.project .shot {
-  aspect-ratio: auto;
+.card .shot {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 1.4rem 1.4rem 0 0;
   display: block;
-  height: 100%;
   object-fit: cover;
-  transition: transform 0.6s;
+  order: -1;
   width: 100%;
 }
 
-.project:hover .shot {
-  transform: scale(1.04);
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem;
 }
 
-/* a vector shot scales without loss, so it keeps its own proportions instead of being cropped */
-.project .shot[src$='.svg'] {
+.card-meta {
+  align-items: center;
+  color: var(--ink-soft);
+  display: flex;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+
+.card .logo {
+  height: 1.4rem;
+  max-width: 5.6rem;
   object-fit: contain;
 }
 
-.project .tag {
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin: 0;
+.card h3 {
+  font-size: 1.45rem;
+  line-height: 1.1;
 }
 
-.project h2,
-.project h3 {
-  font-size: 1.2rem;
-  line-height: 1.25;
-  margin: 0.25rem 0 0.4rem;
-}
-
-.project .lead {
+.card p {
+  color: var(--ink-soft);
   font-size: 0.95rem;
   margin: 0;
+}
+
+.metric {
+  align-self: flex-start;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.metric b {
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-right: 0.3rem;
+}
+
+.card .read {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* under the cards, the rest of the career as one more pile, so nobody thinks the list stops here */
+.pile {
+  color: inherit;
+  display: block;
+  margin: 2.4rem 14px 14px 0;
+  text-decoration: none;
+}
+
+.pile .in {
+  align-items: center;
+  background: var(--paper-deep);
+  display: flex;
+  gap: 1.4rem;
+  padding: 1.6rem;
+}
+
+.pile strong {
+  color: var(--accent);
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pile span {
+  flex: 1;
+  font-size: 1.05rem;
+}
+
+.pile i {
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 60rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*----- projects: the cards of the home page are the ones of the jobs, a vector shot keeps its proportions -----*/
+
+.card .shot.contain {
+  object-fit: contain;
+  padding: 1rem;
 }
 
 .links {
@@ -720,121 +803,318 @@ em {
   min-height: 2.75rem;
 }
 
-@media (max-width: 60rem) {
-  .projects {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/*----- skills and education -----*/
+/*----- skills: chips, the tools of every day come first and carry a star -----*/
 
 .skills {
   display: grid;
+  gap: 2rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.skills h3 {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.25s;
+}
+
+.chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.chip.daily {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  font-weight: 700;
+}
+
+.chip.daily::before {
+  color: #ffd54a;
+  content: '★ ';
+}
+
+.chip.daily:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.head .note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+/*----- education: one line per diploma -----*/
+
+.education {
+  border-top: 1px solid var(--rule);
   list-style: none;
   margin: 1.5rem 0 0;
   padding: 0;
 }
 
-.skills li {
-  border-bottom: 1px solid var(--rule);
-  padding: 1.75rem 2rem 1.75rem 0;
-}
-
-.skills h3 {
-  font-size: 1.05rem;
-  margin-bottom: 0.6rem;
-}
-
-.skills p {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-.education {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .education li {
+  align-items: baseline;
   border-bottom: 1px solid var(--rule);
-  display: grid;
-  gap: 0.5rem 2.5rem;
-  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.3fr);
-  padding: 1.5rem 0;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  transition:
+    color 0.25s,
+    padding 0.25s;
+}
+
+.education li:hover {
+  color: var(--accent);
+  padding-left: 1rem;
+}
+
+.education .period {
+  color: var(--ink-soft);
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  min-width: 7.5rem;
 }
 
 .education h3 {
-  font-size: 1.05rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-left: auto;
+  order: 3;
+  text-align: right;
 }
 
 .education .detail {
-  color: var(--ink-soft);
+  font-size: 1rem;
   margin: 0;
+  order: 2;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 48rem) {
   .skills {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .education li {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem 0;
+  }
+
+  .education li:hover {
+    padding-left: 0;
+  }
+
+  .education .period {
+    min-width: 0;
+  }
+
+  .education h3 {
+    margin-left: 0;
+    order: 3;
+    text-align: left;
   }
 }
 
 /*----- contact and footer: one dark block -----*/
 
 .contact {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--night);
+  color: #fff3e4;
   margin-top: 6rem;
-  padding: 6rem 0 4rem;
+  padding: 5rem 0 3rem;
 }
 
 .contact h2 {
-  color: var(--paper);
-  font-size: clamp(2rem, 4.4vw, 3.7rem);
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.6rem);
   font-weight: 800;
   line-height: 1.08;
-  margin-bottom: 2.25rem;
-  max-width: 52rem;
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
-.contact .mail {
-  color: var(--paper);
-  display: inline-block;
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
-  padding-block: 0.5rem;
-  font-weight: 600;
-  text-decoration-color: var(--accent-on-dark);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+.term {
+  cursor: text;
+  background: #050914;
+  border: 1px solid #2a3566;
+  border-radius: 0.9rem;
+  color: #e7ecff;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 2.2rem auto 0;
+  max-width: 47rem;
+  overflow: hidden;
 }
 
-.contact ul {
+.term[hidden] {
+  display: none;
+}
+
+.term-dots {
+  background: #121a38;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+}
+
+.term-dots i {
+  background: #ff5f57;
+  border-radius: 50%;
+  height: 0.7rem;
+  width: 0.7rem;
+}
+
+.term-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.term-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.term-body {
+  min-height: 5rem;
+  padding: 1.2rem 1.4rem;
+}
+
+.term-out {
+  color: #b9c2e6;
+  white-space: pre-wrap;
+}
+
+.term-line {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.term-prompt {
+  color: #7ee787;
+}
+
+.term-path {
+  color: #ff8a65;
+}
+
+.term input {
+  background: none;
+  border: 0;
+  color: #fff;
+  flex: 1;
+  font: inherit;
+  min-width: 0;
+  outline: 0;
+}
+
+.term input {
+  caret-color: #7ee787;
+  caret-shape: block;
+}
+
+.term input::placeholder {
+  animation: blink 1.1s steps(1) infinite;
+  color: #7ee787;
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.term :focus-visible {
+  outline: 0;
+}
+
+.contact-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2rem;
+  gap: 1.2rem;
+  justify-content: center;
   list-style: none;
-  margin: 2.5rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
-.contact ul a {
+.contact-buttons a {
   align-items: center;
-  border-bottom: 1px solid rgb(255 255 255 / 25%);
-  color: #c9cfdc;
+  background: #ff8a65;
+  border: 1.5px solid #ff8a65;
+  border-radius: 999px;
+  box-shadow:
+    4px 4px 0 0 var(--night),
+    4px 4px 0 1.5px #ff8a65;
+  color: #14213d;
   display: inline-flex;
+  font-weight: 700;
+  line-height: 1.2;
   min-height: 2.75rem;
+  /* the label sits one pixel under the middle, it looks centered that way */
+  padding: calc(0.7rem + 1px) 1.3rem calc(0.7rem - 1px);
   text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background-color 0.2s,
+    color 0.2s;
 }
 
-.contact ul a:hover {
-  border-color: #fff;
+.contact-buttons .alt a {
+  background: transparent;
+  border-color: rgb(255 255 255 / 40%);
+  box-shadow:
+    4px 4px 0 0 var(--night),
+    4px 4px 0 1.5px rgb(255 255 255 / 40%);
   color: #fff;
+}
+
+.contact-buttons a:hover {
+  background: #fff;
+  border-color: #fff;
+  box-shadow:
+    1px 1px 0 0 var(--night),
+    1px 1px 0 1.5px #fff;
+  color: #14213d;
+  transform: translate(3px, 3px);
 }
 
 .minor {
@@ -844,8 +1124,25 @@ em {
   max-width: 44rem;
 }
 
+/* the terminal is a toy for the big screens */
+@media (max-width: 48rem) {
+  .term {
+    display: none;
+  }
+
+  .contact-buttons {
+    gap: 1rem;
+  }
+
+  /* the title stays on one line, it shrinks with the screen */
+  .contact h2 {
+    font-size: clamp(1.2rem, 6vw, 2.4rem);
+    white-space: nowrap;
+  }
+}
+
 .site-footer {
-  background: var(--ink);
+  background: var(--night);
   color: #c9cfdc;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -925,10 +1222,13 @@ em {
 .footer-company dt {
   color: #fff;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .footer-company dd {
   margin: 0;
+  /* a number or a code is never cut in the middle */
+  overflow-wrap: normal;
 }
 
 .site-footer a {
@@ -954,12 +1254,238 @@ em {
   font-size: 0.8rem;
   gap: 0.5rem 2rem;
   justify-content: space-between;
-  margin-top: 3rem;
   padding: 1.5rem 2rem 0;
 }
 
 .footer-bar > p {
   margin: 0;
+}
+
+/* the legal line: three mentions, separated by a dot on a wide screen, one per line on a phone */
+.legal-line span + span::before {
+  content: '· ';
+}
+
+@media (max-width: 48rem) {
+  .legal-line span {
+    display: block;
+  }
+
+  .legal-line span + span::before {
+    content: none;
+  }
+}
+
+/* a link inside a sentence is plain inline text: no forced height, so it never stretches or breaks its line */
+.site-footer p a {
+  display: inline;
+  min-height: 0;
+  text-decoration: underline;
+}
+
+.legal {
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  margin: 2.5rem auto 0;
+  max-width: 76rem;
+  padding: 0 2rem;
+}
+
+.legal .footer-company {
+  padding: 1.5rem 0;
+}
+
+/* on a phone the navigation and the contacts stay side by side under the name */
+@media (max-width: 48rem) {
+  .footer-grid {
+    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2.5rem 1rem 0;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid .footer-name {
+    font-size: clamp(1rem, 5vw, 1.4rem);
+    white-space: nowrap;
+  }
+
+  .legal,
+  .footer-bar {
+    padding-inline: 1rem;
+  }
+
+  /* one line per mention, the labels share the same width */
+  .footer-company dl {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .footer-company dl > div {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 8rem 1fr;
+  }
+}
+
+/*----- the page of one job -----*/
+
+.xp {
+  padding-top: 2rem;
+}
+
+.xp-hero {
+  align-items: end;
+  display: grid;
+  gap: 2rem 3rem;
+  grid-template-columns: 1.3fr 1fr;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.xp-hero .logo {
+  display: block;
+  height: 2.1rem;
+  margin-bottom: 1.1rem;
+  max-width: 9rem;
+  object-fit: contain;
+  object-position: left;
+}
+
+[data-theme='dark'] .xp-hero .logo {
+  filter: brightness(0) invert(1);
+}
+
+.xp-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.02;
+  margin: 0.8rem 0 1rem;
+}
+
+.xp-hero .summary {
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 40rem;
+}
+
+.facts {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1.4rem;
+}
+
+.facts div {
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 0.7rem;
+}
+
+.facts div:last-child {
+  border: 0;
+  padding: 0;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  font-size: 0.9rem;
+  margin: 0;
+  text-align: right;
+}
+
+.cover {
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+  display: block;
+  margin-bottom: 3rem;
+  max-height: 32rem;
+  object-fit: cover;
+  width: 100%;
+}
+
+.xp-body {
+  display: grid;
+  gap: 2rem 3rem;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  padding-bottom: 3rem;
+}
+
+.xp-body h2 {
+  font-size: 1.4rem;
+}
+
+.xp-body ul {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.xp-body ul.achievements {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.xp-body .impact {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.xp-nav {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 2rem 0 1rem;
+}
+
+.xp-nav a {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.xp-nav a:hover {
+  color: var(--accent);
+}
+
+.xp-nav small {
+  color: var(--ink-soft);
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.xp-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 60rem) {
+  .xp-hero,
+  .xp-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /*----- the pages that hold the full list of jobs or projects -----*/
@@ -975,4 +1501,18 @@ em {
 .back a {
   font-size: 0.9rem;
   font-weight: 500;
+}
+/*----- reveal: the blocks rise a little when they come into view, only when the script runs -----*/
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
 }

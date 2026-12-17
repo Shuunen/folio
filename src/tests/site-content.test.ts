@@ -83,6 +83,11 @@ describe('legalEntity', () => {
     expect(legalEntity.recordUrl.endsWith(siren)).toBe(true)
   })
 
+  it('opens each company line with the name of the company, which carries the link to its record', () => {
+    expect(labels.en.companyLine.startsWith(legalEntity.name)).toBe(true)
+    expect(labels.fr.companyLine.startsWith(legalEntity.name)).toBe(true)
+  })
+
   it('names the host with a postal address and a secure link', () => {
     expect(legalEntity.host.name).toBe('Netlify, Inc.')
     expect(legalEntity.host.address).toMatch(/^\d+ .+, USA$/u)
