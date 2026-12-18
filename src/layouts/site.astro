@@ -2,7 +2,9 @@
 import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/montserrat/wght.css'
 import '../styles/site.css'
-import { cvFiles, labels, legalEntity } from '../site/content.ts'
+import { SiteFooter } from '../components/site-footer.tsx'
+import { SiteHeader } from '../components/site-header.tsx'
+import { labels } from '../site/content.ts'
 import { buildFacts } from '../site/facts.ts'
 import { locales, type Language } from '../site/language.ts'
 
@@ -10,11 +12,6 @@ type Props = { lang: Language; path?: string; title?: string }
 const { lang, path = '', title } = Astro.props
 const text = labels[lang]
 const { company, email, otherLang, profiles, resume } = buildFacts(lang, new Date())
-const home = `/${lang}/`
-const [firstName = '', ...familyName] = resume.basics.name.split(' ')
-// the end of a compound family name goes away on a really small screen, Racamier-Lafon becomes Racamier
-const [familyMain = '', ...familyMore] = familyName.join(' ').split('-')
-const today = new Date()
 const pageTitle = title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const preview = new URL('/me/photo.webp', Astro.site)
@@ -41,12 +38,6 @@ const preview = new URL('/me/photo.webp', Astro.site)
     <meta name="twitter:card" content="summary" />
     <script is:inline>
       // before the first paint, so the page never flashes the wrong theme
-      document.documentElement.className += ' js'
-      // once the page has loaded, if the bundled script never ran, the blocks it reveals would stay invisible, so give up on hiding them
-      if (document.documentElement.dataset.ready === undefined)
-        globalThis.addEventListener('load', () => {
-          if (document.documentElement.dataset.ready === undefined) document.documentElement.classList.remove('js')
-        })
       try {
         const theme = localStorage.getItem('theme')
         if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
@@ -56,107 +47,16 @@ const preview = new URL('/me/photo.webp', Astro.site)
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#top">{text.skipToContent}</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="mark" href={`${home}#top`}>{firstName} <span>{familyMain}{familyMore.length > 0 && <span class="more-name">-{familyMore.join('-')}</span>}</span></a>
-        <div class="bar-actions">
-          <nav aria-label="Navigation">
-            <a href={`${home}#work`}>{text.experience}</a>
-            <a href={`${home}#projects`}>{text.projects}</a>
-            <a href={`${home}#education`}>{text.education}</a>
-            <a href={`${home}#contact`}>{text.contact}</a>
-            <a class="lang" href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a>
-          </nav>
-          <button class="theme-toggle" type="button" aria-label={text.toggleTheme}>
-            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-          </button>
-        </div>
-      </div>
-    </header>
+    <a class="fixed -top-full left-4 z-20 rounded-full bg-ink px-5 py-3 text-on-ink no-underline focus-visible:top-4 focus-visible:text-on-ink focus-visible:outline-accent" href="#top">{text.skipToContent}</a>
+    <SiteHeader labels={text} lang={lang} name={resume.basics.name} otherLang={otherLang} path={path} />
 
     <main id="top">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div class="footer-about">
-          <p class="footer-name">{resume.basics.name}</p>
-          <p>{text.role} {text.specialty}{company === undefined ? '' : ` ${text.at} ${company}`}</p>
-          <p><a href={`mailto:${email}`}>{email}</a></p>
-        </div>
-
-        <nav aria-label={text.navigation}>
-          <h2>{text.navigation}</h2>
-          <ul>
-            <li><a href={`${home}#work`}>{text.experience}</a></li>
-            <li><a href={`${home}#projects`}>{text.projects}</a></li>
-            <li><a href={`${home}#education`}>{text.education}</a></li>
-            <li><a href={`${home}#contact`}>{text.contact}</a></li>
-            <li><a href={`/${otherLang}/${path}`} hreflang={otherLang}>{text.languageSwitch}</a></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2>{text.contact}</h2>
-          <ul>
-            <li><a href={`mailto:${email}`}>{text.writeEmail}</a></li>
-            {profiles.map(profile => <li><a href={profile.url}>{profile.network}</a></li>)}
-            <li><a href={cvFiles[lang].html}>{text.cv}</a></li>
-            <li><a href={cvFiles[lang].pdf}>{text.cvPdf}</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="legal">
-        <div class="footer-company">
-          <p><a href={legalEntity.recordUrl} rel="noopener">{legalEntity.name}</a>{text.companyLine.slice(legalEntity.name.length)}</p>
-          <dl>
-            <div><dt>SIREN</dt><dd>{legalEntity.siren}</dd></div>
-            <div><dt>RCS {legalEntity.registryCity}</dt><dd>{legalEntity.siren}</dd></div>
-            <div><dt>SIRET</dt><dd>{legalEntity.siret}</dd></div>
-            <div><dt>{text.vat}</dt><dd>{legalEntity.vat}</dd></div>
-            <div><dt>{text.apeCode}</dt><dd>{legalEntity.apeCode}</dd></div>
-            <div><dt>{text.headOffice}</dt><dd>{legalEntity.address}</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="footer-bar">
-        <p>© {today.getFullYear()} {resume.basics.name} · {legalEntity.name}</p>
-        <p class="legal-line">
-          <span>{text.publisher} : {resume.basics.name}</span>
-          <span>{text.hosting} : <a href={legalEntity.host.url} rel="noopener">{legalEntity.host.name}</a>, {legalEntity.host.address}</span>
-        </p>
-      </div>
-    </footer>
-
+    <SiteFooter year={new Date().getFullYear()} company={company} email={email} lang={lang} name={resume.basics.name} otherLang={otherLang} path={path} profiles={profiles} />
     <script>
-      const root = document.documentElement
-      document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-        root.dataset.theme = next
-        try {
-          localStorage.setItem('theme', next)
-        } catch {
-          // the storage is blocked, the choice lasts until the page closes
-        }
-      })
-      root.dataset.ready = 'true'
-      // the blocks rise a little when they come into view
-      const reveal = new globalThis.IntersectionObserver(
-        entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue
-            entry.target.classList.add('visible')
-            reveal.unobserve(entry.target)
-          }
-        },
-        { threshold: 0.15 },
-      )
-      for (const element of document.querySelectorAll('.reveal')) reveal.observe(element)
+      import '../scripts/theme-toggle.ts'
     </script>
   </body>
 </html>

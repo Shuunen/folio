@@ -29,6 +29,17 @@ export type Experience = {
   slug: string
   /** what the client needed, when the resume tells it */
   summary?: string
+  /** the official site of the company, when the resume gives it */
+  website?: string
+}
+
+/**
+ * Shorten a web address to what a visitor reads, without the protocol and the leading www.
+ * @param url - the address, like https://www.eulisa.europa.eu
+ * @returns the host, like eulisa.europa.eu
+ */
+export function websiteHost(url: string) {
+  return new URL(url).hostname.replace(/^www\./u, '')
 }
 
 /** the line of the resume that lists the tools, in English and in French */
@@ -93,6 +104,7 @@ function experienceOf(item: TimelineItem, resume: Resume): Omit<Experience, 'nex
     position: item.detail,
     slug: experienceSlug(item.caption),
     summary: entry?.summary,
+    website: entry?.url,
   }
 }
 

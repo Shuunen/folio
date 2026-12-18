@@ -2,8 +2,8 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["src/bin/*.cli.ts", "src/tests/*.test.ts"],
-      "project": ["src/**/*.ts"],
+      "entry": ["src/bin/*.cli.ts", "src/scripts/*.ts", "src/tests/*.test.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
       "ignoreDependencies": [
         "@fontsource-variable/archivo",
         "@fontsource-variable/montserrat",
@@ -11,9 +11,8 @@
         "jsonresume-theme-berlin-grid",
         "jsonresume-theme-blue-buzz",
         "jsonresume-theme-modern-classic",
-        "react",
-        "react-dom",
-        "resumed"
+        "resumed",
+        "tailwindcss"
       ]
     }
   }

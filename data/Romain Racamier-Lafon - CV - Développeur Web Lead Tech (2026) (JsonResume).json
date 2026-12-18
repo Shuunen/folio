@@ -206,7 +206,7 @@
       "position": "Bénévole",
       "startDate": "2022-04-01",
       "summary": "J’accompagne plusieurs étudiants dans la construction de leur parcours professionnel et dans leurs choix face au marché de l’emploi. Je suis les mêmes personnes sur plusieurs mois ou années et je relis leurs CV et leurs candidatures, mais la plupart du temps c’est un accompagnement humain avant d’être professionnel : les aider à traverser le stress, l’anxiété et le manque de confiance en soi, des fardeaux qui les bloquent ou les ralentissent.",
-      "url": "https://dema1n.org"
+      "url": "https://www.dema1n.org"
     }
   ],
   "work": [
@@ -222,6 +222,7 @@
         "Environnement : TypeScript, React, ShadCN, Tailwind CSS, Zod, Vite, Vitest, Storybook"
       ],
       "image": "icons/logo-eu-lisa.svg",
+      "url": "https://www.eulisa.europa.eu",
       "location": "Strasbourg",
       "name": "Eu-Lisa",
       "position": "Développeur Web – Lead Tech",
@@ -241,6 +242,7 @@
         "Environnement : TypeScript, Vue 3, Vuetify, Vite, Cypress, Node.js, ESLint, Git, Agile"
       ],
       "image": "icons/logo-batvoice.svg",
+      "url": "https://www.batvoice.com",
       "location": "Paris",
       "name": "Batvoice AI",
       "position": "Développeur Web – Lead Tech",
@@ -261,6 +263,7 @@
         "Environnement : TypeScript, Nx, Vue 3, Nuxt 3, React 18, NestJS, Vite, Vitest, Tailwind"
       ],
       "image": "icons/logo-collectif-energie.svg",
+      "url": "https://www.collectifenergie.com",
       "location": "Nantes",
       "name": "Collectif Energie",
       "position": "Développeur Web – Lead Tech",
@@ -280,6 +283,7 @@
         "Environnement : TypeScript, Vue 2, Vue 2.7, Nuxt 2, HTML 5, CSS 3, Tailwind CSS, Node.js"
       ],
       "image": "icons/logo-amundi.svg",
+      "url": "https://www.amundi.com",
       "location": "Paris",
       "name": "Amundi WeSave",
       "position": "Développeur Web – Co-Lead Tech",
@@ -298,6 +302,7 @@
         "Environnement : TypeScript, Angular 6 à 13, Vue 2, Nuxt 2, Sass, Tailwind CSS, Node.js"
       ],
       "image": "icons/logo-euro-information.svg",
+      "url": "https://www.e-i.com",
       "location": "Strasbourg",
       "name": "Euro Information",
       "position": "Développeur Web – Lead Tech & Tuteur",
@@ -317,6 +322,12 @@
         "Environnement : TypeScript, Angular 4, AngularJS, Vue 2, Ionic, HTML 5, CSS 3, Sass, Git"
       ],
       "image": "icons/logo-niji.svg",
+      "clients": [
+        { "image": "icons/logo-enedis.svg", "name": "Enedis", "url": "https://www.enedis.fr" },
+        { "image": "icons/logo-auchan.svg", "name": "Auchan", "url": "https://www.auchan.fr" },
+        { "image": "icons/logo-systeme-u.svg", "name": "Système U", "url": "https://www.magasins-u.com" }
+      ],
+      "url": "https://www.niji.fr",
       "location": "Nantes",
       "name": "Niji",
       "position": "Développeur Web – Lead Tech",
@@ -335,6 +346,8 @@
         "Environnement : JavaScript, Backbone.js, jQuery, RequireJS, HTML 5, CSS 3, Sass, Perforce"
       ],
       "image": "icons/logo-amdocs.svg",
+      "clients": [{ "image": "icons/logo-optus.svg", "name": "Optus", "url": "https://www.optus.com.au" }],
+      "url": "https://www.amdocs.com",
       "location": "Rennes",
       "name": "Amdocs",
       "position": "Développeur Web – Lead Front-end",
@@ -349,6 +362,7 @@
         "Environnement : JavaScript, jQuery, Bootstrap 2, Drupal 7, Google Analytics, Google Tag Manager"
       ],
       "image": "icons/logo-ouest-france.svg",
+      "url": "https://www.ouest-france.fr",
       "location": "Rennes",
       "name": "Ouest-France",
       "position": "Développeur Web – Lead Front-end",
@@ -362,6 +376,7 @@
         "Environnement : Zend PHP, JavaScript, jQuery 1.4, XHTML 1.0, CSS 2, SVN"
       ],
       "image": "icons/logo-alyotech.svg",
+      "url": "https://www.scalian.com",
       "location": "Rennes",
       "name": "Alyotech",
       "position": "Développeur Web",
@@ -375,6 +390,8 @@
         "Environnement : CakePHP, Symfony, JavaScript, HTML, CSS 2, SVN"
       ],
       "image": "icons/logo-jouve.svg",
+      "clients": [{ "image": "icons/logo-france-titres.svg", "name": "France Titres", "url": "https://ants.gouv.fr" }],
+      "url": "https://www.luminess.eu/",
       "location": "Mayenne",
       "name": "Jouve",
       "position": "Développeur Web",

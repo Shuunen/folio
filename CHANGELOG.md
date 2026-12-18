@@ -12,11 +12,14 @@ All notable changes to this project are documented in this file.
 - Keep a single folder of company logos, `public/cv/icons/`, cropped of their empty margins and shared by the resumes and the site
 - Self-host the fonts, add the canonical and social preview tags and a skip link
 - Build the site in `pnpm check`, so a broken page fails the CI
+- Even out the logos of the strip: the height follows the surface of each logo, `logoHeights` sets one by hand, the rows keep a fixed height with an overflow cut, the logos spread from edge to edge and the boxed logos (eu-LISA, Niji) are turned inside out so their name shows up in white
+- Redraw the Système U logo without its white disc and give the cards of the France Titres emblem two levels of opacity, so both stay readable once the strip draws them in white
 
 ### Added
 
 - Add a detail page for each job and each side project, with the tools as chips, the result and the neighbour jobs, a second stint at the same company gets its own url
 - Add the client logos, the key figures that count up, the skill chips with the daily tools first, a terminal that answers a few commands and an animated EU flag next to the employer
+- Link every logo of the strip to the official site of its company, read from the `url` of each job and of its `clients` in the resumes, and show that site on the page of the job
 - Add the `--icons` option to the resume render to pick the folder of the company logos
 - Add the screenshots of the jobs as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files
 - Hide the HumaCode profile from the contact links of the page, the resumes keep it

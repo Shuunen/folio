@@ -1,8 +1,7 @@
 ---
-import WorkCard from '../../components/work-card.astro'
+import { WorkPage } from '../../components/work-page.tsx'
 import Site from '../../layouts/site.astro'
 import { labels } from '../../site/content.ts'
-import { buildFacts } from '../../site/facts.ts'
 import { languages, type Language } from '../../site/language.ts'
 
 export function getStaticPaths() {
@@ -10,16 +9,8 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language
-const text = labels[lang]
-const { work } = buildFacts(lang, new Date())
 ---
 
-<Site lang={lang} path="work/" title={text.experience}>
-  <div class="wrap listing">
-    <p class="back"><a href={`/${lang}/#work`}>← {text.back}</a></p>
-    <div class="head"><h1>{text.experience}</h1></div>
-    <div class="cards">
-      {work.map(item => <WorkCard item={item} lang={lang} />)}
-    </div>
-  </div>
+<Site lang={lang} path="work/" title={labels[lang].experience}>
+  <WorkPage lang={lang} today={new Date()} />
 </Site>

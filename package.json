@@ -5,14 +5,19 @@
   "dependencies": {
     "@fontsource-variable/archivo": "catalog:",
     "@fontsource-variable/montserrat": "catalog:",
-    "astro": "catalog:"
+    "astro": "catalog:",
+    "clsx": "catalog:"
   },
   "description": "My personal portfolio",
   "devDependencies": {
+    "@astrojs/react": "catalog:",
     "@astrojs/ts-content-mapper": "catalog:",
     "@jsonresume/jsonresume-theme-tokyo-modernist": "catalog:",
     "@jsonresume/schema": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@vite-pwa/assets-generator": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "ajv": "catalog:",
@@ -32,6 +37,7 @@
     "resumed": "catalog:",
     "serve": "catalog:",
     "shuutils": "catalog:",
+    "tailwindcss": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

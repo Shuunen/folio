@@ -206,7 +206,7 @@
       "position": "Volunteer",
       "startDate": "2022-04-01",
       "summary": "I guide several students in navigating their career paths and making informed decisions in the job market. I follow the same people over months or years, reviewing their CVs and applications, but most of the time the support is human before it is professional: helping them through the stress, anxiety and self-doubt that hold them back or slow them down.",
-      "url": "https://dema1n.org"
+      "url": "https://www.dema1n.org"
     }
   ],
   "work": [
@@ -222,6 +222,7 @@
         "Environment: TypeScript, React, ShadCN, Tailwind CSS, Zod, Vite, Vitest, Storybook"
       ],
       "image": "icons/logo-eu-lisa.svg",
+      "url": "https://www.eulisa.europa.eu",
       "location": "Strasbourg",
       "name": "Eu-Lisa",
       "position": "Web Developer – Tech Lead",
@@ -241,6 +242,7 @@
         "Environment: TypeScript, Vue 3, Vuetify, Vite, Cypress, Node.js, ESLint, Git, Agile"
       ],
       "image": "icons/logo-batvoice.svg",
+      "url": "https://www.batvoice.com",
       "location": "Paris",
       "name": "Batvoice AI",
       "position": "Web Developer – Tech Lead",
@@ -261,6 +263,7 @@
         "Environment: TypeScript, Nx, Vue 3, Nuxt 3, React 18, NestJS, Vite, Vitest, Tailwind"
       ],
       "image": "icons/logo-collectif-energie.svg",
+      "url": "https://www.collectifenergie.com",
       "location": "Nantes",
       "name": "Collectif Energie",
       "position": "Web Developer – Tech Lead",
@@ -280,6 +283,7 @@
         "Environment: TypeScript, Vue 2, Vue 2.7, Nuxt 2, HTML 5, CSS 3, Tailwind CSS, Node.js"
       ],
       "image": "icons/logo-amundi.svg",
+      "url": "https://www.amundi.com",
       "location": "Paris",
       "name": "Amundi WeSave",
       "position": "Web Developer – Co-Tech Lead",
@@ -298,6 +302,7 @@
         "Environment: TypeScript, Angular 6 to 13, Vue 2, Nuxt 2, Sass, Tailwind CSS, Node.js"
       ],
       "image": "icons/logo-euro-information.svg",
+      "url": "https://www.e-i.com",
       "location": "Strasbourg",
       "name": "Euro Information",
       "position": "Web Developer – Tech Lead & Mentor",
@@ -317,6 +322,12 @@
         "Environment: TypeScript, Angular 4, AngularJS, Vue 2, Ionic, HTML 5, CSS 3, Sass, Git"
       ],
       "image": "icons/logo-niji.svg",
+      "clients": [
+        { "image": "icons/logo-enedis.svg", "name": "Enedis", "url": "https://www.enedis.fr" },
+        { "image": "icons/logo-auchan.svg", "name": "Auchan", "url": "https://www.auchan.fr" },
+        { "image": "icons/logo-systeme-u.svg", "name": "Système U", "url": "https://www.magasins-u.com" }
+      ],
+      "url": "https://www.niji.fr",
       "location": "Nantes",
       "name": "Niji",
       "position": "Web Developer – Tech Lead",
@@ -335,6 +346,8 @@
         "Environment: JavaScript, Backbone.js, jQuery, RequireJS, HTML 5, CSS 3, Sass, Perforce"
       ],
       "image": "icons/logo-amdocs.svg",
+      "clients": [{ "image": "icons/logo-optus.svg", "name": "Optus", "url": "https://www.optus.com.au" }],
+      "url": "https://www.amdocs.com",
       "location": "Rennes",
       "name": "Amdocs",
       "position": "Web Developer – Front-end Lead",
@@ -349,6 +362,7 @@
         "Environment: JavaScript, jQuery, Bootstrap 2, Drupal 7, Google Analytics, Google Tag Manager"
       ],
       "image": "icons/logo-ouest-france.svg",
+      "url": "https://www.ouest-france.fr",
       "location": "Rennes",
       "name": "Ouest-France",
       "position": "Web Developer – Front-end Lead",
@@ -362,6 +376,7 @@
         "Environment: Zend PHP, JavaScript, jQuery 1.4, XHTML 1.0, CSS 2, SVN"
       ],
       "image": "icons/logo-alyotech.svg",
+      "url": "https://www.scalian.com",
       "location": "Rennes",
       "name": "Alyotech",
       "position": "Web Developer",
@@ -375,6 +390,8 @@
         "Environment: CakePHP, Symfony, JavaScript, HTML, CSS 2, SVN"
       ],
       "image": "icons/logo-jouve.svg",
+      "clients": [{ "image": "icons/logo-france-titres.svg", "name": "France Titres", "url": "https://ants.gouv.fr" }],
+      "url": "https://www.luminess.eu/",
       "location": "Mayenne",
       "name": "Jouve",
       "position": "Web Developer",

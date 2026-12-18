@@ -1,0 +1,169 @@
+import { createElement } from 'react'
+import { describe, expect, it } from 'vitest'
+import { BackLink } from '../components/back-link.tsx'
+import { Button } from '../components/button.tsx'
+import { CardGrid } from '../components/card-grid.tsx'
+import { Card } from '../components/card.tsx'
+import { Chip } from '../components/chip.tsx'
+import { Container } from '../components/container.tsx'
+import { EuFlag } from '../components/eu-flag.tsx'
+import { Eyebrow } from '../components/eyebrow.tsx'
+import { Figures } from '../components/figures.tsx'
+import { Hero } from '../components/hero.tsx'
+import { LogoStrip } from '../components/logo-strip.tsx'
+import { SectionHead } from '../components/section-head.tsx'
+import { Terminal } from '../components/terminal.tsx'
+import { ThemeToggle } from '../components/theme-toggle.tsx'
+import { show } from './site-render.ts'
+
+describe('Container', () => {
+  it('is a div by default and takes the tag, the classes and the anchor it is given', () => {
+    expect(show(Container, { children: 'a' })).toBe('<div class="mx-auto max-w-site px-8" data-component="Container">a</div>')
+    expect(show(Container, { as: 'section', children: 'a', className: 'pt-4', id: 'work' })).toBe('<section class="mx-auto max-w-site px-8 pt-4" data-component="Container" id="work">a</section>')
+  })
+})
+
+describe('Eyebrow and BackLink', () => {
+  it('shows the text of an eyebrow', () => {
+    expect(show(Eyebrow, { children: 'Strasbourg' })).toContain('>Strasbourg</p>')
+  })
+
+  it('links the back link to its target', () => {
+    expect(show(BackLink, { children: 'Back', href: '/en/' })).toContain('href="/en/"')
+  })
+})
+
+describe('Button', () => {
+  it('is solid by default, without a download arrow', () => {
+    const html = show(Button, { children: 'Hello', href: '#contact' })
+    expect(html).toContain('bg-ink text-on-ink')
+    expect(html).not.toContain('<svg')
+  })
+
+  it('can be ghost with a download arrow', () => {
+    const html = show(Button, { children: 'CV', download: true, href: '/cv.pdf', variant: 'ghost' })
+    expect(html).toContain('bg-transparent')
+    expect(html).toContain('<svg')
+  })
+})
+
+describe('SectionHead', () => {
+  it('shows only a title by default, as a second level title', () => {
+    const html = show(SectionHead, { title: 'Work' })
+    expect(html).toContain('>Work</h2>')
+    expect(html).not.toContain('<a')
+    expect(html).not.toContain('<p')
+  })
+
+  it('can show a first level title, a link and a note', () => {
+    const html = show(SectionHead, { href: '/en/work/', level: 'h1', link: 'See all', note: 'a note', title: 'Work' })
+    expect(html).toContain('<h1')
+    expect(html).toContain('href="/en/work/"')
+    expect(html).toContain('See all →')
+    expect(html).toContain('a note')
+  })
+})
+
+describe('Chip', () => {
+  it('carries a star only when it is a tool of every day', () => {
+    expect(show(Chip, { children: 'Vitest', daily: true })).toContain('★')
+    expect(show(Chip, { children: 'Jest' })).not.toContain('★')
+  })
+})
+
+describe('Card', () => {
+  it('shows the shot only when there is one', () => {
+    const base = { href: '/en/', meta: 'meta', read: 'Read', title: 'Title' }
+    expect(show(Card, { ...base, children: 'text', shot: createElement('img', { alt: '', src: '/a.png' }) })).toContain('<img')
+    expect(show(Card, base)).not.toContain('<img')
+  })
+
+  it('lays the cards out in a grid', () => {
+    expect(show(CardGrid, { children: 'x' })).toContain('grid-cols-3')
+  })
+})
+
+describe('EuFlag', () => {
+  it('draws the pole, the cloth and twelve stars with an accessible label', () => {
+    const html = show(EuFlag, { label: 'European Union' })
+    expect(html).toContain('aria-label="European Union"')
+    expect(html.match(/<circle r="0.85"/gu)).toHaveLength(12)
+  })
+})
+
+describe('LogoStrip and Figures', () => {
+  it('shows every logo with its name', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toContain('alt="Amdocs"')
+    expect(html).toContain('aria-label="Worked with"')
+  })
+
+  it('links every logo to the site of its company', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toMatch(/<a [^>]*href="https:\/\/www\.amdocs\.com"[^>]*><img [^>]*alt="Amdocs"/u)
+  })
+
+  it('evens the height of a logo without size out from its ratio', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toMatch(/style="height:\d+px"/u)
+  })
+
+  it('enforces the height asked for a logo instead of the even one', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ height: 50, href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toContain('style="height:50px"')
+  })
+
+  it('turns a knockout logo inside out and leaves the others alone', () => {
+    const logos = [
+      { href: 'https://www.niji.fr', knockout: true, name: 'Niji', src: '/cv/icons/logo-niji.svg' },
+      { href: 'https://www.amdocs.com', knockout: false, name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' },
+    ]
+    const html = show(LogoStrip, { label: 'Worked with', logos })
+    expect(html.match(/filter:url\(#logo-knockout\)/gu)).toHaveLength(1)
+    expect(html).toContain('<filter')
+  })
+
+  it('shows every figure with what the script needs to count it up', () => {
+    const html = show(Figures, { figures: [{ label: 'years', suffix: '+', value: 20 }] })
+    expect(html).toContain('data-count="20"')
+    expect(html).toContain('data-suffix="+"')
+    expect(html).toContain('20+')
+  })
+})
+
+describe('Hero', () => {
+  const props = { at: 'at', city: 'Strasbourg', cvPdf: '/cv.pdf', cvPdfLabel: 'Resume PDF', getInTouch: 'Get in touch', is: 'is', name: 'Jane Doe', role: 'Tech Lead', specialty: 'Engineer', tagline: 'I build' }
+
+  it('shows the company and its flag when there is a current job in a European company', () => {
+    const html = show(Hero, { ...props, company: 'Eu-Lisa', flagLabel: 'European Union' })
+    expect(html).toContain('Eu-Lisa')
+    expect(html).toContain('data-flag')
+  })
+
+  it('shows the company without a flag when it is not European', () => {
+    const html = show(Hero, { ...props, company: 'Acme' })
+    expect(html).toContain('Acme')
+    expect(html).not.toContain('data-flag')
+  })
+
+  it('shows no company without a current job', () => {
+    const html = show(Hero, props)
+    expect(html).not.toContain('<br/>at')
+    expect(html).toContain('alt="Jane Doe"')
+  })
+})
+
+describe('Terminal and ThemeToggle', () => {
+  it('hands its replies to the script and stays hidden without it', () => {
+    const html = show(Terminal, { data: { inputLabel: 'cmd', replies: { help: 'hi' }, unknown: '?' }, label: 'Terminal' })
+    expect(html).toContain('hidden=""')
+    expect(html).toContain('data-terminal=')
+    expect(html).toContain('aria-label="Terminal"')
+  })
+
+  it('shows the moon and the sun on a button the script listens to', () => {
+    const html = show(ThemeToggle, { label: 'Toggle theme' })
+    expect(html).toContain('data-theme-toggle')
+    expect(html.match(/<svg/gu)).toHaveLength(2)
+  })
+})

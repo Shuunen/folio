@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
-import { buildExperiences, experienceSlug } from '../site/experience.ts'
+import { buildExperiences, experienceSlug, websiteHost } from '../site/experience.ts'
 import { languages } from '../site/language.ts'
 
 const today = new Date('2026-12-12')
@@ -17,6 +17,11 @@ describe.each(languages)('buildExperiences in %s', lang => {
     expect([experiences[0]?.previous, experiences.at(-1)?.next]).toStrictEqual([undefined, undefined])
     expect(experiences[0]?.next?.slug).toBe(experiences[1]?.slug)
     expect(experiences[1]?.previous?.slug).toBe(experiences[0]?.slug)
+  })
+
+  it('gives every job the official site of its company', () => {
+    expect(experiences.every(experience => experience.website?.startsWith('https://'))).toBe(true)
+    expect(experiences.find(experience => experience.slug === 'eu-lisa')?.website).toBe('https://www.eulisa.europa.eu')
   })
 
   it('keeps the tech stack line out of the achievements and splits it into tools', () => {
@@ -76,5 +81,14 @@ describe('experienceSlug', () => {
     ['Amundi WeSave', 'amundi-wesave'],
   ])('turns %s into %s', (caption, expected) => {
     expect(experienceSlug(caption)).toBe(expected)
+  })
+})
+
+describe('websiteHost', () => {
+  it.each([
+    ['https://www.eulisa.europa.eu', 'eulisa.europa.eu'],
+    ['https://ants.gouv.fr/accueil', 'ants.gouv.fr'],
+  ])('shortens %s to %s', (url, expected) => {
+    expect(websiteHost(url)).toBe(expected)
   })
 })

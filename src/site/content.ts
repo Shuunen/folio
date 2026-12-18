@@ -2,7 +2,19 @@ import resumeFr from '../../data/Romain Racamier-Lafon - CV - Développeur Web L
 import resumeEn from '../../data/Romain Racamier-Lafon - Resume - Web Developer Tech Lead (2026) (JsonResume).json'
 import type { Language } from './language.ts'
 
-type ResumeEntry = { description?: string; endDate?: string; highlights?: string[]; image?: string; location?: string; name?: string; position?: string; startDate?: string; summary?: string }
+type ResumeEntry = {
+  clients?: { image?: string; name: string; url: string }[]
+  description?: string
+  endDate?: string
+  highlights?: string[]
+  image?: string
+  location?: string
+  name?: string
+  position?: string
+  startDate?: string
+  summary?: string
+  url?: string
+}
 
 export type Resume = {
   basics: { email?: string; label?: string; name: string; profiles?: { network: string; url: string }[]; summary?: string }
@@ -10,6 +22,7 @@ export type Resume = {
   meta?: { language?: string }
   projects?: { description?: string; name: string; url?: string }[]
   skills?: { keywords?: string[]; name: string }[]
+  volunteer?: { image?: string; organization?: string; url?: string }[]
   work?: ResumeEntry[]
 }
 
@@ -52,6 +65,7 @@ export const labels = {
     experiencePeriod: 'Period',
     experiencePlace: 'Where',
     experienceRole: 'Role',
+    experienceWebsite: 'Official site',
     figureFreelance: 'years on my own',
     figureLeads: 'lead roles in a row',
     figureProjects: 'web projects delivered',
@@ -129,6 +143,7 @@ export const labels = {
     experiencePeriod: 'Période',
     experiencePlace: 'Lieu',
     experienceRole: 'Rôle',
+    experienceWebsite: 'Site officiel',
     figureFreelance: 'ans à mon compte',
     figureLeads: 'rôles de lead d’affilée',
     figureProjects: 'projets web livrés',
@@ -190,14 +205,23 @@ export const otherProjects = ['image-compare', 'ging', 'repo-checker', 'user-scr
   url: `https://github.com/Shuunen/${name}`,
 }))
 
-/** the clients met through the consulting firms, their logo comes after the ones of the employers */
-export const clientLogos = [
-  { name: 'Enedis', src: '/cv/icons/logo-enedis.svg' },
-  { name: 'Auchan', src: '/cv/icons/logo-auchan.svg' },
-  { name: 'Système U', src: '/cv/icons/logo-systeme-u.svg' },
-  { name: 'Optus', src: '/cv/icons/logo-optus.svg' },
-  { name: 'France Titres', src: '/cv/icons/logo-france-titres.svg' },
-] as const
+/** the logos that must not keep the even height of the strip, by keyword (the file name without `logo-` and `.svg`), the height in pixels, the width follows the ratio */
+export const logoHeights: Record<string, number> = {
+  alyotech: 32,
+  amundi: 30,
+  auchan: 22,
+  batvoice: 32,
+  'collectif-energie': 40,
+  dema1n: 32,
+  enedis: 22,
+  'eu-lisa': 29,
+  niji: 60,
+  optus: 20,
+  'systeme-u': 34,
+}
+
+/** the logos drawn as a box with the name cut out of it, the strip turns them inside out so the name is white and the box transparent, by keyword */
+export const knockoutLogos: readonly string[] = ['eu-lisa', 'niji']
 
 /** how many web projects the career delivered, a rounded figure from the achievements of the resume */
 export const deliveredProjects = 20
