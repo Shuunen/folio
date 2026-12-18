@@ -62,9 +62,16 @@ describe('yearsSince', () => {
 
 describe('skillChips', () => {
   it('splits the comma separated keywords and puts the daily tools first', () => {
-    const chips = skillChips(['Angular, TypeScript', 'Vue 3, Nuxt'], 10)
-    expect(chips.map(chip => chip.name)).toStrictEqual(['TypeScript', 'Vue 3', 'Angular', 'Nuxt'])
+    const chips = skillChips(['Angular, TypeScript', 'Vue 3, React'], 10)
+    expect(chips.map(chip => chip.name)).toStrictEqual(['TypeScript', 'React', 'Angular', 'Vue 3'])
     expect(chips.map(chip => chip.daily)).toStrictEqual([true, true, false, false])
+  })
+
+  it('shows Tailwind CSS as Tailwind and still counts it as a daily tool', () => {
+    expect(skillChips(['Sass, Tailwind CSS'], 10)).toStrictEqual([
+      { daily: true, name: 'Tailwind' },
+      { daily: false, name: 'Sass' },
+    ])
   })
 
   it('keeps only the asked number of chips and drops the empty ones', () => {

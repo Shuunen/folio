@@ -33,10 +33,10 @@ export function SiteHeader({ labels: text, lang, name, otherLang, path }: SiteHe
         </a>
         <div className="flex items-center gap-4.5 max-md:gap-2.5">
           <nav aria-label="Navigation" className="flex items-center gap-7">
-            <a className={link} href={`${home}#work`}>
+            <a className={link} href={`${home}work/`}>
               {text.experience}
             </a>
-            <a className={link} href={`${home}#projects`}>
+            <a className={link} href={`${home}projects/`}>
               {text.projects}
             </a>
             <a className={link} href={`${home}#education`}>

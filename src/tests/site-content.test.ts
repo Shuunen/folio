@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cvFiles, formatDate, labels, legalEntity, otherProjects, resumes } from '../site/content.ts'
+import { cvFiles, formatDate, labels, legalEntity, resumes } from '../site/content.ts'
 import { languages, locales, pickLanguage, redirectToLanguage } from '../site/language.ts'
 
 describe('pickLanguage', () => {
@@ -45,10 +45,6 @@ describe('resumes', () => {
 describe('site data', () => {
   it('has the same label keys in every language', () => {
     expect(Object.keys(labels.fr)).toStrictEqual(Object.keys(labels.en))
-  })
-
-  it('links every other project to its GitHub repository', () => {
-    expect(otherProjects.every(project => project.url === `https://github.com/Shuunen/${project.name}`)).toBe(true)
   })
 
   it('publishes one html and one pdf resume per language', () => {

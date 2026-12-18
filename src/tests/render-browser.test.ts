@@ -158,6 +158,18 @@ describe(start, () => {
     expect(output()).toContain('1/1 renders')
   })
 
+  it('publishes the html and the pdf of the published theme with --publish', async () => {
+    expect.hasAssertions()
+    const directory = await makeFolder({ 'good.json': resume })
+    const publish = path.join(directory, 'public')
+    page.pdf.mockImplementationOnce(options => writeFile((options as { path: string }).path, 'pdf bytes', 'utf8'))
+    const output = captureOutput()
+    await expect(start(['--out', path.join(directory, 'out'), '--publish', publish, path.join(directory, 'good.json')], [localTheme])).resolves.toBe(0)
+    expect(output()).toContain('published in')
+    await expect(readFile(path.join(publish, 'en/cv/good.pdf'), 'utf8')).resolves.toBe('pdf bytes')
+    await expect(readFile(path.join(publish, 'en/cv/index.html'), 'utf8')).resolves.toContain('Ada Lovelace')
+  })
+
   it('exits 1 and lists the available themes when --theme matches none', async () => {
     expect.hasAssertions()
     const directory = await makeFolder({ 'good.json': resume })

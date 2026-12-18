@@ -13,7 +13,7 @@ export function Chip({ children, daily = false }: { children: ReactNode; daily?:
     <li
       data-component="Chip"
       className={clsx(
-        'rounded-full border-2 px-3.5 py-1.5 text-sm transition duration-200 hover:-translate-y-0.75 hover:-rotate-3 hover:border-accent hover:bg-accent hover:text-paper',
+        'rounded-full border-2 px-3.5 py-1.5 text-sm transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-md hover:bg-accent hover:text-paper',
         daily ? 'border-ink bg-ink font-bold text-on-ink' : 'border-rule bg-card',
       )}
     >

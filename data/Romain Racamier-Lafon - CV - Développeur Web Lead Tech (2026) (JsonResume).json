@@ -156,6 +156,7 @@
     {
       "keywords": [
         "TypeScript, JavaScript, ES6+",
+        "Zustand, Dexie, es-toolkit",
         "React, Next.js, Material-UI",
         "Vue 2, Vue 3, Nuxt, Vuetify",
         "Angular, AngularJS, VanillaJS",
@@ -170,8 +171,9 @@
       "keywords": [
         "Vitest, Jest, Mocha",
         "Cypress, Playwright, Storybook",
+        "Testing Library, happy-dom",
         "TDD, BDD, Gherkin",
-        "ESLint, Oxlint, Biome, Prettier",
+        "ESLint, Oxlint, Oxfmt, Biome, Prettier, Knip",
         "Couverture de code, Google Lighthouse",
         "Accessibilité, WCAG, RGAA",
         "Core Web Vitals, optimisation des performances"
@@ -183,7 +185,7 @@
       "name": "Back-end & données"
     },
     {
-      "keywords": ["Vite, EsBuild, Webpack, Parcel", "Pnpm, Npm, Yarn, Bun", "Monorepos, Turbo, Nx, Artifactory", "Git, GitFlow, GitHub, GitLab", "CI/CD, GitHub Actions"],
+      "keywords": ["Vite, Vite PWA, EsBuild, Webpack, Parcel", "Pnpm, Npm, Yarn, Bun", "Monorepos, Turbo, Nx, Artifactory", "Git, GitFlow, GitHub, GitLab", "CI/CD, GitHub Actions"],
       "name": "Outillage & industrialisation"
     },
     {

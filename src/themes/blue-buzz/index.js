@@ -88,6 +88,26 @@ function esc(value) {
 }
 
 /**
+ * Build a link to another site shown as its short address, `github.com/ada` for `https://github.com/ada`
+ * @param {unknown} url - the address to link to
+ * @returns {string} the anchor html
+ */
+function shortLink(url) {
+  const address = String(url)
+  return externalLink(address, esc(shortUrl(address)))
+}
+
+/**
+ * Build a link to another site, opened in a new tab without giving it access to the page
+ * @param {string} url - the address to link to
+ * @param {string} label - the html shown as the link, already escaped
+ * @returns {string} the anchor html
+ */
+function externalLink(url, label) {
+  return `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+}
+
+/**
  * Read the keywords file, one keyword per line, blank lines & `#` comments are skipped
  * @param {string} content - the raw file content
  * @returns {string[]} the keywords, longest first so "Amundi WeSave" wins over "Amundi"
@@ -159,7 +179,7 @@ function escLinks(value, regex) {
   for (const match of value.matchAll(urlRegex)) {
     // a url ending a sentence swallows its punctuation, "see https://acme.com." must not link the final dot
     const url = match[0].replace(/[.,;:!?]+$/u, '')
-    html += `${emphasize(esc(value.slice(cursor, match.index)), regex)}<a href="${esc(url)}">${esc(domainOf(url))}</a>`
+    html += `${emphasize(esc(value.slice(cursor, match.index)), regex)}${externalLink(url, esc(domainOf(url)))}`
     cursor = match.index + url.length
   }
   return html + emphasize(esc(value.slice(cursor)), regex)
@@ -313,17 +333,28 @@ function text(content, className = 'element__text') {
 }
 
 /**
+ * Render the company name that leads the title of a job, linked to the company site when it has one
+ * @param {unknown} company - the company name
+ * @param {unknown} [url] - the optional url of the company
+ * @returns {string} the company html, empty when there is no company name
+ */
+function companyPrefix(company, url) {
+  if (typeof company !== 'string' || company === '') return ''
+  const label = typeof url === 'string' && url !== '' ? externalLink(url, esc(company)) : esc(company)
+  return `<span class="element__company">${label}</span>`
+}
+
+/**
  * Render a title, linked to its url when the entry has one
  * @param {unknown} titleLabel - the entry title
  * @param {unknown} url - the optional url to link to
- * @param {unknown} [company] - the optional company name, shown in black before the title
+ * @param {string} [prefix] - the optional html shown before the title, like the company name
  * @returns {string} the title html, empty when there is no title
  */
-function title(titleLabel, url, company) {
+function title(titleLabel, url, prefix = '') {
   if (typeof titleLabel !== 'string' || titleLabel === '') return ''
   const label = esc(titleLabel)
-  const inner = typeof url === 'string' && url !== '' ? `<a href="${esc(url)}">${label}</a>` : label
-  const prefix = typeof company === 'string' && company !== '' ? `<span class="element__company">${esc(company)}</span>` : ''
+  const inner = typeof url === 'string' && url !== '' ? externalLink(url, label) : label
   return `<h3 class="element__title">${prefix}${inner}</h3>`
 }
 
@@ -344,11 +375,13 @@ function widget(name, entries, modifier) {
  * Render the company logo DoYouBuzz shows on the right of each experience header
  * @param {unknown} image - the entry `image` value, a url or a path relative to the rendered html
  * @param {unknown} name - the company name, used as the alternative text
+ * @param {unknown} [url] - the optional url of the company, the logo links to it
  * @returns {string} the logo html, empty when the entry has no image
  */
-function logo(image, name) {
+function logo(image, name, url) {
   if (typeof image !== 'string' || image === '') return ''
-  return `<img alt="${esc(typeof name === 'string' ? name : '')}" class="element__logo" height="34" src="${esc(image)}" width="80">`
+  const picture = `<img alt="${esc(typeof name === 'string' ? name : '')}" class="element__logo" height="34" src="${esc(image)}" width="80">`
+  return typeof url === 'string' && url !== '' ? `<a class="element__logo-link" href="${esc(url)}" rel="noopener" target="_blank">${picture}</a>` : picture
 }
 
 /**
@@ -361,8 +394,8 @@ function jobs(entries, lang) {
   if (!isFilled(entries)) return []
   return entries.map(job => {
     const company = job.name ?? job.organization
-    const head = `<div class="element__head">${title(job.position, job.url, company)}${subtitle([job.location, job.description, formatRange(job.startDate, job.endDate, lang)])}</div>`
-    return `<article class="element"><div class="element__header">${head}${logo(job.image, company)}</div>${text(job.summary)}${highlights(job.highlights)}</article>`
+    const head = `<div class="element__head">${title(job.position, undefined, companyPrefix(company, job.url))}${subtitle([job.location, job.description, formatRange(job.startDate, job.endDate, lang)])}</div>`
+    return `<article class="element"><div class="element__header">${head}${logo(job.image, company, job.url)}</div>${text(job.summary)}${highlights(job.highlights)}</article>`
   })
 }
 
@@ -469,7 +502,7 @@ function projects(entries, lang, note) {
 function profileNote(profiles, network, sentence) {
   const profile = (Array.isArray(profiles) ? profiles : []).find(entry => entry?.network === network && typeof entry?.url === 'string' && entry.url !== '')
   if (profile === undefined) return ''
-  return `<p class="widget__note">${esc(sentence)} <a href="${esc(profile.url)}">${esc(shortUrl(String(profile.url)))}</a></p>`
+  return `<p class="widget__note">${esc(sentence)} ${shortLink(profile.url)}</p>`
 }
 
 /**
@@ -494,7 +527,7 @@ function references(entries, note) {
  * @returns {string} the rendered list, empty string when no info is left
  */
 function headerInfos(infos) {
-  const items = infos.filter(info => typeof info === 'string' && info !== '').map(info => `<li class="header__info">${/^https?:\/\//u.test(String(info)) ? `<a href="${esc(info)}">${esc(shortUrl(String(info)))}</a>` : esc(info)}</li>`)
+  const items = infos.filter(info => typeof info === 'string' && info !== '').map(info => `<li class="header__info">${/^https?:\/\//u.test(String(info)) ? shortLink(info) : esc(info)}</li>`)
   if (items.length === 0) return ''
   return `<ul class="header__infos">${items.join('')}</ul>`
 }

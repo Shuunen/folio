@@ -32,7 +32,7 @@ export function Hero({ at, city, company, cvPdf, cvPdfLabel, flagLabel, getInTou
             {name} {is}{' '}
           </span>
           {role},<br />
-          <em className="text-accent not-italic">{specialty}</em>
+          <em className="text-accent not-italic lg:whitespace-nowrap">{specialty}</em>
           {company !== undefined && (
             <>
               <br />
@@ -58,7 +58,7 @@ export function Hero({ at, city, company, cvPdf, cvPdfLabel, flagLabel, getInTou
         </p>
       </div>
       {/* the head rises above the arch, the arch and the photo follow the pointer a little */}
-      <div className="relative w-full max-w-80 justify-self-center lg:col-span-5 lg:max-w-120 lg:justify-self-end" data-portrait>
+      <div className="relative w-full max-w-80 justify-self-center lg:col-span-5 lg:max-w-md lg:justify-self-end" data-portrait>
         <div className="absolute inset-x-0 top-1/6 bottom-0 rounded-t-full bg-accent transition-transform duration-200" data-arch />
         <img alt={name} className="relative block h-auto w-full transition-transform duration-200" data-photo height="800" src="/me/photo.webp" width="800" />
       </div>

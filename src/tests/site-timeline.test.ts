@@ -94,6 +94,11 @@ describe('buildTimeline details', () => {
     expect([shots.length > 0, shots.every(item => existsSync(`public${item.image}`))]).toStrictEqual([true, true])
   })
 
+  it('gives every project a picture that exists in the public folder', () => {
+    const items = buildTimeline('en', today).filter(item => item.kind === 'project')
+    expect(items.filter(item => item.image === undefined || !existsSync(`public${item.image}`))).toStrictEqual([])
+  })
+
   it('keeps the hosted app url of a project that has one', () => {
     expect(buildTimeline('en', today).find(item => item.id === 'regex-converter')?.app).toBe('https://regex-converter.romain.cloud')
   })

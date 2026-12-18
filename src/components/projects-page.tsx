@@ -1,4 +1,4 @@
-import { labels, otherProjects } from '../site/content.ts'
+import { labels } from '../site/content.ts'
 import { buildFacts } from '../site/facts.ts'
 import type { Language } from '../site/language.ts'
 import { BackLink } from './back-link.tsx'
@@ -26,17 +26,6 @@ export function ProjectsPage({ lang, today }: { lang: Language; today: Date }) {
           <ProjectCard item={item} key={item.id} lang={lang} />
         ))}
       </CardGrid>
-      <p className="mt-12 max-w-2xl text-sm text-ink-soft">
-        {text.otherProjects} :{' '}
-        {otherProjects.map((project, index) => (
-          <span key={project.url}>
-            {index > 0 && ', '}
-            <a className="link-line" href={project.url}>
-              {project.name}
-            </a>
-          </span>
-        ))}
-      </p>
     </Container>
   )
 }

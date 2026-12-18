@@ -14,8 +14,8 @@ export function FooterNavigation({ lang, otherLang, path }: Pick<FooterProps, 'l
   const text = labels[lang]
   const home = `/${lang}/`
   const links = [
-    { href: `${home}#work`, label: text.experience },
-    { href: `${home}#projects`, label: text.projects },
+    { href: `${home}work/`, label: text.experience },
+    { href: `${home}projects/`, label: text.projects },
     { href: `${home}#education`, label: text.education },
     { href: `${home}#contact`, label: text.contact },
   ]

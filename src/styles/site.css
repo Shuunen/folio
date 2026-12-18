@@ -149,6 +149,11 @@
 }
 
 /* the blinking block cursor of the terminal */
+/* the flag hangs lower than the text and takes no height from its line, so the three lines of the title stay evenly spaced */
+@utility flag-fit {
+  margin-block: -0.6em -0.13em;
+}
+
 @utility caret-block {
   caret-shape: block;
 }

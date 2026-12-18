@@ -14,7 +14,7 @@ export type Project = {
   since: string
 }
 
-/** the personal projects that have a picture, the others are listed as links */
+/** the personal projects, each one with a picture or an animated demo */
 export const projects: readonly Project[] = [
   {
     description: { en: 'Portfolio tracker PWA, offline-first.', fr: 'Suivi de portefeuille, PWA hors ligne.' },
@@ -76,6 +76,51 @@ export const projects: readonly Project[] = [
     name: 'regex-converter',
     shots: [{ image: '/projects/regex-converter.svg' }],
     since: '2015-10',
+  },
+  {
+    app: 'https://pokemon-gba-hack-comparison.netlify.app',
+    description: { en: 'Compare 100+ Pokémon GBA ROM hacks: rankings, difficulty, grind, comfort, visuals, stability.', fr: 'Comparatif de plus de 100 hacks ROM Pokémon GBA : classement, difficulté, grind, confort, visuel, stabilité.' },
+    name: 'pokemon-gba-hack-comparison',
+    shots: [{ image: '/projects/pokemon-gba-hack-comparison.jpg' }],
+    since: '2026-11',
+  },
+  {
+    description: { en: 'Some comparison and benchmark for validation libraries.', fr: 'Comparatif et benchmark de bibliothèques de validation.' },
+    name: 'validation-lib-comparison',
+    shots: [{ image: '/projects/validation-lib-comparison.svg' }],
+    since: '2026-11',
+  },
+  {
+    app: 'https://image-compare.netlify.app',
+    description: { en: 'Compare two images side by side with a draggable slider.', fr: 'Comparer deux images côte à côte avec un curseur à glisser.' },
+    name: 'image-compare',
+    shots: [{ image: '/projects/image-compare.svg' }],
+    since: '2026-07',
+  },
+  {
+    description: { en: 'Comparison of different TypeScript result pattern libraries.', fr: 'Comparatif de bibliothèques TypeScript du pattern result.' },
+    name: 'ts-result-comparison',
+    shots: [{ image: '/projects/ts-result-comparison.svg' }],
+    since: '2025-02',
+  },
+  {
+    app: 'https://shuunen-ging.netlify.app',
+    description: { en: 'GING Is Not Gantt, but kind of.', fr: 'GING n’est pas un Gantt, mais presque.' },
+    name: 'ging',
+    shots: [{ image: '/projects/ging.svg' }],
+    since: '2022-01',
+  },
+  {
+    description: { en: 'Maintain order in repositories chaos.', fr: 'Garder de l’ordre dans le chaos des dépôts.' },
+    name: 'repo-checker',
+    shots: [{ image: '/projects/repo-checker.svg' }],
+    since: '2019-05',
+  },
+  {
+    description: { en: 'Scripts I made to enhance my daily web experience.', fr: 'Des scripts pour améliorer mon quotidien sur le web.' },
+    name: 'user-scripts',
+    shots: [{ image: '/projects/user-scripts.gif' }],
+    since: '2018-12',
   },
 ]
 

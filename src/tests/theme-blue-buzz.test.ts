@@ -28,6 +28,14 @@ const fullResume = {
 }
 
 describe(render, () => {
+  it('opens every link to another site in a new tab with noopener', () => {
+    expect.hasAssertions()
+    const html = render({ basics: { name: 'Ada', profiles: [{ network: 'GitHub', url: 'https://github.com/ada' }], url: 'https://www.example.com/ada' }, work: [{ name: 'Acme', position: 'Lead', url: 'https://acme.test' }] })
+    const anchors = html.match(/<a [^>]*>/gu) ?? []
+    expect(anchors.length).toBeGreaterThan(0)
+    expect(anchors.every(anchor => anchor.includes('target="_blank" rel="noopener"'))).toBe(true)
+  })
+
   it('produces a full standalone html document', () => {
     expect.hasAssertions()
     const html = render(fullResume)
@@ -86,7 +94,7 @@ describe(render, () => {
       { network: 'LinkedIn', url: 'https://www.linkedin.com/in/ada' },
     ]
     const html = render({ ...fullResume, basics: { ...fullResume.basics, profiles } })
-    expect(html).toContain('<p class="widget__note">These references come from my LinkedIn profile: <a href="https://www.linkedin.com/in/ada">linkedin.com/in/ada</a></p>')
+    expect(html).toContain('<p class="widget__note">These references come from my LinkedIn profile: <a href="https://www.linkedin.com/in/ada" target="_blank" rel="noopener">linkedin.com/in/ada</a></p>')
   })
 
   it('closes the projects with a note pointing at the github profile', () => {
@@ -96,7 +104,7 @@ describe(render, () => {
       { network: 'LinkedIn', url: 'https://www.linkedin.com/in/ada' },
     ]
     const html = render({ ...fullResume, basics: { ...fullResume.basics, profiles } })
-    expect(html).toContain('<p class="widget__note">These projects and many others live on my GitHub profile: <a href="https://github.com/ada">github.com/ada</a></p>')
+    expect(html).toContain('<p class="widget__note">These projects and many others live on my GitHub profile: <a href="https://github.com/ada" target="_blank" rel="noopener">github.com/ada</a></p>')
   })
 
   it('drops both notes when the resume has no linkedin nor github profile', () => {
@@ -361,9 +369,18 @@ describe('company names', () => {
 })
 
 describe('entry titles and links', () => {
-  it('links a work entry title when the entry has a url', () => {
+  it('links the company name and its logo, not the job title, when the entry has a url', () => {
     expect.hasAssertions()
-    expect(render({ basics: { name: 'Ada' }, work: [{ name: 'Acme', position: 'Lead', url: 'https://acme.test' }] })).toContain('href="https://acme.test"')
+    const html = render({ basics: { name: 'Ada' }, work: [{ image: 'icons/acme.svg', name: 'Acme', position: 'Lead', url: 'https://acme.test' }] })
+    expect(html).toContain('<span class="element__company"><a href="https://acme.test" target="_blank" rel="noopener">Acme</a></span>Lead</h3>')
+    expect(html).toContain('<a class="element__logo-link" href="https://acme.test" rel="noopener" target="_blank"><img alt="Acme" class="element__logo"')
+  })
+
+  it('does not link the logo when the entry has no url', () => {
+    expect.hasAssertions()
+    const html = render({ basics: { name: 'Ada' }, work: [{ image: 'icons/acme.svg', name: 'Acme', position: 'Lead' }] })
+    expect(html).toContain('<img alt="Acme" class="element__logo"')
+    expect(html).not.toContain('<a class="element__logo-link"')
   })
 
   it('renders the work entry title unlinked when it has no url', () => {
@@ -496,7 +513,7 @@ describe('empty entries', () => {
     expect(references).toHaveLength(1)
     const profiles = [{ network: 'LinkedIn', url: 'https://www.linkedin.com/in/ada' }]
     const html = body(render({ ...withoutReferences, basics: { ...fullResume.basics, profiles } }))
-    expect(html).toContain('<p class="widget__note">My recommendations are on my LinkedIn profile: <a href="https://www.linkedin.com/in/ada">linkedin.com/in/ada</a></p>')
+    expect(html).toContain('<p class="widget__note">My recommendations are on my LinkedIn profile: <a href="https://www.linkedin.com/in/ada" target="_blank" rel="noopener">linkedin.com/in/ada</a></p>')
   })
 
   it('keeps the french linkedin note alone when the resume has no reference', () => {
@@ -505,7 +522,7 @@ describe('empty entries', () => {
     expect(references).toHaveLength(1)
     const profiles = [{ network: 'LinkedIn', url: 'https://www.linkedin.com/in/ada' }]
     const html = body(render({ ...withoutReferences, basics: { ...fullResume.basics, profiles }, meta: { language: 'fr' } }))
-    expect(html).toContain('<p class="widget__note">Mes recommandations sont sur mon profil LinkedIn\u00A0: <a href="https://www.linkedin.com/in/ada">linkedin.com/in/ada</a></p>')
+    expect(html).toContain('<p class="widget__note">Mes recommandations sont sur mon profil LinkedIn\u00A0: <a href="https://www.linkedin.com/in/ada" target="_blank" rel="noopener">linkedin.com/in/ada</a></p>')
   })
 
   it('renders an empty quote for a reference that has no text', () => {
@@ -620,7 +637,7 @@ function renderHighlight(highlight: string) {
 describe('urls in free texts', () => {
   it('turns a url inside a highlight into a link labelled with its domain only', () => {
     expect.hasAssertions()
-    expect(renderHighlight('Shipped the engine: https://www.acme.com/engine')).toContain('<li class="element__item">Shipped the engine: <a href="https://www.acme.com/engine">acme.com</a></li>')
+    expect(renderHighlight('Shipped the engine: https://www.acme.com/engine')).toContain('<li class="element__item">Shipped the engine: <a href="https://www.acme.com/engine" target="_blank" rel="noopener">acme.com</a></li>')
   })
 
   it.each([
@@ -629,24 +646,24 @@ describe('urls in free texts', () => {
     ['a hash', 'https://acme.com#top'],
   ])('drops %s from the link label but keeps it in the href', (_case, url) => {
     expect.hasAssertions()
-    expect(renderHighlight(`Shipped ${url}`)).toContain(`<a href="${url}">acme.com</a>`)
+    expect(renderHighlight(`Shipped ${url}`)).toContain(`<a href="${url}" target="_blank" rel="noopener">acme.com</a>`)
   })
 
   it('keeps the text surrounding a url', () => {
     expect.hasAssertions()
-    expect(renderHighlight('See http://acme.com for the details')).toContain('<li class="element__item">See <a href="http://acme.com">acme.com</a> for the details</li>')
+    expect(renderHighlight('See http://acme.com for the details')).toContain('<li class="element__item">See <a href="http://acme.com" target="_blank" rel="noopener">acme.com</a> for the details</li>')
   })
 
   it('links several urls of the same highlight', () => {
     expect.hasAssertions()
     const html = renderHighlight('https://acme.com and https://acme.org')
-    expect(html).toContain('<a href="https://acme.com">acme.com</a>')
-    expect(html).toContain('<a href="https://acme.org">acme.org</a>')
+    expect(html).toContain('<a href="https://acme.com" target="_blank" rel="noopener">acme.com</a>')
+    expect(html).toContain('<a href="https://acme.org" target="_blank" rel="noopener">acme.org</a>')
   })
 
   it.each([
-    ['a final dot', 'Shipped it on https://acme.com.', '<a href="https://acme.com">acme.com</a>.'],
-    ['a final comma', 'https://acme.com, then more', '<a href="https://acme.com">acme.com</a>,'],
+    ['a final dot', 'Shipped it on https://acme.com.', '<a href="https://acme.com" target="_blank" rel="noopener">acme.com</a>.'],
+    ['a final comma', 'https://acme.com, then more', '<a href="https://acme.com" target="_blank" rel="noopener">acme.com</a>,'],
   ])('leaves %s out of the linked url', (_case, highlight, expected) => {
     expect.hasAssertions()
     expect(renderHighlight(highlight)).toContain(expected)
@@ -660,19 +677,19 @@ describe('urls in free texts', () => {
   it('escapes the text around a url so a highlight cannot inject markup', () => {
     expect.hasAssertions()
     const html = renderHighlight('<script>alert(1)</script> https://acme.com')
-    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt; <a href="https://acme.com">acme.com</a>')
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt; <a href="https://acme.com" target="_blank" rel="noopener">acme.com</a>')
   })
 
   it('links a url found in a summary paragraph', () => {
     expect.hasAssertions()
     const html = body(render({ basics: { name: 'Ada Lovelace', summary: 'Engines, see https://acme.com' } }))
-    expect(html).toContain('<p class="summary">Engines, see <a href="https://acme.com">acme.com</a></p>')
+    expect(html).toContain('<p class="summary">Engines, see <a href="https://acme.com" target="_blank" rel="noopener">acme.com</a></p>')
   })
 
   it('links a url found in a reference quote', () => {
     expect.hasAssertions()
     const html = body(render({ basics: { name: 'Ada Lovelace' }, references: [{ name: 'Charles Babbage', reference: 'Her work is on https://acme.com' }] }))
-    expect(html).toContain('<blockquote class="reference__quote">Her work is on <a href="https://acme.com">acme.com</a></blockquote>')
+    expect(html).toContain('<blockquote class="reference__quote">Her work is on <a href="https://acme.com" target="_blank" rel="noopener">acme.com</a></blockquote>')
   })
 
   it('ignores a non string reference rather than linking it', () => {
@@ -747,7 +764,7 @@ describe('keywords', () => {
   it('bolds a keyword found in a highlight next to a url', () => {
     expect.hasAssertions()
     const html = renderKeywordHighlight('Niji then https://acme.com then Amdocs')
-    expect(html).toContain('<strong class="keyword">Niji</strong> then <a href="https://acme.com">acme.com</a> then <strong class="keyword">Amdocs</strong>')
+    expect(html).toContain('<strong class="keyword">Niji</strong> then <a href="https://acme.com" target="_blank" rel="noopener">acme.com</a> then <strong class="keyword">Amdocs</strong>')
   })
 
   it('leaves a skill keyword alone, a skills list is a tech list not a free text', () => {
@@ -771,6 +788,6 @@ describe('keywords', () => {
   it('leaves the anchor label alone when the linked domain is a keyword', () => {
     expect.hasAssertions()
     const html = renderKeywordHighlight('see https://dema1n.org')
-    expect(html).toContain('<a href="https://dema1n.org">dema1n.org</a>')
+    expect(html).toContain('<a href="https://dema1n.org" target="_blank" rel="noopener">dema1n.org</a>')
   })
 })

@@ -48,11 +48,12 @@ describe('ProjectCard', () => {
     expect(html).not.toContain('<img')
   })
 
-  it('keeps the proportions of a vector shot and covers with a bitmap one', () => {
-    expect(show(ProjectCard, { item: { ...project, image: '/p/logo.svg' }, lang: 'en' })).toContain('object-contain')
-    const bitmap = show(ProjectCard, { item: { ...project, image: '/p/shot.png', imagePosition: 'center', surface: '#fff' }, lang: 'en' })
-    expect(bitmap).toContain('object-cover')
-    expect(bitmap).toContain('background:#fff')
+  it('covers the whole frame with a shot, vector or bitmap, down to its edges', () => {
+    for (const image of ['/p/logo.svg', '/p/shot.png']) {
+      const html = show(ProjectCard, { item: { ...project, image, imagePosition: 'center', surface: '#fff' }, lang: 'en' })
+      expect(html).toContain('object-cover')
+      expect(html).not.toContain('object-contain')
+    }
   })
 
   it('falls back to the deep paper behind a shot without a surface', () => {
@@ -68,6 +69,14 @@ describe('SiteHeader', () => {
     expect(html).toContain('Racamier')
     expect(html).toContain('max-xs:hidden')
     expect(html).toContain('href="/fr/work/"')
+  })
+
+  it('sends the experiences and the projects to their own list pages, not to an anchor of the home page', () => {
+    const html = show(SiteHeader, { ...props, name: 'Jane Doe' })
+    expect(html).toContain('href="/en/work/"')
+    expect(html).toContain('href="/en/projects/"')
+    expect(html).not.toContain('#work')
+    expect(html).not.toContain('#projects')
   })
 
   it('keeps a simple name whole', () => {
@@ -89,6 +98,14 @@ describe('SiteFooter', () => {
     expect(html).toContain('mailto:me@example.com')
   })
 
+  it('sends the experiences and the projects to their own list pages, not to an anchor of the home page', () => {
+    const html = show(SiteFooter, props)
+    expect(html).toContain('href="/en/work/"')
+    expect(html).toContain('href="/en/projects/"')
+    expect(html).not.toContain('#work')
+    expect(html).not.toContain('#projects')
+  })
+
   it('shows no company when I have none', () => {
     expect(show(SiteFooter, props)).not.toContain(' at ')
   })
@@ -106,7 +123,6 @@ describe.each(languages)('the pages in %s', lang => {
     expect(show(WorkPage, { lang, today })).toContain(`href="/${lang}/#work"`)
     const projects = show(ProjectsPage, { lang, today })
     expect(projects).toContain(`href="/${lang}/#projects"`)
-    expect(projects).toContain(labels[lang].otherProjects)
   })
 
   it('shows the page of every job', () => {

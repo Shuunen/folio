@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="validation-lib-comparison: the benchmark of six validation libraries run with hyperfine, valibot is the fastest">
+<title>validation-lib-comparison benchmark</title>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;fill:#d6deeb;white-space:pre}.d{fill:#7f8ea3}.g{fill:#7ee787}.b{fill:#79c0ff}
+@keyframes s0{0%,0%{opacity:0}2%,92%{opacity:1}100%{opacity:0}}@keyframes g0{0%,0%{transform:scaleX(0)}8%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s6{0%,6%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}@keyframes g6{0%,6%{transform:scaleX(0)}14%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s10{0%,10%{opacity:0}12%,92%{opacity:1}100%{opacity:0}}@keyframes g10{0%,10%{transform:scaleX(0)}18%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s16{0%,16%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}@keyframes g16{0%,16%{transform:scaleX(0)}24%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s18{0%,18%{opacity:0}20%,92%{opacity:1}100%{opacity:0}}@keyframes g18{0%,18%{transform:scaleX(0)}26%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s24{0%,24%{opacity:0}26%,92%{opacity:1}100%{opacity:0}}@keyframes g24{0%,24%{transform:scaleX(0)}32%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s26{0%,26%{opacity:0}28%,92%{opacity:1}100%{opacity:0}}@keyframes g26{0%,26%{transform:scaleX(0)}34%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s32{0%,32%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}@keyframes g32{0%,32%{transform:scaleX(0)}40%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s34{0%,34%{opacity:0}36%,92%{opacity:1}100%{opacity:0}}@keyframes g34{0%,34%{transform:scaleX(0)}42%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s40{0%,40%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}@keyframes g40{0%,40%{transform:scaleX(0)}48%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s42{0%,42%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}@keyframes g42{0%,42%{transform:scaleX(0)}50%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s48{0%,48%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}@keyframes g48{0%,48%{transform:scaleX(0)}56%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s50{0%,50%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}@keyframes g50{0%,50%{transform:scaleX(0)}58%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s56{0%,56%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}@keyframes g56{0%,56%{transform:scaleX(0)}64%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes s62{0%,62%{opacity:0}64%,92%{opacity:1}100%{opacity:0}}@keyframes g62{0%,62%{transform:scaleX(0)}70%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.l{opacity:0}.bar{transform-origin:0 0;transform:scaleX(0)}</style>
+<rect width="900" height="440" rx="14" fill="#0d1117"/>
+<rect width="900" height="40" rx="14" fill="#161b22"/><circle cx="26" cy="20" r="7" fill="#ff5f56"/><circle cx="50" cy="20" r="7" fill="#ffbd2e"/><circle cx="74" cy="20" r="7" fill="#27c93f"/>
+<text class="m d" x="330" y="26" style="font-size:14px">bun bench</text>
+<text class="m l" x="28" y="82" style="animation:s0 12s infinite"><tspan class="g">$</tspan> hyperfine <tspan class="b">src/*.ts</tspan> --warmup 5 --runs 10</text>
+<text class="m l d" x="28" y="122" style="animation:s6 12s infinite">mean time to validate the same data, lower is better</text>
+<text class="m l" x="28" y="170" style="animation:s10 12s infinite">valibot</text>
+<rect class="bar" x="170" y="153" width="5" height="22" rx="4" fill="#7ee787" style="animation:g10 12s infinite"/>
+<text class="m l" x="187" y="170" style="animation:s16 12s infinite">11.3 ms  <tspan class="d">1×</tspan></text>
+<text class="m l" x="28" y="208" style="animation:s18 12s infinite">zod3</text>
+<rect class="bar" x="170" y="191" width="10" height="22" rx="4" fill="#58a6ff" style="animation:g18 12s infinite"/>
+<text class="m l" x="192" y="208" style="animation:s24 12s infinite">25 ms  <tspan class="d">2.2×</tspan></text>
+<text class="m l" x="28" y="246" style="animation:s26 12s infinite">zod-mini</text>
+<rect class="bar" x="170" y="229" width="31" height="22" rx="4" fill="#58a6ff" style="animation:g26 12s infinite"/>
+<text class="m l" x="213" y="246" style="animation:s32 12s infinite">76 ms  <tspan class="d">6.7×</tspan></text>
+<text class="m l" x="28" y="284" style="animation:s34 12s infinite">zod4</text>
+<rect class="bar" x="170" y="267" width="35" height="22" rx="4" fill="#58a6ff" style="animation:g34 12s infinite"/>
+<text class="m l" x="217" y="284" style="animation:s40 12s infinite">87.5 ms  <tspan class="d">7.8×</tspan></text>
+<text class="m l" x="28" y="322" style="animation:s42 12s infinite">arktype</text>
+<rect class="bar" x="170" y="305" width="204" height="22" rx="4" fill="#58a6ff" style="animation:g42 12s infinite"/>
+<text class="m l" x="386" y="322" style="animation:s48 12s infinite">506.2 ms  <tspan class="d">44.9×</tspan></text>
+<text class="m l" x="28" y="360" style="animation:s50 12s infinite">suretype</text>
+<rect class="bar" x="170" y="343" width="430" height="22" rx="4" fill="#58a6ff" style="animation:g50 12s infinite"/>
+<text class="m l" x="612" y="360" style="animation:s56 12s infinite">1.07 s  <tspan class="d">94.9×</tspan></text>
+<text class="m l g" x="28" y="420" style="animation:s62 12s infinite">valibot is the fastest, 95× faster than suretype</text></svg>

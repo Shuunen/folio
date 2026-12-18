@@ -1,4 +1,4 @@
-import { dailyTools, freelanceSince, resumes, type Resume } from './content.ts'
+import { dailyTools, freelanceSince, resumes, shortSkillNames, type Resume } from './content.ts'
 import type { Language } from './language.ts'
 import { buildTimeline } from './timeline.ts'
 
@@ -9,7 +9,7 @@ export const homeWorkCount = 3
 const monthsInYear = 12
 
 /** how many skills of a group the home page shows */
-const skillsShown = 11
+const skillsShown = 14
 
 /** how many side projects the home page shows, the rest lives on its own page */
 export const homeProjectCount = 3
@@ -37,7 +37,7 @@ export function yearsSince(since: string, today: Date) {
  */
 export function skillChips(keywords: readonly string[], shown: number) {
   const names = keywords.flatMap(keyword => keyword.split(',').map(name => name.trim())).filter(name => name !== '')
-  const chips = names.map(name => ({ daily: dailyTools.includes(name), name }))
+  const chips = names.map(name => ({ daily: dailyTools.includes(name), name: shortSkillNames[name] ?? name }))
   return [...chips.filter(chip => chip.daily), ...chips.filter(chip => !chip.daily)].slice(0, shown)
 }
 

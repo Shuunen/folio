@@ -1,6 +1,5 @@
-import resumeFr from '../../data/Romain Racamier-Lafon - CV - Développeur Web Lead Tech (2026) (JsonResume).json'
-import resumeEn from '../../data/Romain Racamier-Lafon - Resume - Web Developer Tech Lead (2026) (JsonResume).json'
-import type { Language } from './language.ts'
+import { languages, type Language } from './language.ts'
+import { publishedFiles, resumeSlug } from './resume-file.ts'
 
 type ResumeEntry = {
   clients?: { image?: string; name: string; url: string }[]
@@ -81,7 +80,6 @@ export const labels = {
     nextExperience: 'Next',
     ongoing: 'ongoing',
     open: 'Open',
-    otherProjects: 'Other projects',
     present: 'now',
     previousExperience: 'Previous',
     projectCode: 'Code',
@@ -159,7 +157,6 @@ export const labels = {
     nextExperience: 'Suivante',
     ongoing: 'en cours',
     open: 'Ouvrir',
-    otherProjects: 'Autres projets',
     present: 'aujourd’hui',
     previousExperience: 'Précédente',
     projectCode: 'Code',
@@ -195,15 +192,9 @@ export const labels = {
     viewProject: 'Voir le projet',
     whatIDid: 'Ce que j’ai fait',
     workedWith: 'Entreprises avec lesquelles j’ai travaillé',
-    writeEmail: 'Écrire un courriel',
+    writeEmail: 'Écrire un email',
   },
 } as const satisfies Record<Language, Record<string, string>>
-
-/** the projects without a picture in the gallery, they live on their own GitHub repository */
-export const otherProjects = ['image-compare', 'ging', 'repo-checker', 'user-scripts', 'ts-result-comparison', 'validation-lib-comparison', 'pokemon-gba-hack-comparison', 'rock-solid'].map(name => ({
-  name,
-  url: `https://github.com/Shuunen/${name}`,
-}))
 
 /** the logos that must not keep the even height of the strip, by keyword (the file name without `logo-` and `.svg`), the height in pixels, the width follows the ratio */
 export const logoHeights: Record<string, number> = {
@@ -233,16 +224,36 @@ export const freelanceSince = '2024-01'
 export const europeanCompanies: readonly string[] = ['Eu-Lisa']
 
 /** the tools used every day, they come first in their group of skills and get a star */
-export const dailyTools: readonly string[] = ['TypeScript', 'Vue 3', 'React', 'Vitest', 'Playwright', 'Pnpm', 'GitHub Actions']
+export const dailyTools: readonly string[] = ['TypeScript', 'Tailwind CSS', 'React', 'Vitest', 'Playwright', 'Storybook', 'Pnpm', 'GitHub Actions', 'Oxlint', 'Oxfmt', 'Knip', 'Vite', 'Turbo', 'Bun']
 
-/** the CV files published for each language, relative to the site root */
-export const cvFiles = { en: { html: '/en/cv/index.html', pdf: '/en/cv/romain-racamier-lafon-resume.pdf' }, fr: { html: '/fr/cv/index.html', pdf: '/fr/cv/romain-racamier-lafon-cv.pdf' } } as const satisfies Record<
-  Language,
-  { html: string; pdf: string }
->
+/** the skills shown under a shorter name on the site so the chips stay on one line, the resumes keep the full name */
+export const shortSkillNames: Readonly<Record<string, string>> = { 'Tailwind CSS': 'Tailwind' }
+
+/** the resume files of the data folder, read once, the name of each file gives the name of the published CV */
+const resumeFiles = import.meta.glob<Resume>('../../data/*JsonResume*.json', { eager: true, import: 'default' })
+
+/**
+ * Find the resume of a language among the files of the data folder
+ * @param lang - the language to find
+ * @param files - the resume files by path, the ones of the data folder by default
+ * @returns the file path and the resume, a missing resume stops the build
+ */
+export function findResume(lang: Language, files: Record<string, Resume> = resumeFiles) {
+  const found = Object.entries(files).find(([, resume]) => resume.meta?.language === lang)
+  if (found === undefined) throw new Error(`no resume with "meta.language": "${lang}" in the data folder`)
+  return { file: found[0], resume: found[1] }
+}
 
 /** the JSON Resume of each language, straight from the data folder */
-export const resumes = { en: resumeEn, fr: resumeFr } as const satisfies Record<Language, Resume>
+export const resumes = { en: findResume('en').resume, fr: findResume('fr').resume } as const satisfies Record<Language, Resume>
+
+/** the CV files published for each language, relative to the site root, the pdf is named after its resume file */
+export const cvFiles = Object.fromEntries(
+  languages.map(lang => {
+    const files = publishedFiles(lang, resumeSlug(findResume(lang).file))
+    return [lang, { html: `/${files.html}`, pdf: encodeURI(`/${files.pdf}`) }]
+  }),
+) as Record<Language, { html: string; pdf: string }>
 
 /**
  * Format a `YYYY-MM-DD` resume date as `MM/YYYY`.

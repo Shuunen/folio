@@ -1,0 +1,550 @@
+Romain Racamier-Lafon
+
+Lead Tech – Développeur Front-end Senior
+romain.racamier@gmail.com • 06 58 47 67 88 • Strasbourg, FR • 37 ans
+github.com/Shuunen • linkedin.com/in/romain-racamier • humacode.fr
+
+Lead tech et spécialiste front-end, 15 ans d’expérience et 5 rôles de lead consécutifs. Je reprends des front-ends qui ont
+dérivé — Vue 2 vers Vue 3, JavaScript vers TypeScript, AngularJS vers React — et je rends une bibliothèque de
+composants partagée, des outils et une suite de tests que l’équipe peut maintenir sans moi. J’ai encadré des équipes de
+2 à 8 développeurs chez Eu-Lisa, Amundi WeSave et Collectif Energie : architecture, standards techniques, revue de
+code, recrutement et mentorat, un rôle que je tiens aussi bénévolement auprès de personnes en reconversion.
+Mainteneur d’une bibliothèque open source TypeScript.
+
+EXPÉRIENCES
+
+COMPÉTENCES
+
+Eu-Lisa · Développeur Web – Lead Tech
+
+Front-end
+
+Strasbourg · Freelance · Sur site · mars 2025 → Aujourd'hui
+
+L’agence européenne pour les systèmes d’information à grande échelle, avait
+besoin de deux nouvelles applications web. Je les ai construites avec une
+bibliothèque de composants partagés et des outils internes, répartis sur
+plusieurs dépôts.
+Lead Tech d’une équipe de 8 développeurs et participation au recrutement
+Création de deux applications web pour des processus européens
+Création d’une bibliothèque de composants partagés et d’outils internes,
+publiés sur un registre Artifactory privé
+Structuration du code sur plusieurs dépôts, dont des monorepos en pnpm
+workspace pilotés par Turbo
+Définition de l’architecture et des standards, revue de code et
+accompagnement de l’équipe
+Impact : deux applications livrées, UX / UI unifiée par les bibliothèques
+partagées, couverture de tests unitaires et E2E
+TypeScript
+
+React
+
+ShadCN
+
+Tailwind CSS
+
+Zod
+
+Vite
+
+Vitest
+
+Storybook
+
+Batvoice AI · Développeur Web – Lead Tech
+
+Paris · Freelance · À distance · nov. 2024 → févr. 2025
+
+Un éditeur de produit d’intelligence artificielle avait un front-end sur Vue 2, dont
+la fin de vie approchait. En tant que lead tech, j’ai mené la migration vers Vue 3
+et les pratiques pour garder l’application maintenable.
+Lead Tech d’une équipe de 3 personnes
+Migration complète de l’application de Vue 2 vers Vue 3
+Création d’un catalogue de composants pour supprimer la duplication et
+accélérer les interfaces
+Ajout de fonctionnalités et correction de bugs sur le produit
+Mise en place des tests E2E avec Cypress pour sécuriser la non-régression
+Impact : migration Vue 2 vers Vue 3 terminée dans les 3 mois de mission sur
+une application de 5 ans, non-régression sécurisée par les tests E2E
+TypeScript
+
+Vue 3
+
+Vuetify
+
+Vite
+
+Cypress
+
+Node.js
+
+ESLint
+
+Git
+
+Agile
+
+TypeScript, JavaScript, ES6+
+Zustand, Dexie, es-toolkit
+React, Next.js, Material-UI
+Vue 2, Vue 3, Nuxt, Vuetify
+Angular, AngularJS, VanillaJS
+Tailwind CSS, ShadCN, Radix
+Sass, Scss, BEM, CSS 3, HTML 5
+Design systems, bibliothèques
+de composants
+Web Components, PWA, SPA,
+SSR, SSG
+
+Tests & qualité
+Vitest, Jest, Mocha
+Cypress, Playwright, Storybook
+Testing Library, happy-dom
+TDD, BDD, Gherkin
+ESLint, Oxlint, Oxfmt, Biome,
+Prettier, Knip
+Couverture de code, Google
+Lighthouse
+Accessibilité, WCAG, RGAA
+Core Web Vitals, optimisation
+des performances
+
+Back-end & données
+Node.js, Express.js, NestJS
+REST, JSON, Zod
+PHP, MySQL, SQLite
+
+Collectif Energie · Développeur Web – Lead Tech
+
+Outillage & industrialisation
+
+Nantes · Freelance · Hybride · janv. 2024 → sept. 2024
+
+Un courtier en énergie, m’a confié le rôle de lead tech pour structurer l’équipe
+technique autour d’un monorepo.
+Lead Tech d’une équipe de 6 personnes
+Ajout de fonctionnalités et maintenance d’une application Nuxt 3
+Création d’un monorepo pour industrialiser les développements, centraliser
+les librairies et aligner les pratiques
+Migrations des sites et librairies existants au sein du monorepo
+Catalogue de composants React basés sur ShadCN, Radix UI & Tailwind
+Mise en place et participation au processus de recrutement
+Impact : sites et librairies dans un monorepo unique, pratiques alignées sur 6
+personnes, UX / UI unifiée, expérience développeur améliorée
+TypeScript
+
+Nx
+
+Vue 3
+
+Nuxt 3
+
+React 18
+
+NestJS
+
+Vite
+
+Vitest
+
+Tailwind
+
+Amundi WeSave · Développeur Web – Co-Lead Tech
+Paris · CDI · Hybride · sept. 2022 → déc. 2023
+
+Un spécialiste de la gestion de patrimoine a souhaité moderniser son application
+de gestion des contrats. J’ai mené la migration de la stack front-end vers des
+technologies plus récentes, tout en supervisant le développement et la
+maintenance.
+
+Vite, Vite PWA, EsBuild,
+Webpack, Parcel
+Pnpm, Npm, Yarn, Bun
+Monorepos, Turbo, Nx,
+Artifactory
+Git, GitFlow, GitHub, GitLab
+CI/CD, GitHub Actions
+
+Encadrement & méthodes
+Direction technique,
+architecture & standards
+Revue de code, mentorat,
+tutorat
+Recrutement & entretiens
+techniques
+Scrum, cérémonies agiles
+Écoute active, Programmation
+Neuro-linguistique (PNL)
+
+LANGUES
+
+Co-Lead Tech d’une équipe de 4 personnes
+Migration du projet Nuxt : JS & Vue 2 vers TypeScript & Vue 2.7
+Ajout de fonctionnalités et maintenance de l’application principale
+Création d’un plugin ESLint custom
+Participation au processus de recrutement
+Impact : application principale entièrement typée, améliorations de
+performances, maintenance facilitée pour une équipe de 4 personnes
+
+Français
+
+TypeScript
+
+CENTRES D'INTÉRÊT
+
+Vue 2
+
+Vue 2.7
+
+Nuxt 2
+
+HTML 5
+
+CSS 3
+
+Tailwind CSS
+
+Node.js
+
+Euro Information · Développeur Web – Lead Tech & Tuteur
+Salarié de Inetum et en mission pour leur client Euro Information, j’ai pris en
+charge la direction technique de plusieurs projets web stratégiques, avec pour
+mission de centraliser l’UI/UX des projets futurs via un catalogue de composants
+unifié, et de réaliser la refonte du site institutionnel Lyf.eu. J’ai aussi été tuteur
+d’un jeune développeur.
+Création d’un catalogue de composants visant à centraliser l’UI et l’UX de tous
+les projets web existant et futur
+Refonte du site institutionnel Lyf.eu Angular en Nuxt avec Vue & Tailwind CSS
+Ajout de fonctionnalités et maintenance sur le framework interne de gestion
+des données liées à l’application Lyf Pay
+Accompagnement et formation de mon stagiaire autour d’un projet applicatif
+de suivi d’activité
+Impact : UI/UX cohérente entre les projets, temps de développement réduit,
+client satisfait des nouveaux processus, embauche de mon tutoré
+Angular 6 à 13
+
+Vue 2
+
+Nuxt 2
+
+Sass
+
+Tailwind CSS
+
+Anglais
+
+Capacité professionnelle complète :
+technique et conversationnelle,
+pratiquée au quotidien en contexte
+international
+
+Loisirs
+
+Strasbourg · CDI · Sur site · sept. 2018 → sept. 2022
+
+TypeScript
+
+Langue maternelle
+
+Node.js
+
+Bénévolat, accompagnement
+Projets personnels
+Photo, macro et retouche
+Création de design/logos
+Randonnée, marche, vélo
+Cinéma, films et quelques
+séries
+
+Niji · Développeur Web – Lead Tech
+
+FORMATIONS
+
+Chez Niji, une agence digitale nantaise, j’ai livré cinq front-ends clients en vingt
+mois, dans la grande distribution, l’assurance, l’énergie et l’immobilier.
+
+Master Manager en
+Ingénierie Informatique
+(alternance, titre RNCP
+niveau I)
+
+Nantes · CDI · Sur site · oct. 2016 → juin 2018
+
+Pour Auchan : chatbot DialogFlow & Vue.js pour les visiteurs du drive en ligne
+Pour Cipav : refonte de l’extranet en Angular espace-personnel.lacipav.fr
+Pour Enedis : maintenance d’une app Ionic iOS & Android play.google.com
+Pour Verlingue Immobilier : création d’un espace de souscription pro
+Pour Système U : création d’une app de gestion sur tablette pour les employés
+Impact : 5 front-ends clients livrés en 20 mois, 2 applications publiées sur l’App
+Store et Google Play Store
+TypeScript
+
+Angular 4
+
+AngularJS
+
+Vue 2
+
+Ionic
+
+HTML 5
+
+CSS 3
+
+Sass
+
+Git
+
+Rennes · CDI · Sur site · avr. 2014 → sept. 2016
+
+Salarié de Niji et en mission pour leur client Amdocs, j’ai pris en charge le
+développement Front-End de plusieurs projets.
+Responsable Front-End sur le projet principal qui a duré 2 ans
+Réalisation de différentes applications web internes visant à gérer un
+catalogue d’offres télécoms
+Tests unitaires, tests E2E via PhantomJS et rapport de couverture
+Envoyé en renfort d’urgence pendant 6 semaines à Sydney, en Australie, pour
+aider l’opérateur télécom Optus à livrer la refonte de son site
+Impact : temps de manipulation des offres réduit sur 2 ans, bonne adoption
+par les utilisateurs internes, stabilité sécurisée par les tests
+Backbone.js
+
+jQuery
+
+RequireJS
+
+Programmation web
+Gestion de projet
+C#
+SQL Server
+Pattern MVC
+
+Licence Ingénierie
+Informatique Réseaux et
+Télécoms (alternance)
+
+Amdocs · Développeur Web – Lead Front-end
+
+JavaScript
+
+IIA Laval · sept. 2010 → sept. 2011
+
+HTML 5
+
+CSS 3
+
+Sass
+
+Perforce
+
+IIA Laval · sept. 2009 → sept. 2010
+
+Java
+Langage C
+XML
+UML 2
+SGBD
+TCP/IP
+UNIX
+Télécoms SIP
+Gestion de projet
+
+DUT Service et Réseaux de
+Communication
+
+IUT Laval · sept. 2007 → sept. 2009
+
+Ouest-France · Développeur Web – Lead Front-end
+Rennes · CDI · Sur site · nov. 2012 → mars 2014
+
+Responsable front-end de la refonte en Drupal 7 d’un site d’information
+national ouest-france.fr , 3 thèmes livrés (public, back-office rédaction et
+mobile), temps de chargement et référencement optimisés
+JavaScript
+
+jQuery
+
+Bootstrap 2
+
+Drupal 7
+
+Google Analytics
+
+Google Tag Manager
+
+Alyotech · Développeur Web
+
+Communication
+Design
+Photographie
+PHP
+Java
+JavaScript
+XHTML
+CSS
+
+Bac Scientifique - Spécialité
+Mathématique
+
+Rennes · Contrat pro. · oct. 2011 → oct. 2012
+
+Refonte du site SINOE pour l’ADEME sinoe.org , pages et modules front,
+certification d’accessibilité AccessiWeb Bronze obtenue (WCAG / WAI-ARIA)
+
+Lycée Montesquieu · sept. 2005 →
+sept. 2007
+
+Zend PHP
+
+CERTIFICATIONS
+
+JavaScript
+
+jQuery 1.4
+
+XHTML 1.0
+
+CSS 2
+
+SVN
+
+Jouve · Développeur Web
+
+Mayenne · Contrat d’alternance · sept. 2009 → sept. 2011
+
+Pages et modules livrés en production sur 2 ans d’alternance pour deux clients
+du secteur public, l’Agence Nationale des Titres Sécurisés ants.gouv.fr et la
+fédération des clubs de la Défense
+CakePHP
+
+Symfony
+
+JavaScript
+
+HTML
+
+CSS 2
+
+SVN
+
+Écoute active
+
+Institut ASTREE · juil. 2024
+
+Tuteur en entreprise
+Unow · août 2020
+
+Technicien PNL
+
+Paul Pyronnet Institut · août 2011
+
+BÉNÉVOLAT
+ExplorJob · Bénévole
+
+sept. 2022 → Aujourd'hui
+
+J’accompagne des étudiants ainsi que des personnes déjà en poste souhaitant se reconvertir, pour les aider à devenir
+développeur web ou simplement découvrir le métier. Les échanges se font en visio, je réponds aux questions : à quoi
+ressemble vraiment une journée de développeur, quelles études comptent, quelles compétences et quel salaire viser,
+où se former. Je relis aussi leurs CV et je les accompagne dans leur recherche d’emploi.
+
+Dema1n.org · Bénévole
+avr. 2022 → Aujourd'hui
+
+J’accompagne plusieurs étudiants dans la construction de leur parcours professionnel et dans leurs choix face au
+marché de l’emploi. Je suis les mêmes personnes sur plusieurs mois ou années et je relis leurs CV et leurs
+candidatures, mais la plupart du temps c’est un accompagnement humain avant d’être professionnel : les aider à
+traverser le stress, l’anxiété et le manque de confiance en soi, des fardeaux qui les bloquent ou les ralentissent.
+
+PROJETS
+Shuutils
+
+Vue-image-compare
+
+What-now
+
+Bibliothèque d’utilitaires TypeScript
+sans dépendance, environ 13 000
+téléchargements par an.
+
+Composant Vue 3 pour comparer
+deux images avec un curseur, mon
+projet open source le plus étoilé.
+
+Coach de tâches minimaliste en PWA,
+utilisable hors ligne avec un backend
+Convex optionnel.
+
+Bibliothèque open source
+
+TypeScript
+
+Vitest
+
+Composant open source
+
+Zéro dépendance
+
+Vue 3
+
+Composant
+
+CSS
+
+Application web personnelle
+
+React 19
+
+PWA
+
+Convex
+
+Invest
+
+Stuff-finder
+
+Folio
+
+Suivi et simulateur de portefeuille
+ETF, PWA utilisable hors ligne, typé et
+testé de bout en bout.
+
+Application web responsive pour
+indexer et ranger mes affaires avec
+une DB et des QR codes.
+
+Le projet derrière ce CV : des données
+JSON Resume validées par mon CLI,
+rendues en HTML et PDF.
+
+Application web personnelle
+
+React 19
+
+TypeScript
+
+Playwright
+
+Application web personnelle
+
+TypeScript
+
+PWA
+
+React
+
+Projet personnel
+
+TypeScript
+
+Ces projets et bien d’autres sont sur mon profil GitHub : github.com/Shuunen
+
+RECOMMANDATIONS
+Mes recommandations sont sur mon profil LinkedIn : linkedin.com/in/romain-racamier
+Mis à jour en août 2026
+
+JSON Resume
+
+Vitest
+
+

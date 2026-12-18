@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `--publish <folder>` on the render CLI: `pnpm render` and `pnpm render:blue` now also write the `blue-buzz` html and pdf into `public/<lang>/cv/`, so the CV files the site serves never go stale
+
 ### Changed
 
 - Redesign the portfolio as an editorial page: a top bar, a hero with a portrait in an arch, rows for the jobs and a block listing the other experiences, in a light and a dark theme
@@ -23,6 +27,7 @@ All notable changes to this project are documented in this file.
 - Add the `--icons` option to the resume render to pick the folder of the company logos
 - Add the screenshots of the jobs as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files
 - Hide the HumaCode profile from the contact links of the page, the resumes keep it
+- List every side project of the GitHub account as a card with its page, each with a screenshot or an animated demo, instead of a line of links under the list, and let the pictures fill their frame down to the edges
 
 ### Fixed
 
