@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file.
 - Build the site in `pnpm check`, so a broken page fails the CI
 - Even out the logos of the strip: the height follows the surface of each logo, `logoHeights` sets one by hand, the rows keep a fixed height with an overflow cut, the logos spread from edge to edge and the boxed logos (eu-LISA, Niji) are turned inside out so their name shows up in white
 - Redraw the Système U logo without its white disc and give the cards of the France Titres emblem two levels of opacity, so both stay readable once the strip draws them in white
+- Draw the logo strip as one row of grey logos under a title, drifting slowly to the left and pausing on hover and focus, it stops and wraps for the visitors who asked for less motion, and give the top of the hero more room
 
 ### Added
 

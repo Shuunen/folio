@@ -24,7 +24,7 @@ type HeroProps = { at: string; city: string; company?: string; cvPdf: string; cv
  */
 export function Hero({ at, city, company, cvPdf, cvPdfLabel, flagLabel, getInTouch, is, name, role, specialty, tagline }: HeroProps) {
   return (
-    <Container component="Hero" as="header" className="flex flex-col md:flex-row items-start lg:items-end gap-x-12 gap-y-8 md:py-20 pt-12">
+    <Container component="Hero" as="header" className="flex flex-col md:flex-row items-start lg:items-end gap-x-12 gap-y-8 pt-16 md:pt-28 md:pb-20">
       <div className="lg:col-span-6">
         <Eyebrow>{city}</Eyebrow>
         <h1 className="mt-5 mb-6 text-3xl leading-none font-extrabold xs:text-4xl md:text-5xl lg:text-6xl">

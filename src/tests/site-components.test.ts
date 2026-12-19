@@ -119,8 +119,29 @@ describe('LogoStrip and Figures', () => {
       { href: 'https://www.amdocs.com', knockout: false, name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' },
     ]
     const html = show(LogoStrip, { label: 'Worked with', logos })
-    expect(html.match(/filter:url\(#logo-knockout\)/gu)).toHaveLength(1)
+    expect(html.match(/filter:url\(#logo-knockout\)/gu)).toHaveLength(2)
     expect(html).toContain('<filter')
+  })
+
+  it('shows the label as the visible title of the row', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toMatch(/<p [^>]*>Worked with<\/p>/u)
+  })
+
+  it('loops the row with a twin that assistive technologies and the keyboard skip', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html.match(/<ul /gu)).toHaveLength(2)
+    expect(html.match(/alt="Amdocs"/gu)).toHaveLength(1)
+    expect(html.match(/aria-hidden="true"/gu)?.length).toBeGreaterThanOrEqual(2)
+    expect(html.match(/tabindex="-1"/gu)).toHaveLength(1)
+  })
+
+  it('wraps the row and drops the twin when the visitor wants less motion', () => {
+    const html = show(LogoStrip, { label: 'Worked with', logos: [{ href: 'https://www.amdocs.com', name: 'Amdocs', src: '/cv/icons/logo-amdocs.svg' }] })
+    expect(html).toContain('motion-reduce:animate-none')
+    expect(html).toContain('motion-reduce:hidden')
+    expect(html).toContain('motion-reduce:flex-wrap')
+    expect(html).toContain('motion-reduce:flex-initial')
   })
 
   it('shows every figure with what the script needs to count it up', () => {

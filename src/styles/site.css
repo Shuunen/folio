@@ -46,11 +46,19 @@
   --breakpoint-xs: 26rem;
   --animate-sprout: sprout 0.8s 0.3s cubic-bezier(0.34, 1.5, 0.5, 1) backwards;
   --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-marquee: marquee 70s linear infinite;
 
   /* the pole and its flag pop out of the ground when the page loads, with a little bounce */
   @keyframes sprout {
     from {
       transform: translateY(42px);
+    }
+  }
+
+  /* the row of logos holds the same run twice, sliding by one run puts the twin exactly where the first one started */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
 
@@ -145,6 +153,14 @@
   :where(.group):hover > & {
     box-shadow: var(--stack-hover);
     transform: translate(-3px, -3px);
+  }
+}
+
+/* the drifting row of logos stops under the pointer and while one of its links has the focus */
+@utility marquee-pause {
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
   }
 }
 
