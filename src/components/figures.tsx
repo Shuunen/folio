@@ -1,27 +1,28 @@
 import { Container } from './container.tsx'
-
-type Figure = { label: string; suffix: string; value: number }
+import { FigureNote } from './figure-note.tsx'
+import { FigureTile, type Figure } from './figure-tile.tsx'
 
 /**
- * Show the key figures, a script counts them up when they come into view.
+ * Show the key figures as flat tiles with a pictogram, a tile is a button that puts the sentence telling where its figure comes from under the row, the first one is open from the start, a script counts the figures up when they come into view and moves the open tile.
  * @param props - the figures
- * @param props.figures - the figures
+ * @param props.figures - the figures, each one with the sentence that explains it
  * @returns the figures
  */
 export function Figures({ figures }: { figures: Figure[] }) {
   return (
-    <Container component="Figures" as="section" className="pt-24" id="about">
-      <ul className="grid grid-cols-4 gap-7.5 pr-3.5 pb-3.5 max-md:grid-cols-2 max-md:gap-x-6 max-md:gap-y-7">
-        {figures.map(figure => (
-          <li className="stack bg-card px-5 py-6" key={figure.label}>
-            <strong className="heading block text-4xl leading-none font-black text-accent md:text-5xl lg:text-6xl" data-count={figure.value} data-suffix={figure.suffix}>
-              {figure.value}
-              {figure.suffix}
-            </strong>
-            <span className="mt-1.5 block text-lg leading-snug opacity-80">{figure.label}</span>
+    <Container component="Figures" as="section" className="pt-16" id="about">
+      <ul className="grid grid-cols-4 gap-4 max-md:grid-cols-2">
+        {figures.map((figure, index) => (
+          <li key={figure.label}>
+            <FigureTile figure={figure} index={index} />
           </li>
         ))}
       </ul>
+      <div aria-live="polite" className="relative mt-10" data-figure-notes>
+        {figures.map((figure, index) => (
+          <FigureNote index={index} key={figure.label} hints={figure.hints} links={figure.links} note={figure.note} />
+        ))}
+      </div>
     </Container>
   )
 }

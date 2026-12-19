@@ -1,4 +1,5 @@
 import { labels } from '../site/content.ts'
+import { journeyLink } from '../site/journey.ts'
 import { link, title } from './footer-styles.ts'
 import type { FooterProps } from './footer-types.ts'
 
@@ -14,9 +15,9 @@ export function FooterNavigation({ lang, otherLang, path }: Pick<FooterProps, 'l
   const text = labels[lang]
   const home = `/${lang}/`
   const links = [
-    { href: `${home}work/`, label: text.experience },
-    { href: `${home}projects/`, label: text.projects },
-    { href: `${home}#education`, label: text.education },
+    { href: journeyLink(lang, 'work'), label: text.experience },
+    { href: journeyLink(lang, 'perso'), label: text.projects },
+    { href: journeyLink(lang, 'education'), label: text.education },
     { href: `${home}#contact`, label: text.contact },
   ]
   return (

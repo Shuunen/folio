@@ -1,0 +1,83 @@
+import { slugify } from 'shuutils'
+import type { Resume } from './content.ts'
+import { experienceSlug } from './experience.ts'
+
+/** a line of the timeline as a resume writes it, on the job, the client, the school entry or the certificate it belongs to: what is missing is read from that entry */
+type JourneyData = {
+  /** what differs from the employer, the school or the issuer of the entry, the line shows it on its left */
+  employer?: { name?: string; url?: string }
+  /** the key the order of the timeline points to, the slug of the name of the entry by default, to set when that name is not unique or differs between the languages */
+  id?: string
+  /** only a project has none of the usual client label */
+  label?: 'project'
+  /** the line under the employer, it makes the employer show */
+  meta?: string
+  /** what differs from the name of the entry */
+  name?: string
+  /** the page of the job to link, when it is not the one of the entry */
+  page?: string
+  text: string
+  /** the address to link, when it is not the one of the entry */
+  url?: string
+  year: number
+}
+
+/** a line of the timeline, or the lines of an entry that has several, like the two years of a master */
+export type JourneyLine = JourneyData | JourneyData[]
+
+/** a line of the timeline once read from the resume, still without the language of its links */
+export type JourneyStep = {
+  employer?: { meta: string; name: string; url?: string }
+  label: 'certificate' | 'client' | 'degree' | 'project'
+  name?: string
+  page?: string
+  text: string
+  url?: string
+  year: number
+}
+
+type Base = { employer: { name: string; url?: string }; key: string; label: JourneyStep['label']; name?: string; page?: string; url?: string }
+
+/**
+ * Complete a line of a resume with what its entry knows.
+ * @param row - the line as the resume writes it
+ * @param base - what the entry gives by default
+ * @returns the line
+ */
+function stepOf(row: JourneyData, base: Base): JourneyStep {
+  const { meta } = row
+  return {
+    employer: meta === undefined ? undefined : { meta, name: row.employer?.name ?? base.employer.name, url: row.employer?.url ?? base.employer.url },
+    label: row.label ?? base.label,
+    name: row.name ?? base.name,
+    page: row.page ?? base.page,
+    text: row.text,
+    url: row.url ?? base.url,
+    year: row.year,
+  }
+}
+
+/**
+ * Read every line of the timeline written in a resume, on its jobs, their clients, its schools and its certificates.
+ * @param resume - the resume to read
+ * @returns the lines by `id`, a repeated id stops the build
+ */
+export function journeySteps(resume: Resume) {
+  const steps = new Map<string, JourneyStep>()
+  const add = (line: JourneyLine | undefined, base: Base) => {
+    for (const row of [line ?? []].flat()) {
+      const id = row.id ?? slugify(base.key)
+      if (steps.has(id)) throw new Error(`journey: the step ${id} is written twice in the resume`)
+      steps.set(id, stepOf(row, base))
+    }
+  }
+  for (const job of resume.work ?? []) {
+    const name = job.name ?? ''
+    const base: Base = { employer: job.employer ?? { name, url: job.url }, key: name, label: 'client', name, page: experienceSlug(name) }
+    add(job.journey, base)
+    for (const client of job.clients ?? []) add(client.journey, { ...base, key: client.name, name: client.name })
+  }
+  for (const school of resume.education ?? []) add(school.journey, { employer: { name: school.institution, url: school.url }, key: school.institution, label: 'degree' })
+  for (const certificate of resume.certificates ?? []) add(certificate.journey, { employer: { name: certificate.issuer }, key: certificate.issuer, label: 'certificate', name: certificate.name, url: certificate.url })
+  return steps
+}

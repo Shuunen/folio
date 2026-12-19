@@ -18,7 +18,7 @@ export function ProjectsSection({ count, items, lang }: { count: number; items: 
   const text = labels[lang]
   return (
     <Container component="ProjectsSection" as="section" className="pt-28" id="projects">
-      <SectionHead href={`/${lang}/projects/`} link={text.seeAllProjects.replace('{count}', String(count))} title={text.projects} />
+      <SectionHead href={`/${lang}/perso/`} link={text.seeAllProjects.replace('{count}', String(count))} title={text.projects} />
       <CardGrid>
         {items.map(item => (
           <ProjectCard item={item} key={item.id} lang={lang} />

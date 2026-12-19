@@ -1,0 +1,54 @@
+/* a row of the timeline folds away in the views it does not belong to: its height eases between its own and nothing while it fades, and it leaves the reading order once folded, the views it folds in are listed in its data-folds */
+.journey-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.5s ease,
+    opacity 0.4s ease;
+
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+[data-mode='education'] .journey-row[data-folds~='education'],
+[data-mode='perso'] .journey-row[data-folds~='perso'],
+[data-mode='work'] .journey-row[data-folds~='work'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-delay: 0s, 0s, 0.5s;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-row {
+    transition-delay: 0s;
+  }
+}
+
+/* a row of the timeline rises after the rows above it that show in the view, so a view with few rows does not leave the rail alone while it waits */
+.journey-delay {
+  animation-delay: var(--delay-all);
+}
+
+[data-mode='education'] .journey-delay {
+  animation-delay: var(--delay-education);
+}
+
+[data-mode='perso'] .journey-delay {
+  animation-delay: var(--delay-perso);
+}
+
+[data-mode='work'] .journey-delay {
+  animation-delay: var(--delay-work);
+}
+
+/* the links of a row keep the color of its category under the pointer: teal for a side project, plum for a study */
+.link-project {
+  --link-hover: var(--project);
+}
+
+.link-study {
+  --link-hover: var(--study);
+}

@@ -14,6 +14,7 @@ import { LogoStrip } from '../components/logo-strip.tsx'
 import { SectionHead } from '../components/section-head.tsx'
 import { Terminal } from '../components/terminal.tsx'
 import { ThemeToggle } from '../components/theme-toggle.tsx'
+import type { FigureIcon } from '../site/home.ts'
 import { show } from './site-render.ts'
 
 describe('Container', () => {
@@ -144,11 +145,67 @@ describe('LogoStrip and Figures', () => {
     expect(html).toContain('motion-reduce:flex-initial')
   })
 
+  const hints = { Jouve: 'Now called Luminess.' }
+  const links = { Jouve: 'https://www.jouve.com' }
+  const figures: { icon: FigureIcon; hints: Record<string, string>; label: string; links: Record<string, string>; note: string; suffix: string; value: number }[] = [
+    { hints, icon: 'clock', label: 'years', links, note: 'At *Jouve* from *2009* up to today.', suffix: '', value: 17 },
+    { hints: {}, icon: 'team', label: 'leads', links, note: '*8 lead roles* in a row.', suffix: '+', value: 8 },
+  ]
+
   it('shows every figure with what the script needs to count it up', () => {
-    const html = show(Figures, { figures: [{ label: 'years', suffix: '+', value: 20 }] })
-    expect(html).toContain('data-count="20"')
+    const html = show(Figures, { figures })
+    expect(html).toContain('data-count="17"')
     expect(html).toContain('data-suffix="+"')
-    expect(html).toContain('20+')
+    expect(html).toContain('8+')
+  })
+
+  it('draws a pictogram and an arrow per figure, as a button of its own', () => {
+    const html = show(Figures, { figures })
+    expect(html.match(/<button /gu)).toHaveLength(2)
+    expect(html.match(/<svg /gu)).toHaveLength(4)
+  })
+
+  it('opens the first figure from the start, so its sentence is shown and the others are hidden', () => {
+    const html = show(Figures, { figures })
+    expect(html.match(/aria-pressed="true"/gu)).toHaveLength(1)
+    expect(html.match(/aria-pressed="false"/gu)).toHaveLength(1)
+    expect(html).toMatch(/<p [^>]*data-figure-note="0"/u)
+    expect(html).toMatch(/<p [^>]*aria-hidden="true"[^>]*data-figure-note="1"/u)
+    expect(html).not.toMatch(/<p [^>]*aria-hidden="true"[^>]*data-figure-note="0"/u)
+  })
+
+  it('puts the accent words of a sentence forward and drops the asterisks', () => {
+    const html = show(Figures, { figures })
+    expect(html).toContain('<em class="text-accent not-italic">2009</em>')
+    expect(html).toContain('<em class="text-accent not-italic">8 lead\u00A0roles</em>')
+    expect(html).not.toContain('*')
+  })
+
+  it('wraps a sentence in an opening and a closing quote, hidden from the screen readers', () => {
+    const html = show(Figures, { figures })
+    expect(html.match(/aria-hidden="true"[^>]*>“/gu)).toHaveLength(2)
+    expect(html.match(/aria-hidden="true"[^>]*>”/gu)).toHaveLength(2)
+  })
+
+  it('links the accent words that have a website and leaves the others as plain accents', () => {
+    const html = show(Figures, { figures })
+    expect(html).toMatch(/<a [^>]*href="https:\/\/www.jouve.com"[^>]*rel="noopener noreferrer"[^>]*target="_blank"[^>]*>Jouve<\/a>/u)
+    expect(html).not.toContain('>2009</a>')
+  })
+
+  it('adds a popover to a link whose name is not the one of its website, and none to the others', () => {
+    const html = show(Figures, { figures })
+    expect(html).toContain('role="tooltip"')
+    expect(html).toContain('data-figure-hint')
+    expect(html).toContain('Now called Luminess.')
+    expect(html.match(/role="tooltip"/gu)).toHaveLength(1)
+    expect(html).toMatch(/aria-describedby="[^"]+"[^>]*href="https:\/\/www.jouve.com"/u)
+  })
+
+  it('keeps the links of a closed sentence out of the keyboard order', () => {
+    const html = show(Figures, { figures })
+    expect(html).toMatch(/<p [^>]*data-figure-note="1"/u)
+    expect(html.match(/ inert=""/gu)).toHaveLength(1)
   })
 })
 

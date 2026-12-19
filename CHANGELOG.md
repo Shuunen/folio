@@ -6,7 +6,17 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- The key figures of the home page are flat tiles with a pictogram, and each tile opens, under the row, a sentence in my own words that tells where its figure comes from, set as a quote with a big opening quote, the names in the accent color and linked to their website, a small popover explaining the names that changed (Jouve is now Luminess, Alyotech was bought by Eurogiciel, now Scalian); the clients figure is the count of the companies that hired me and of the clients served through service companies, and the web projects figure is a hard number summed from the resume
+- A timeline page, `/timeline/`, with the years on a central rail, the employer or the school on the left, its clients or the diploma on the right, and the side projects slotted between the jobs, set apart by a teal year. A floating control shows everything, the jobs only (`?show=work`), the side projects only (`?show=perso`) or the studies and certifications only (`?show=education`) on the same page, the top navigation links open the matching view, the rows fold away and unfold with a transition, and each city lived in is a pill with a photo behind its name, credited at the bottom of the page: it sharpens into an eye under the pointer, a click turns it into a big circle that shrinks a little under the pointer, and another click back into a pill. The page builds itself when it opens, the rows rise one after the other. The pages of a job and of a side project opened from the timeline lead back to it, with its filter, through a real back that keeps the scroll position
+- Two fields in the resumes feed the site: `deliveredProjects` on each job, which gives the web projects figure of the home page, and `journey` on the jobs, the schools and the certificates, the lines of the timeline (year, sentence, employer line), so the timeline code only keeps the order, the city bands and the side projects
 - `--publish <folder>` on the render CLI: `pnpm render` and `pnpm render:blue` now also write the `blue-buzz` html and pdf into `public/<lang>/cv/`, so the CV files the site serves never go stale
+- Add a detail page for each job and each side project, with the tools as chips, the result and the neighbour jobs, a second stint at the same company gets its own url
+- Add the client logos, the key figures that count up, the skill chips with the daily tools first, a terminal that answers a few commands and an animated EU flag next to the employer
+- Link every logo of the strip to the official site of its company, read from the `url` of each job and of its `clients` in the resumes, and show that site on the page of the job
+- Add the `--icons` option to the resume render to pick the folder of the company logos
+- Add the screenshots of the jobs as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files
+- Hide the HumaCode profile from the contact links of the page, the resumes keep it
+- List every side project of the GitHub account as a card with its page, each with a screenshot or an animated demo, instead of a line of links under the list, and let the pictures fill their frame down to the edges
 
 ### Changed
 
@@ -19,16 +29,7 @@ All notable changes to this project are documented in this file.
 - Even out the logos of the strip: the height follows the surface of each logo, `logoHeights` sets one by hand, the rows keep a fixed height with an overflow cut, the logos spread from edge to edge and the boxed logos (eu-LISA, Niji) are turned inside out so their name shows up in white
 - Redraw the Système U logo without its white disc and give the cards of the France Titres emblem two levels of opacity, so both stay readable once the strip draws them in white
 - Draw the logo strip as one row of grey logos under a title, drifting slowly to the left and pausing on hover and focus, it stops and wraps for the visitors who asked for less motion, and give the top of the hero more room
-
-### Added
-
-- Add a detail page for each job and each side project, with the tools as chips, the result and the neighbour jobs, a second stint at the same company gets its own url
-- Add the client logos, the key figures that count up, the skill chips with the daily tools first, a terminal that answers a few commands and an animated EU flag next to the employer
-- Link every logo of the strip to the official site of its company, read from the `url` of each job and of its `clients` in the resumes, and show that site on the page of the job
-- Add the `--icons` option to the resume render to pick the folder of the company logos
-- Add the screenshots of the jobs as 800px AVIF files, and redraw the Batvoice and eu-LISA ones as light SVG files
-- Hide the HumaCode profile from the contact links of the page, the resumes keep it
-- List every side project of the GitHub account as a card with its page, each with a screenshot or an animated demo, instead of a line of links under the list, and let the pictures fill their frame down to the edges
+- Show the key figures as four flat tiles with a pictogram, the first one filled with the accent, instead of the stacked cards, the third counts the clients I worked with (the companies that hired me and the clients I worked for through a service company) and the last one the web projects as a hard number, summed from what each job of the resume states
 
 ### Fixed
 

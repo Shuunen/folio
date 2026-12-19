@@ -1,9 +1,14 @@
+import type { JourneyLine } from './journey-data.ts'
 import { languages, type Language } from './language.ts'
+import { projectFigures } from './project-figures.ts'
 import { publishedFiles, resumeSlug } from './resume-file.ts'
 
 type ResumeEntry = {
-  clients?: { image?: string; name: string; url: string }[]
+  clients?: { image?: string; journey?: JourneyLine; name: string; url: string }[]
+  deliveredProjects?: number
+  journey?: JourneyLine
   description?: string
+  employer?: { name: string; url: string }
   endDate?: string
   highlights?: string[]
   image?: string
@@ -17,7 +22,8 @@ type ResumeEntry = {
 
 export type Resume = {
   basics: { email?: string; label?: string; name: string; profiles?: { network: string; url: string }[]; summary?: string }
-  education?: { endDate?: string; institution: string; startDate?: string; studyType?: string }[]
+  certificates?: { issuer: string; journey?: JourneyLine; name: string; url?: string }[]
+  education?: { endDate?: string; institution: string; journey?: JourneyLine; startDate?: string; studyType?: string; url?: string }[]
   meta?: { language?: string }
   projects?: { description?: string; name: string; url?: string }[]
   skills?: { keywords?: string[]; name: string }[]
@@ -65,8 +71,13 @@ export const labels = {
     experiencePlace: 'Where',
     experienceRole: 'Role',
     experienceWebsite: 'Official site',
-    figureFreelance: 'years on my own',
+    figureClients: 'clients I worked with',
     figureLeads: 'lead roles in a row',
+    figureNoteClients:
+      'I started out at *Jouve*, a printing and web development group, on a work-study contract, where I delivered for *ANTS* and the *Defense clubs federation*. Then at *Alyotech*, I worked for *ADEME* and for *Ouest-France*. Hired by *Niji*, an IT services company based in Rennes, I worked for *Amdocs* and *Optus*, then I moved to Nantes and kept working for Niji, for *Auchan*, *Enedis*, *Système U*, *Cipav* and *Verlingue Immobilier*. I moved to Strasbourg, in Alsace, where *Inetum*, another IT services company, hired me to work for *Euro Information* for several years. At the end of that assignment, I joined *WeSave*, which belongs to the Amundi group, before founding my own company, *HumaCode*, to go freelance. My first contract was with *Collectif Énergie*, then I carried on with a short assignment at *Batvoice*, before landing next to the European Parliament, at *Eu-Lisa*, where I have been working {tenure}.',
+    figureNoteLeads: 'I got my first lead role at *{leadCompany}* in *{leadYear}*, for the redesign of their website in Drupal.',
+    figureNoteProjects: '*{projects} web projects* delivered, counting only what my resume states, like the *{top} client front-ends* built at *{topCompany}*.',
+    figureNoteYears: 'My first job as a web developer was a work-study at *{firstCompany}*, in *{since}*.',
     figureProjects: 'web projects delivered',
     figureYears: 'years of experience',
     getInTouch: 'Got a project? Let’s talk.',
@@ -142,8 +153,13 @@ export const labels = {
     experiencePlace: 'Lieu',
     experienceRole: 'Rôle',
     experienceWebsite: 'Site officiel',
-    figureFreelance: 'ans à mon compte',
+    figureClients: 'clients accompagnés',
     figureLeads: 'rôles de lead d’affilée',
+    figureNoteClients:
+      'J’ai démarré chez *Jouve*, spécialiste de l’impression et du web, en alternance, où j’ai livré pour l’*ANTS* et la *Fédération des clubs de la Défense*. Puis chez *Alyotech*, j’ai travaillé pour l’*ADEME* et pour *Ouest-France*. Recruté par *Niji*, une ESN rennaise, j’ai travaillé pour *Amdocs* et *Optus*, puis j’ai déménagé à Nantes et continué chez Niji, pour *Auchan*, *Enedis*, *Système U*, la *Cipav* et *Verlingue Immobilier*. J’ai ensuite déménagé en Alsace, à Strasbourg, où *Inetum*, une autre ESN, m’a recruté pour travailler plusieurs années chez *Euro Information*. À la fin de cette mission, j’ai rejoint *WeSave*, qui appartient au groupe Amundi, puis j’ai créé ma société *HumaCode* pour devenir freelance. Mon premier contrat, c’était chez *Collectif Énergie*, puis j’ai continué avec une courte mission chez *Batvoice*, avant d’atterrir près du Parlement européen, chez *Eu-Lisa*, où je travaille {tenure}.',
+    figureNoteLeads: 'J’ai obtenu mon premier poste de lead chez *{leadCompany}* en *{leadYear}*, pour la refonte de leur site en Drupal.',
+    figureNoteProjects: '*{projects} projets web* livrés, en ne comptant que ce que mon CV affirme, comme les *{top} front-ends clients* construits chez *{topCompany}*.',
+    figureNoteYears: 'Mon premier métier de développeur web, c’était en alternance chez *{firstCompany}*, en *{since}*.',
     figureProjects: 'projets web livrés',
     figureYears: 'ans d’expérience',
     getInTouch: 'Un projet ? Parlons-en.',
@@ -214,12 +230,6 @@ export const logoHeights: Record<string, number> = {
 /** the logos drawn as a box with the name cut out of it, the strip turns them inside out so the name is white and the box transparent, by keyword */
 export const knockoutLogos: readonly string[] = ['eu-lisa', 'niji']
 
-/** how many web projects the career delivered, a rounded figure from the achievements of the resume */
-export const deliveredProjects = 20
-
-/** the month the freelance activity started, as YYYY-MM */
-export const freelanceSince = '2024-01'
-
 /** the companies the European flag goes with */
 export const europeanCompanies: readonly string[] = ['Eu-Lisa']
 
@@ -246,6 +256,14 @@ export function findResume(lang: Language, files: Record<string, Resume> = resum
 
 /** the JSON Resume of each language, straight from the data folder */
 export const resumes = { en: findResume('en').resume, fr: findResume('fr').resume } as const satisfies Record<Language, Resume>
+
+const figures = projectFigures(resumes.en)
+
+/** how many web projects the career delivered, the sum of the `deliveredProjects` of the jobs of the resume */
+export const deliveredProjects = figures.total
+
+/** the job that delivered the most web projects, and how many */
+export const topProjectsJob = figures.top
 
 /** the CV files published for each language, relative to the site root, the pdf is named after its resume file */
 export const cvFiles = Object.fromEntries(

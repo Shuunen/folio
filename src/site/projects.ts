@@ -78,13 +78,6 @@ export const projects: readonly Project[] = [
     since: '2015-10',
   },
   {
-    app: 'https://pokemon-gba-hack-comparison.netlify.app',
-    description: { en: 'Compare 100+ Pokémon GBA ROM hacks: rankings, difficulty, grind, comfort, visuals, stability.', fr: 'Comparatif de plus de 100 hacks ROM Pokémon GBA : classement, difficulté, grind, confort, visuel, stabilité.' },
-    name: 'pokemon-gba-hack-comparison',
-    shots: [{ image: '/projects/pokemon-gba-hack-comparison.jpg' }],
-    since: '2026-11',
-  },
-  {
     description: { en: 'Some comparison and benchmark for validation libraries.', fr: 'Comparatif et benchmark de bibliothèques de validation.' },
     name: 'validation-lib-comparison',
     shots: [{ image: '/projects/validation-lib-comparison.svg' }],

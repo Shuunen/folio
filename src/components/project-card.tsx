@@ -15,7 +15,7 @@ export function ProjectCard({ item, lang }: { item: TimelineItem; lang: Language
   return (
     <Card
       component="ProjectCard"
-      href={`/${lang}/projects/${item.id}/`}
+      href={`/${lang}/perso/${item.id}/`}
       meta={<span>{item.tag}</span>}
       read={text.viewProject}
       shot={

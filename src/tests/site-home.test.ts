@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { knockoutLogos, logoHeights, resumes } from '../site/content.ts'
 import { homeProjectCount, homeWorkCount } from '../site/facts.ts'
+import { splitNote } from '../site/figure-notes.ts'
 import { buildHome } from '../site/home.ts'
 import { languages } from '../site/language.ts'
 import { logoKey } from '../site/logo-size.ts'
@@ -17,9 +18,32 @@ describe.each(languages)('buildHome in %s', lang => {
     expect(home.projectCount).toBeGreaterThan(homeProjectCount)
   })
 
-  it('shows four key figures, the last one counts the projects with a plus', () => {
+  it('shows four key figures, the last two count the clients and the projects as hard numbers', () => {
     expect(home.figures).toHaveLength(4)
-    expect(home.figures.map(figure => figure.suffix)).toStrictEqual(['', '', '', '+'])
+    expect(home.figures.map(figure => figure.suffix)).toStrictEqual(['', '', '', ''])
+    expect(home.figures.map(figure => figure.icon)).toStrictEqual(['clock', 'team', 'briefcase', 'rocket'])
+    expect(home.figures.slice(2).map(figure => figure.value)).toStrictEqual([21, 16])
+  })
+
+  it('explains every figure with a filled sentence', () => {
+    const { figures } = home
+    for (const figure of figures) expect(figure.note).not.toMatch(/[{}]/u)
+    expect(figures[0]?.note).toContain('*2009*')
+    expect(figures[1]?.note).toContain('*2012*')
+    expect(figures[0]?.note).toContain('*Jouve*')
+    expect(figures[1]?.note).toContain('*Ouest-France*')
+    expect(figures[3]?.note).toContain('*5 ')
+  })
+
+  it('gives every figure the websites of the names its sentence puts forward', () => {
+    expect(home.figures[2]?.links.Niji).toBe('https://www.niji.fr')
+    expect(home.figures[2]?.links.ANTS).toBe('https://ants.gouv.fr')
+    expect(home.figures[2]?.links.Inetum).toBe('https://www.inetum.com')
+    expect(Object.keys(home.figures[2]?.hints ?? {}).toSorted()).toStrictEqual(['Alyotech', 'Jouve'])
+  })
+
+  it('puts as many names in accent in the sentence of the clients as the figure counts', () => {
+    expect(splitNote(home.figures[2]?.note ?? '').filter(part => part.accent)).toHaveLength(home.figures[2]?.value ?? 0)
   })
 
   it('shows every company logo once, the employers first', () => {

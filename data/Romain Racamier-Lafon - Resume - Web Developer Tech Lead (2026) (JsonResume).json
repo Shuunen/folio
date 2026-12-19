@@ -36,22 +36,46 @@
   "certificates": [
     {
       "date": "2024-07-01",
-      "issuer": "Institut ASTREE",
+      "issuer": "Institut Astree",
       "name": "Active listening",
-      "url": "https://astree-institut.fr/produit/formations-lecoute-active-et-la-relation-daide-niveau-1-sensibilisation/"
+      "url": "https://astree-institut.fr/produit/formations-lecoute-active-et-la-relation-daide-niveau-1-sensibilisation/",
+      "journey": {
+        "year": 2024,
+        "text": "Listening and helping relationship, level 1",
+        "meta": "Training",
+        "employer": {
+          "url": "https://astree-institut.fr"
+        }
+      }
     },
     {
       "credentialId": "270924187656144684",
       "date": "2020-08-14",
       "issuer": "Unow",
       "name": "Business tutor",
-      "url": "https://www.unow.fr/formations/tuteur-en-entreprise/"
+      "url": "https://www.unow.fr/formations/tuteur-en-entreprise/",
+      "journey": {
+        "year": 2020,
+        "text": "Certified to tutor apprentices and work-study students",
+        "meta": "Training",
+        "employer": {
+          "url": "https://www.unow.fr"
+        }
+      }
     },
     {
       "date": "2011-08-16",
       "issuer": "Paul Pyronnet Institut",
       "name": "NLP Practitioner",
-      "url": "https://paulpyronnetinstitut.com/formations/pnl/technicien-pnl/"
+      "url": "https://paulpyronnetinstitut.com/formations/pnl/technicien-pnl/",
+      "journey": {
+        "year": 2011,
+        "text": "Neuro-linguistic programming practitioner",
+        "meta": "Training",
+        "employer": {
+          "url": "https://paulpyronnetinstitut.com"
+        }
+      }
     }
   ],
   "education": [
@@ -61,7 +85,23 @@
       "institution": "IIA Laval",
       "startDate": "2010-09-01",
       "studyType": "Master, Computer Engineering Manager (work-study, French RNCP level I)",
-      "url": "https://iia-formation.fr"
+      "url": "https://iia-formation.fr",
+      "journey": [
+        {
+          "id": "master-2",
+          "year": 2011,
+          "text": "Master’s in IT Engineering Management, 2nd year",
+          "meta": "Higher education, work-study",
+          "url": "https://www.onisep.fr/ressources/structures-enseignement/pays-de-la-loire/mayenne/institut-d-informatique-appliquee/manager-en-ingenierie-informatique"
+        },
+        {
+          "id": "master-1",
+          "year": 2010,
+          "text": "Master’s in IT Engineering Management, 1st year",
+          "meta": "Higher education, work-study",
+          "url": "https://www.onisep.fr/ressources/structures-enseignement/pays-de-la-loire/mayenne/institut-d-informatique-appliquee/manager-en-ingenierie-informatique"
+        }
+      ]
     },
     {
       "courses": ["Java", "C", "XML", "UML 2", "Databases", "TCP/IP", "UNIX", "SIP telecoms", "Project management"],
@@ -69,7 +109,13 @@
       "institution": "IIA Laval",
       "startDate": "2009-09-01",
       "studyType": "Bachelor in Computer Engineering, Networks and Telecoms (work-study)",
-      "url": "https://iia-formation.fr"
+      "url": "https://iia-formation.fr",
+      "journey": {
+        "id": "bachelor",
+        "year": 2009,
+        "text": "Bachelor in Computer Engineering, Networks and Telecoms",
+        "meta": "Higher education, work-study"
+      }
     },
     {
       "courses": ["Communication", "Design", "Photography", "PHP", "Java", "JavaScript", "XHTML", "CSS"],
@@ -77,7 +123,16 @@
       "institution": "IUT Laval",
       "startDate": "2007-09-01",
       "studyType": "DUT Communication Services and Networks",
-      "url": "http://www.iut-laval.univ-lemans.fr"
+      "url": "http://www.iut-laval.univ-lemans.fr",
+      "journey": {
+        "year": 2009,
+        "text": "DUT Communication Services and Networks",
+        "meta": "Higher education",
+        "employer": {
+          "name": "IUT de Laval"
+        },
+        "url": "https://www.intercariforef.org/formations/certification-19311.html"
+      }
     },
     {
       "area": "Mathematics Specialty",
@@ -227,9 +282,19 @@
       "url": "https://www.eulisa.europa.eu",
       "location": "Strasbourg",
       "name": "Eu-Lisa",
+      "employer": {
+        "name": "HumaCode",
+        "url": "https://humacode.fr"
+      },
       "position": "Web Developer – Tech Lead",
       "startDate": "2025-03-01",
-      "summary": "The European Union agency for large-scale IT systems, needed two new web applications to handle Europe-wide processes. I built them alongside a shared component library and tooling, distributed across several repositories through an internal registry."
+      "summary": "The European Union agency for large-scale IT systems, needed two new web applications to handle Europe-wide processes. I built them alongside a shared component library and tooling, distributed across several repositories through an internal registry.",
+      "deliveredProjects": 2,
+      "journey": {
+        "year": 2025,
+        "text": "Two web applications for European processes, tech lead of a team of 8",
+        "meta": "Freelance · almost 3 years"
+      }
     },
     {
       "description": "Freelance · Remote",
@@ -247,9 +312,18 @@
       "url": "https://www.batvoice.com",
       "location": "Paris",
       "name": "Batvoice AI",
+      "employer": {
+        "name": "HumaCode",
+        "url": "https://humacode.fr"
+      },
       "position": "Web Developer – Tech Lead",
       "startDate": "2024-11-01",
-      "summary": "An artificial intelligence product company, had a front-end running on Vue 2, which was reaching end of life. As tech lead, I led the migration to Vue 3 and put the practices in place to keep the application maintainable."
+      "summary": "An artificial intelligence product company, had a front-end running on Vue 2, which was reaching end of life. As tech lead, I led the migration to Vue 3 and put the practices in place to keep the application maintainable.",
+      "journey": {
+        "year": 2024,
+        "text": "Full migration from Vue 2 to Vue 3",
+        "name": "Batvoice"
+      }
     },
     {
       "description": "Freelance · Hybrid",
@@ -268,9 +342,18 @@
       "url": "https://www.collectifenergie.com",
       "location": "Nantes",
       "name": "Collectif Energie",
+      "employer": {
+        "name": "HumaCode",
+        "url": "https://humacode.fr"
+      },
       "position": "Web Developer – Tech Lead",
       "startDate": "2024-01-01",
-      "summary": "An energy broker, entrusted me with the tech lead role to support and structure the technical team through the creation of a monorepo."
+      "summary": "An energy broker, entrusted me with the tech lead role to support and structure the technical team through the creation of a monorepo.",
+      "journey": {
+        "year": 2024,
+        "text": "Monorepo to industrialise development, Nuxt 3 application",
+        "name": "Collectif Énergie"
+      }
     },
     {
       "description": "Full-time · Hybrid",
@@ -285,12 +368,21 @@
         "Environment: TypeScript, Vue 2, Vue 2.7, Nuxt 2, HTML 5, CSS 3, Tailwind CSS, Node.js"
       ],
       "image": "icons/logo-amundi.svg",
-      "url": "https://www.amundi.com",
+      "url": "https://www.wesave.fr",
       "location": "Paris",
       "name": "Amundi WeSave",
       "position": "Web Developer – Co-Tech Lead",
       "startDate": "2022-09-01",
-      "summary": "A company specialized in wealth management, wanted to modernize its main application to handle contracts. I led the migration of the front-end stack to more recent technologies, while supervising the ongoing development and maintenance of the application."
+      "summary": "A company specialized in wealth management, wanted to modernize its main application to handle contracts. I led the migration of the front-end stack to more recent technologies, while supervising the ongoing development and maintenance of the application.",
+      "journey": {
+        "year": 2022,
+        "text": "Migration of the Nuxt front-end to TypeScript",
+        "meta": "Amundi group · 15 months",
+        "employer": {
+          "name": "WeSave"
+        },
+        "label": "project"
+      }
     },
     {
       "description": "Full-time · On-site",
@@ -307,9 +399,18 @@
       "url": "https://www.e-i.com",
       "location": "Strasbourg",
       "name": "Euro Information",
+      "employer": {
+        "name": "Inetum",
+        "url": "https://www.inetum.com"
+      },
       "position": "Web Developer – Tech Lead & Mentor",
       "startDate": "2018-09-01",
-      "summary": "Employed by Inetum and on assignment for their client Euro Information, I took charge of the technical direction of several strategic web projects, with the mission of centralizing the UI/UX of future projects through a unified component library, and of redesigning the Lyf.eu website with modern technologies. In this context, I also acted as a tutor to support the training of a junior developer."
+      "summary": "Employed by Inetum and on assignment for their client Euro Information, I took charge of the technical direction of several strategic web projects, with the mission of centralizing the UI/UX of future projects through a unified component library, and of redesigning the Lyf.eu website with modern technologies. In this context, I also acted as a tutor to support the training of a junior developer.",
+      "journey": {
+        "year": 2018,
+        "text": "Unified component catalogue, lyf.eu rebuilt in Nuxt",
+        "meta": "Tech lead · 4 years"
+      }
     },
     {
       "description": "Full-time · On-site",
@@ -325,9 +426,50 @@
       ],
       "image": "icons/logo-niji.svg",
       "clients": [
-        { "image": "icons/logo-enedis.svg", "name": "Enedis", "url": "https://www.enedis.fr" },
-        { "image": "icons/logo-auchan.svg", "name": "Auchan", "url": "https://www.auchan.fr" },
-        { "image": "icons/logo-systeme-u.svg", "name": "Système U", "url": "https://www.magasins-u.com" }
+        {
+          "image": "icons/logo-enedis.svg",
+          "name": "Enedis",
+          "url": "https://www.enedis.fr",
+          "journey": {
+            "year": 2017,
+            "text": "Maintenance of an Ionic app on iOS and Android"
+          }
+        },
+        {
+          "image": "icons/logo-auchan.svg",
+          "name": "Auchan",
+          "url": "https://www.auchan.fr",
+          "journey": {
+            "year": 2018,
+            "text": "DialogFlow chatbot and Vue.js for the online drive"
+          }
+        },
+        {
+          "image": "icons/logo-systeme-u.svg",
+          "name": "Système U",
+          "url": "https://www.magasins-u.com",
+          "journey": {
+            "year": 2017,
+            "text": "Tablet management app for the employees"
+          }
+        },
+        {
+          "name": "Cipav",
+          "url": "https://www.lacipav.fr",
+          "journey": {
+            "year": 2016,
+            "text": "Extranet rebuilt in Angular"
+          }
+        },
+        {
+          "name": "Verlingue Immobilier",
+          "url": "https://www.verlingue.fr",
+          "journey": {
+            "year": 2018,
+            "text": "A professional subscription area built from scratch",
+            "meta": "Tech lead · 20 months"
+          }
+        }
       ],
       "url": "https://www.niji.fr",
       "location": "Nantes",
@@ -348,13 +490,33 @@
         "Environment: JavaScript, Backbone.js, jQuery, RequireJS, HTML 5, CSS 3, Sass, Perforce"
       ],
       "image": "icons/logo-amdocs.svg",
-      "clients": [{ "image": "icons/logo-optus.svg", "name": "Optus", "url": "https://www.optus.com.au" }],
+      "clients": [
+        {
+          "image": "icons/logo-optus.svg",
+          "name": "Optus",
+          "url": "https://www.optus.com.au",
+          "journey": {
+            "year": 2015,
+            "text": "6-week reinforcement in Sydney to rebuild their site",
+            "meta": "Rennes IT services firm · 4 years",
+            "page": "niji"
+          }
+        }
+      ],
       "url": "https://www.amdocs.com",
       "location": "Rennes",
       "name": "Amdocs",
+      "employer": {
+        "name": "Niji",
+        "url": "https://www.niji.fr"
+      },
       "position": "Web Developer – Front-end Lead",
       "startDate": "2014-04-01",
-      "summary": "Employed by Niji and on assignment for their client Amdocs, I took charge of the front-end development of a main project aimed at optimizing the management of a telecom offer catalog."
+      "summary": "Employed by Niji and on assignment for their client Amdocs, I took charge of the front-end development of a main project aimed at optimizing the management of a telecom offer catalog.",
+      "journey": {
+        "year": 2014,
+        "text": "Telecom offers catalogue, front-end lead for 2 years"
+      }
     },
     {
       "description": "Full-time · On-site",
@@ -367,8 +529,17 @@
       "url": "https://www.ouest-france.fr",
       "location": "Rennes",
       "name": "Ouest-France",
+      "employer": {
+        "name": "Alyotech",
+        "url": "https://www.scalian.com"
+      },
       "position": "Web Developer – Front-end Lead",
-      "startDate": "2012-11-01"
+      "startDate": "2012-11-01",
+      "journey": {
+        "year": 2012,
+        "text": "Drupal 7 rebuild of a national site, 3 themes delivered",
+        "meta": "Work-study · master’s 2nd year, 3 years in all"
+      }
     },
     {
       "description": "Professional training contract",
@@ -378,6 +549,16 @@
         "Environment: Zend PHP, JavaScript, jQuery 1.4, XHTML 1.0, CSS 2, SVN"
       ],
       "image": "icons/logo-alyotech.svg",
+      "clients": [
+        {
+          "name": "ADEME",
+          "url": "https://www.ademe.fr",
+          "journey": {
+            "year": 2011,
+            "text": "SINOE site rebuild, AccessiWeb Bronze accessibility"
+          }
+        }
+      ],
       "url": "https://www.scalian.com",
       "location": "Rennes",
       "name": "Alyotech",
@@ -392,7 +573,29 @@
         "Environment: CakePHP, Symfony, JavaScript, HTML, CSS 2, SVN"
       ],
       "image": "icons/logo-jouve.svg",
-      "clients": [{ "image": "icons/logo-france-titres.svg", "name": "France Titres", "url": "https://ants.gouv.fr" }],
+      "clients": [
+        {
+          "image": "icons/logo-france-titres.svg",
+          "name": "France Titres",
+          "url": "https://ants.gouv.fr",
+          "journey": {
+            "year": 2009,
+            "text": "Pages and modules delivered to production",
+            "name": "ANTS",
+            "meta": "Work-study · bachelor"
+          }
+        },
+        {
+          "name": "Defense clubs federation",
+          "url": "https://www.lafederationdefense.fr",
+          "journey": {
+            "id": "defense-clubs",
+            "year": 2010,
+            "text": "Pages and modules delivered to production",
+            "meta": "Work-study · master’s 1st year"
+          }
+        }
+      ],
       "url": "https://www.luminess.eu/",
       "location": "Mayenne",
       "name": "Jouve",

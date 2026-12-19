@@ -16,3 +16,7 @@ const { experience } = Astro.props as { experience: Experience }
 <Site lang={lang} path={`experiences/${experience.slug}/`} title={experience.caption}>
   <ExperiencePage experience={experience} lang={lang} />
 </Site>
+
+<script>
+  import '../../../scripts/back-to-timeline.ts'
+</script>

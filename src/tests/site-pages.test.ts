@@ -44,7 +44,7 @@ describe('ProjectCard', () => {
 
   it('shows a project without a shot', () => {
     const html = show(ProjectCard, { item: project, lang: 'en' })
-    expect(html).toContain('href="/en/projects/jozzo/"')
+    expect(html).toContain('href="/en/perso/jozzo/"')
     expect(html).not.toContain('<img')
   })
 
@@ -71,12 +71,12 @@ describe('SiteHeader', () => {
     expect(html).toContain('href="/fr/work/"')
   })
 
-  it('sends the experiences and the projects to their own list pages, not to an anchor of the home page', () => {
+  it('sends the experiences, the projects and the studies to their own view of the timeline', () => {
     const html = show(SiteHeader, { ...props, name: 'Jane Doe' })
-    expect(html).toContain('href="/en/work/"')
-    expect(html).toContain('href="/en/projects/"')
-    expect(html).not.toContain('#work')
-    expect(html).not.toContain('#projects')
+    expect(html).toContain('href="/en/timeline/?show=work"')
+    expect(html).toContain('href="/en/timeline/?show=perso"')
+    expect(html).toContain('href="/en/timeline/?show=education"')
+    expect(html).not.toContain('#education')
   })
 
   it('keeps a simple name whole', () => {
@@ -98,12 +98,12 @@ describe('SiteFooter', () => {
     expect(html).toContain('mailto:me@example.com')
   })
 
-  it('sends the experiences and the projects to their own list pages, not to an anchor of the home page', () => {
+  it('sends the experiences, the projects and the studies to their own view of the timeline', () => {
     const html = show(SiteFooter, props)
-    expect(html).toContain('href="/en/work/"')
-    expect(html).toContain('href="/en/projects/"')
-    expect(html).not.toContain('#work')
-    expect(html).not.toContain('#projects')
+    expect(html).toContain('href="/en/timeline/?show=work"')
+    expect(html).toContain('href="/en/timeline/?show=perso"')
+    expect(html).toContain('href="/en/timeline/?show=education"')
+    expect(html).not.toContain('#education')
   })
 
   it('shows no company when I have none', () => {
