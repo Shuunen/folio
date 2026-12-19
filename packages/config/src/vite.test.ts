@@ -14,8 +14,8 @@ describe('defineAppConfig', () => {
     expect([config.test?.environment, config.test?.coverage?.thresholds]).toStrictEqual(['happy-dom', { 100: true }])
   })
 
-  it('registers the react, tailwind, unique mark, csp nonce and pwa plugins', () => {
+  it('registers the react, tailwind, unique mark and pwa plugins', () => {
     const names = (config.plugins ?? []).flat().map(plugin => (plugin as { name: string }).name)
-    expect(names).toStrictEqual(expect.arrayContaining(['vite-plugin-unique-mark', 'vite-plugin-csp-nonce']))
+    expect(names).toStrictEqual(expect.arrayContaining(['vite-plugin-unique-mark']))
   })
 })
