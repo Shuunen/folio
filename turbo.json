@@ -1,7 +1,13 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "noUpdateNotifier": true,
+  "globalDependencies": ["package.json", "pnpm-lock.yaml", "tsconfig*.json"],
   "tasks": {
+    "//#build:site": {
+      "dependsOn": ["//#lint:install"],
+      "outputLogs": "errors-only",
+      "outputs": ["dist/site/**"]
+    },
     "//#check:resume:custom": {
       "dependsOn": ["//#lint:install"],
       "outputLogs": "errors-only"
@@ -26,7 +32,7 @@
       "outputLogs": "errors-only"
     },
     "//#lint:repo": {
-      "dependsOn": ["//#lint:install"],
+      "dependsOn": ["//#lint:install", "//#build:site"],
       "inputs": ["$TURBO_DEFAULT$", "dist/**"]
     },
     "//#lint:types": {

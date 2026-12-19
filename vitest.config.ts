@@ -4,7 +4,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     coverage: {
-      exclude: ['src/**/*.{json,css}'],
+      // the scripts are the thin browser glue of the pages, their logic lives in src/site and is tested there, they are checked in a real browser
+      exclude: ['src/**/*.{json,css}', 'src/scripts/**'],
       include: ['src'],
       reporter: ['text', 'lcov', 'html'],
       thresholds: {

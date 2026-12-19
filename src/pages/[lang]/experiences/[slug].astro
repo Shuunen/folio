@@ -1,0 +1,22 @@
+---
+import { ExperiencePage } from '../../../components/experience-page.tsx'
+import Site from '../../../layouts/site.astro'
+import { buildExperiences, type Experience } from '../../../site/experience.ts'
+import { languages, type Language } from '../../../site/language.ts'
+
+export function getStaticPaths() {
+  const today = new Date()
+  return languages.flatMap(lang => buildExperiences(lang, today).map(experience => ({ params: { lang, slug: experience.slug }, props: { experience } })))
+}
+
+const lang = Astro.params.lang as Language
+const { experience } = Astro.props as { experience: Experience }
+---
+
+<Site lang={lang} path={`experiences/${experience.slug}/`} title={experience.caption}>
+  <ExperiencePage experience={experience} lang={lang} />
+</Site>
+
+<script>
+  import '../../../scripts/back-to-timeline.ts'
+</script>

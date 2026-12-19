@@ -1,0 +1,37 @@
+import { labels } from '../site/content.ts'
+import { timelineBack } from '../site/timeline-back.ts'
+import { BackLink } from './back-link.tsx'
+import { Container } from './container.tsx'
+import { ExperienceBody } from './experience-body.tsx'
+import { ExperienceNav } from './experience-nav.tsx'
+import { ExperienceTop } from './experience-top.tsx'
+import type { ExperienceProps } from './experience-types.ts'
+
+/**
+ * Show the page of one job: what it was, what I did, the results, the tools and the way to the previous and the next job.
+ * @param props - the job and the language of the page
+ * @param props.experience - the job
+ * @param props.lang - the language of the page
+ * @returns the page
+ */
+export function ExperiencePage({ experience, lang }: ExperienceProps) {
+  const text = labels[lang]
+  return (
+    <Container component="ExperiencePage" className="pt-8">
+      <BackLink href={`/${lang}/work/`} timeline={timelineBack(lang)}>
+        ← {text.allExperiences}
+      </BackLink>
+      <ExperienceTop experience={experience} lang={lang} />
+      {experience.image !== undefined && (
+        <img
+          alt={text.shotAlt.replace('{company}', experience.caption)}
+          className="mb-12 block max-h-128 w-full rounded-3xl border border-rule object-cover"
+          src={experience.image}
+          style={{ objectPosition: experience.imagePosition ?? 'center top' }}
+        />
+      )}
+      <ExperienceBody experience={experience} lang={lang} />
+      <ExperienceNav experience={experience} lang={lang} />
+    </Container>
+  )
+}

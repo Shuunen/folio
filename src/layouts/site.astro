@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/montserrat/wght.css'
+import '../styles/site.css'
+import { SiteFooter } from '../components/site-footer.tsx'
+import { SiteHeader } from '../components/site-header.tsx'
+import { buildContact } from '../site/contact.ts'
+import { labels } from '../site/content.ts'
+import { buildFacts } from '../site/facts.ts'
+import { locales, type Language } from '../site/language.ts'
+
+type Props = { lang: Language; path?: string; title?: string }
+const { lang, path = '', title } = Astro.props
+const text = labels[lang]
+const facts = buildFacts(lang, new Date())
+const { company, email, otherLang, profiles, resume } = facts
+const contact = buildContact(lang, facts)
+const pageTitle = title === undefined ? resume.basics.name : `${title} · ${resume.basics.name}`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const preview = new URL('/me/photo.webp', Astro.site)
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/${path}`} />
+    <link rel="canonical" href={canonical} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={resume.basics.label} />
+    <meta name="theme-color" content="#fff8ef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={resume.basics.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={resume.basics.label} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locales[lang]} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:alt" content={resume.basics.name} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // before the first paint, so the page never flashes the wrong theme
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
+      } catch {
+        // the storage is blocked, the page stays in the light theme
+      }
+    </script>
+  </head>
+  <body>
+    <a class="fixed -top-full left-4 z-20 rounded-full bg-ink px-5 py-3 text-on-ink no-underline focus-visible:top-4 focus-visible:text-on-ink focus-visible:outline-accent" href="#top">{text.skipToContent}</a>
+    <SiteHeader labels={text} lang={lang} name={resume.basics.name} path={path} />
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <SiteFooter year={new Date().getFullYear()} company={company} contact={contact} email={email} lang={lang} name={resume.basics.name} otherLang={otherLang} path={path} profiles={profiles} />
+    <script>
+      import '../scripts/terminal.ts'
+      import '../scripts/theme-toggle.ts'
+    </script>
+  </body>
+</html>

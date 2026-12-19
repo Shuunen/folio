@@ -49,5 +49,6 @@
     "titleBar.activeForeground": "#f9fafb",
     "titleBar.inactiveBackground": "#281840",
     "titleBar.inactiveForeground": "#f9fafbaa"
-  }
+  },
+  "js/ts.experimental.useTsgo": false
 }
