@@ -1,10 +1,18 @@
-import { mkdtemp, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach } from 'vitest'
-import { buildCard, buildIndex, escapeHtml, findBrowser, isLocalImage, langOrder, localAssets, parseArgs, readResume, renderWith, selectThemes, type Theme } from '../bin/json-resume-render.cli.ts'
+import { buildCard, buildIndex, escapeHtml, findBrowser, isLocalImage, langOrder, localAssets, parseArgs, pdfToText, publishResume, readResume, renderWith, selectThemes, toPublishedHtml, type Theme } from '../bin/json-resume-render.cli.ts'
 
 describe(parseArgs, () => {
+  it('reads the logos folder from -i and --icons, public/cv/icons by default', () => {
+    expect.hasAssertions()
+    expect(parseArgs([]).icons).toBe('public/cv/icons')
+    expect(parseArgs(['-i', 'logos']).icons).toBe('logos')
+    expect(parseArgs(['--icons', 'other']).icons).toBe('other')
+    expect(parseArgs(['--icons', 'other']).files).not.toContain('other')
+  })
+
   it('falls back to the default output folder and the default input glob', () => {
     expect.hasAssertions()
     const { files, out, wantsHelp } = parseArgs([])
@@ -27,6 +35,14 @@ describe(parseArgs, () => {
   it('keeps the default output folder when --out has no value', () => {
     expect.hasAssertions()
     expect(parseArgs(['--out']).out).toBe('dist/resumes')
+  })
+
+  it('reads the folder to publish into from -p and --publish, nothing by default', () => {
+    expect.hasAssertions()
+    expect(parseArgs([]).publish).toBeUndefined()
+    expect(parseArgs(['-p', 'public']).publish).toBe('public')
+    expect(parseArgs(['--publish', 'site']).publish).toBe('site')
+    expect(parseArgs(['--publish', 'site']).files).not.toContain('site')
   })
 
   it.each([['-h'], ['--help']])('sets wantsHelp for %s', flag => {
@@ -128,10 +144,15 @@ describe(localAssets, () => {
     expect(localAssets(content, inputPath).map(asset => asset.target)).toStrictEqual(['me.jpg', 'icons/acme.png'.replaceAll('/', path.sep), 'icons/ngo.svg'.replaceAll('/', path.sep)])
   })
 
-  it('resolves each target next to the resume file', () => {
+  it('resolves the profile photo next to the resume file', () => {
+    expect.hasAssertions()
+    expect(localAssets({ basics: { image: 'me.jpg' } }, inputPath)[0]?.source).toBe(path.resolve(path.sep, 'home', 'ada', 'data', 'me.jpg'))
+  })
+
+  it('reads an icons/ logo from the shared logos folder, not from next to the resume', () => {
     expect.hasAssertions()
     const content = { work: [{ image: 'icons/acme.png' }] }
-    expect(localAssets(content, inputPath)[0]?.source).toBe(path.resolve(path.sep, 'home', 'ada', 'data', 'icons', 'acme.png'))
+    expect(localAssets(content, inputPath, path.resolve(path.sep, 'shared', 'logos'))[0]?.source).toBe(path.resolve(path.sep, 'shared', 'logos', 'acme.png'))
   })
 
   it('keeps a logo shared by two entries only once', () => {
@@ -356,5 +377,87 @@ describe(renderWith, () => {
   it('propagates the import failure when the theme package is missing', async () => {
     expect.hasAssertions()
     await expect(renderWith({ entry: 'jsonresume-theme-does-not-exist', name: 'ghost' }, {})).rejects.toThrow(/jsonresume-theme-does-not-exist/u)
+  })
+})
+
+describe(toPublishedHtml, () => {
+  it('points the company logos at the absolute path the site serves them from', () => {
+    expect.hasAssertions()
+    expect(toPublishedHtml('<img src="icons/logo-a.svg"><img src="icons/logo-b.svg">')).toBe('<img src="/cv/icons/logo-a.svg"><img src="/cv/icons/logo-b.svg">')
+  })
+
+  it('leaves remote images alone', () => {
+    expect.hasAssertions()
+    expect(toPublishedHtml('<img src="https://example.com/me.jpg">')).toBe('<img src="https://example.com/me.jpg">')
+  })
+})
+
+/** the smallest pdf poppler accepts, one page saying Hello */
+const helloPdf = [
+  '%PDF-1.1',
+  '1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj',
+  '2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj',
+  '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj',
+  '4 0 obj<</Length 36>>stream',
+  'BT /F1 18 Tf 20 100 Td (Hello) Tj ET',
+  'endstream endobj',
+  '5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj',
+  'trailer<</Root 1 0 R>>',
+  '%%EOF',
+].join('\n')
+
+describe(pdfToText, () => {
+  it('writes the text of the pdf', async () => {
+    expect.hasAssertions()
+    const directory = await mkdtemp(path.join(tmpdir(), 'folio-text-'))
+    const pdf = path.join(directory, 'in.pdf')
+    await writeFile(pdf, helloPdf, 'utf8')
+    await expect(pdfToText(pdf, path.join(directory, 'out.txt'))).resolves.toBe(true)
+    await expect(readFile(path.join(directory, 'out.txt'), 'utf8')).resolves.toContain('Hello')
+  })
+
+  it('tells when pdftotext is missing', async () => {
+    expect.hasAssertions()
+    await expect(pdfToText('in.pdf', 'out.txt', 'no-such-pdftotext')).resolves.toBe(false)
+  })
+})
+
+describe(publishResume, () => {
+  it('writes the text of the pdf next to it', async () => {
+    expect.hasAssertions()
+    const directory = await mkdtemp(path.join(tmpdir(), 'folio-publish-'))
+    const pdf = path.join(directory, 'rendered.pdf')
+    await writeFile(pdf, helloPdf, 'utf8')
+    await publishResume({ html: '', lang: 'fr', pdf, publish: directory, slug: 'Ada - CV (2026)', theme: 'blue-buzz' })
+    await expect(readFile(path.join(directory, 'fr/cv/Ada - CV (2026).txt'), 'utf8')).resolves.toContain('Hello')
+  })
+
+  it('still publishes the pdf when pdftotext is missing', async () => {
+    expect.hasAssertions()
+    const directory = await mkdtemp(path.join(tmpdir(), 'folio-publish-'))
+    const pdf = path.join(directory, 'rendered.pdf')
+    await writeFile(pdf, 'raw bytes', 'utf8')
+    await expect(publishResume({ extractor: 'no-such-pdftotext', html: '', lang: 'en', pdf, publish: directory, slug: 'Ada - CV (2026)', theme: 'blue-buzz' })).resolves.toBe(true)
+    await expect(readFile(path.join(directory, 'en/cv/Ada - CV (2026).pdf'), 'utf8')).resolves.toBe('raw bytes')
+  })
+
+  it('writes the html and copies the pdf where the site links to them', async () => {
+    expect.hasAssertions()
+    const directory = await mkdtemp(path.join(tmpdir(), 'folio-publish-'))
+    const pdf = path.join(directory, 'rendered.pdf')
+    await writeFile(pdf, 'pdf bytes', 'utf8')
+    const publish = path.join(directory, 'public')
+    await expect(publishResume({ html: '<img src="icons/a.svg">', lang: 'fr', pdf, publish, slug: 'Ada - CV (2026)', theme: 'blue-buzz' })).resolves.toBe(true)
+    await expect(readFile(path.join(publish, 'fr/cv/index.html'), 'utf8')).resolves.toBe('<img src="/cv/icons/a.svg">')
+    await expect(readFile(path.join(publish, 'fr/cv/Ada - CV (2026).pdf'), 'utf8')).resolves.toBe('pdf bytes')
+  })
+
+  it.each([
+    ['another theme', 'fr', 'berlin-grid'],
+    ['a language the site does not have', 'xx', 'blue-buzz'],
+  ])('publishes nothing for %s', async (_name, lang, theme) => {
+    expect.hasAssertions()
+    const directory = await mkdtemp(path.join(tmpdir(), 'folio-publish-'))
+    await expect(publishResume({ html: '', lang, pdf: path.join(directory, 'missing.pdf'), publish: directory, slug: 'Ada - CV (2026)', theme })).resolves.toBe(false)
   })
 })

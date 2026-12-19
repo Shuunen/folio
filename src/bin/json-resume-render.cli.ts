@@ -7,11 +7,17 @@
  * Usage : bun src/bin/json-resume-render.cli.ts [options] [files or globs...]
  */
 
+import { execFile } from 'node:child_process'
 import { existsSync, globSync } from 'node:fs'
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { argv, cwd, env, exit, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
+import { languages } from '../site/language.ts'
+import { publishedFiles, resumeSlug } from '../site/resume-file.ts'
+
+const execFileAsync = promisify(execFile)
 
 export type Theme = {
   /** package specifier to import, react based themes only expose their pre-built bundle */
@@ -78,6 +84,11 @@ const previewScale = 1
 /** the parenthesis are wrapped in brackets so glob does not read them as an extglob group */
 const defaultInput = 'data/*[(]JsonResume[)].json'
 const defaultOutput = 'dist/resumes'
+/** the company logos, shared by the resumes and by the site, a resume points at them with an `icons/` image path */
+const defaultIcons = 'public/cv/icons'
+
+/** the theme the portfolio publishes, `--publish` copies its html and pdf into the folder served by the site */
+const publishedTheme = 'blue-buzz'
 
 const usage = `${colors.bold}json-resume-render${colors.reset} : render JSON Resume files to html & pdf with every theme listed in the README
 
@@ -87,6 +98,8 @@ ${colors.bold}Usage${colors.reset}
 ${colors.bold}Options${colors.reset}
   -h, --help          show this help
   -o, --out <folder>  output folder, defaults to ${defaultOutput}
+  -i, --icons <folder>  folder of the company logos a resume reaches with icons/…, defaults to ${defaultIcons}
+  -p, --publish <folder>  also copy the ${publishedTheme} html & pdf of each language into this folder, as the site links to them, for instance public
   -t, --theme <name>  only render with these themes, repeatable or comma separated, defaults to all of them
 
 ${colors.bold}Environment${colors.reset}
@@ -101,28 +114,38 @@ ${colors.bold}Examples${colors.reset}
 /**
  * Parse the command line arguments
  * @param args - the raw arguments, without the node & script entries
- * @returns the input files, the output folder and the help flag
+ * @returns the input files, the output folder, the logos folder, the folder to publish into if asked and the help flag
  */
 export function parseArgs(args: string[]) {
   const inputs: string[] = []
   const themeNames: string[] = []
   let out = defaultOutput
+  let icons = defaultIcons
   let wantsHelp = false
-  // the argument right after -o / --out or -t / --theme is that option value, not an input file
-  let pending: 'out' | 'theme' | undefined = undefined
+  // the argument right after -o / --out, -i / --icons or -t / --theme is that option value, not an input file
+  let publish: string | undefined = undefined
+  let pending: 'icons' | 'out' | 'publish' | 'theme' | undefined = undefined
   for (const arg of args)
     if (pending === 'out') {
       out = arg
+      pending = undefined
+    } else if (pending === 'icons') {
+      icons = arg
+      pending = undefined
+    } else if (pending === 'publish') {
+      publish = arg
       pending = undefined
     } else if (pending === 'theme') {
       themeNames.push(...arg.split(',').filter(name => name.length > 0))
       pending = undefined
     } else if (arg === '-h' || arg === '--help') wantsHelp = true
     else if (arg === '-o' || arg === '--out') pending = 'out'
+    else if (arg === '-i' || arg === '--icons') pending = 'icons'
+    else if (arg === '-p' || arg === '--publish') pending = 'publish'
     else if (arg === '-t' || arg === '--theme') pending = 'theme'
     else inputs.push(arg)
   const files = (inputs.length === 0 ? [defaultInput] : inputs).flatMap(input => (existsSync(input) ? [input] : globSync(input)))
-  return { files: [...new Set(files)].toSorted(), out, themeNames, wantsHelp }
+  return { files: [...new Set(files)].toSorted(), icons, out, publish, themeNames, wantsHelp }
 }
 
 /**
@@ -237,31 +260,31 @@ export function isLocalImage(image: string) {
 /**
  * Collect the local images a resume points at : the profile photo and the company logos of the work & volunteer entries
  * @param content - the parsed resume
- * @param inputPath - the absolute path of the resume file, the images are resolved next to it
+ * @param inputPath - the absolute path of the resume file, the photo is resolved next to it
+ * @param icons - the folder of the company logos, an `icons/…` image is read from there
  * @returns the assets to copy, deduplicated, in the order they appear
  */
-export function localAssets(content: Resume, inputPath: string) {
+export function localAssets(content: Resume, inputPath: string, icons = defaultIcons) {
   const images = [content.basics?.image, ...(content.work ?? []).map(entry => entry.image), ...(content.volunteer ?? []).map(entry => entry.image)]
   const targets = images.flatMap(image => (image !== undefined && isLocalImage(image) ? [path.normalize(image)] : []))
-  return [...new Set(targets)].map(target => ({ source: path.resolve(path.dirname(inputPath), target), target }))
+  const iconsPrefix = `icons${path.sep}`
+  const sourceOf = (target: string) => (target.startsWith(iconsPrefix) ? path.resolve(cwd(), icons, target.slice(iconsPrefix.length)) : path.resolve(path.dirname(inputPath), target))
+  return [...new Set(targets)].map(target => ({ source: sourceOf(target), target }))
 }
 
 /**
  * Read a resume file and figure out its language, from `meta.language` or, failing that, the `en.json` / `fr.json` ending of `meta.canonical`
  * @param file - the resume file to read
+ * @param icons - the folder of the company logos
  * @returns the resume content, its language, its output slug and its local images if any
  */
-export async function readResume(file: string) {
+export async function readResume(file: string, icons = defaultIcons) {
   const inputPath = path.resolve(cwd(), file)
   const content = JSON.parse(await readFile(inputPath, 'utf8')) as Resume
-  const assets = localAssets(content, inputPath)
+  const assets = localAssets(content, inputPath, icons)
   const canonical = content.meta?.canonical ?? ''
   const lang = content.meta?.language ?? /\/(?<lang>[a-z]{2})\.json$/u.exec(canonical)?.groups?.lang ?? 'xx'
-  const slug = path
-    .basename(inputPath)
-    .replace(/\.json$/u, '')
-    .replace(/\s*\(JsonResume\)\s*/u, '')
-    .trim()
+  const slug = resumeSlug(inputPath)
   return { assets, content, lang, slug }
 }
 
@@ -348,13 +371,14 @@ type Resumes = Awaited<ReturnType<typeof readResume>>[]
 /**
  * Read every given resume file, reporting the unreadable ones instead of failing on them
  * @param files - the resume file paths
+ * @param icons - the folder of the company logos
  * @returns the resumes that could be read
  */
-async function readResumes(files: string[]) {
+async function readResumes(files: string[], icons: string) {
   const results = await Promise.all(
     files.map(async file => {
       try {
-        return await readResume(file)
+        return await readResume(file, icons)
       } catch (error) {
         stdout.write(`${colors.red}✗${colors.reset} cannot read ${file} ${colors.dim}${error instanceof Error ? error.message : String(error)}${colors.reset}\n`)
         return undefined
@@ -390,14 +414,58 @@ async function copyAssets(resumes: Resumes, outPath: string) {
  * @param context - the browser, output folder, resumes and theme to use
  * @returns the theme card and how many renders failed
  */
-async function renderTheme(context: { browser: Awaited<ReturnType<typeof createBrowser>>; outPath: string; resumes: Resumes; theme: Theme }) {
-  const { browser, outPath, resumes, theme } = context
+async function renderTheme(context: { browser: Awaited<ReturnType<typeof createBrowser>>; outPath: string; publish?: string; resumes: Resumes; theme: Theme }) {
+  const { browser, outPath, publish, resumes, theme } = context
   stdout.write(`\n${colors.bold}${theme.name}${colors.reset}\n`)
   const card: Card = { files: [], name: theme.name }
   let failures = 0
   // oxlint-disable-next-line no-await-in-loop
-  for (const resume of resumes) failures += await renderOne({ browser, card, outPath, resume, theme })
+  for (const resume of resumes) failures += await renderOne({ browser, card, outPath, publish, resume, theme })
   return { card, failures }
+}
+
+/**
+ * Extract the text of a pdf with poppler, the text a recruiting tool reads out of it
+ * @param pdf - the pdf to read
+ * @param target - where to write the text
+ * @param command - the poppler `pdftotext` binary
+ * @returns true when the text file was written, false when pdftotext is missing or failed
+ */
+export async function pdfToText(pdf: string, target: string, command = 'pdftotext') {
+  try {
+    await execFileAsync(command, [pdf, target])
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Point the company logos of a rendered resume at the absolute path the site serves them from
+ * @param html - the rendered html, whose logos are reached with a relative `icons/` path
+ * @returns the html to publish
+ */
+export function toPublishedHtml(html: string) {
+  return html.replaceAll('src="icons/', 'src="/cv/icons/')
+}
+
+/**
+ * Copy the html & pdf of a resume to where the site links to them, nothing happens for a theme or a language that is not published
+ * @param context - the publish folder, the language, the theme name, the rendered html, the resume name, the pdf path and optionally the pdftotext binary
+ * @returns true when the files were published
+ */
+export async function publishResume(context: { extractor?: string; html: string; lang: string; pdf: string; publish: string; slug: string; theme: string }) {
+  if (context.theme !== publishedTheme || !(languages as readonly string[]).includes(context.lang)) return false
+  const files = publishedFiles(context.lang, context.slug)
+  const htmlTarget = path.join(context.publish, files.html)
+  await mkdir(path.dirname(htmlTarget), { recursive: true })
+  await writeFile(htmlTarget, toPublishedHtml(context.html), 'utf8')
+  // the pdf is copied as Chrome made it : recompressing it (Ghostscript) shifts the text encoding and recruiting tools can no longer read it
+  const pdfTarget = path.join(context.publish, files.pdf)
+  await copyFile(context.pdf, pdfTarget)
+  // the text next to the pdf, to compare what a recruiting tool reads before and after a change, skipped without poppler
+  await pdfToText(pdfTarget, pdfTarget.replace(/\.pdf$/u, '.txt'), context.extractor)
+  return true
 }
 
 /**
@@ -405,13 +473,16 @@ async function renderTheme(context: { browser: Awaited<ReturnType<typeof createB
  * @param context - the browser, card being built, output folder, resume and theme to use
  * @returns 1 when the render failed, 0 otherwise
  */
-async function renderOne(context: { browser: Awaited<ReturnType<typeof createBrowser>>; card: Card; outPath: string; resume: Resumes[number]; theme: Theme }) {
-  const { browser, card, outPath, resume, theme } = context
+async function renderOne(context: { browser: Awaited<ReturnType<typeof createBrowser>>; card: Card; outPath: string; publish?: string; resume: Resumes[number]; theme: Theme }) {
+  const { browser, card, outPath, publish, resume, theme } = context
   const htmlName = `${resume.slug} - ${theme.name}.html`
   const target = path.join(outPath, htmlName)
   try {
-    await writeFile(target, await renderWith(theme, resume.content), 'utf8')
-    await browser.print(target, target.replace(/\.html$/u, '.pdf'))
+    const html = await renderWith(theme, resume.content)
+    await writeFile(target, html, 'utf8')
+    const pdf = target.replace(/\.html$/u, '.pdf')
+    await browser.print(target, pdf)
+    if (publish !== undefined && (await publishResume({ html, lang: resume.lang, pdf, publish, slug: resume.slug, theme: theme.name }))) stdout.write(`${colors.dim}published in ${publish}${colors.reset}\n`)
     card.files.push({ href: htmlName, label: `${resume.lang}.html` }, { href: htmlName.replace(/\.html$/u, '.pdf'), label: `${resume.lang}.pdf` })
     if (card.preview === undefined) {
       const previewName = `${theme.name}.png`
@@ -442,8 +513,8 @@ function reportNoTheme(themeList: Theme[], names: string[]) {
  * @param context - the output folder, the resumes and the themes to render with
  * @returns how many renders failed
  */
-async function renderAll(context: { outPath: string; resumes: Resumes; themeList: Theme[] }) {
-  const { outPath, resumes, themeList } = context
+async function renderAll(context: { outPath: string; publish?: string; resumes: Resumes; themeList: Theme[] }) {
+  const { outPath, publish, resumes, themeList } = context
   resumes.sort((one, two) => langOrder(one.lang) - langOrder(two.lang))
   await copyAssets(resumes, outPath)
   const browser = await createBrowser()
@@ -451,7 +522,7 @@ async function renderAll(context: { outPath: string; resumes: Resumes; themeList
   let failures = 0
   for (const theme of themeList) {
     // oxlint-disable-next-line no-await-in-loop
-    const result = await renderTheme({ browser, outPath, resumes, theme })
+    const result = await renderTheme({ browser, outPath, publish, resumes, theme })
     failures += result.failures
     if (result.card.files.length > 0) cards.push(result.card)
   }
@@ -467,7 +538,7 @@ async function renderAll(context: { outPath: string; resumes: Resumes; themeList
  * @returns the process exit code
  */
 export async function start(args: string[], themeList: Theme[] = themes) {
-  const { files, out, themeNames, wantsHelp } = parseArgs(args)
+  const { files, icons, out, publish, themeNames, wantsHelp } = parseArgs(args)
   if (wantsHelp) {
     stdout.write(usage)
     return 0
@@ -480,12 +551,12 @@ export async function start(args: string[], themeList: Theme[] = themes) {
   if (selected.length === 0) return reportNoTheme(themeList, themeNames)
   const outPath = path.resolve(cwd(), out)
   await mkdir(outPath, { recursive: true })
-  const resumes = await readResumes(files)
+  const resumes = await readResumes(files, icons)
   if (resumes.length === 0) {
     stdout.write(`${colors.red}✗${colors.reset} no readable resume file\n`)
     return 1
   }
-  const failures = await renderAll({ outPath, resumes, themeList: selected })
+  const failures = await renderAll({ outPath, publish, resumes, themeList: selected })
   const total = files.length * selected.length
   stdout.write(`\n${total - failures}/${total} renders in ${out}, open ${out}/index.html\n`)
   return failures === 0 ? 0 : 1

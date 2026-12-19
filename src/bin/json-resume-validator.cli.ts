@@ -152,7 +152,7 @@ const typographyRules: TypographyRule[] = [
   { languages: ['fr'], message: 'use a non-breaking space before a French : ; ! ? punctuation', pattern: / [:;!?]/u },
   { languages: ['fr'], message: 'use a non-breaking space as the thousands separator', pattern: /\d \d{3}(?!\d)/u },
   { languages: ['en'], message: 'use a comma as the thousands separator', pattern: /\d \d{3}(?!\d)/u },
-  { exceptKeys: ['$schema', 'email', 'image', 'language', 'url'], message: 'start with an uppercase letter', pattern: /^\p{Ll}/u },
+  { exceptKeys: ['$schema', 'email', 'id', 'image', 'label', 'language', 'page', 'url'], message: 'start with an uppercase letter', pattern: /^\p{Ll}/u },
 ]
 
 /**

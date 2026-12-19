@@ -258,6 +258,25 @@ ul {
   color: var(--ink);
 }
 
+.element__company a {
+  color: var(--ink);
+}
+
+/* the company is already black and underlined, the arrow would only crowd the dot after it */
+.element__company a[href]::after {
+  display: none;
+}
+
+/* the logo is a link on its own, no arrow next to it */
+.element__logo-link {
+  display: flex;
+  flex: none;
+}
+
+a.element__logo-link[href]::after {
+  display: none;
+}
+
 .element__company::after {
   content: ' · ';
 }
