@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: script-src 'self' 'strict-dynamic' 'nonce-shu6692n1' 'unsafe-inline' http: https:; object-src 'none'; base-uri 'self';
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json

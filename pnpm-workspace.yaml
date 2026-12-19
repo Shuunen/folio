@@ -1,27 +1,47 @@
 allowBuilds:
   bun: true
+  esbuild: true
   puppeteer: true
 
 # serve pins compression 1.8.1 which has a known denial of service, remove when serve ships 1.8.2 or later
+# vite-plugin-pwa > workbox-build pins a glob and a minimatch with known advisories, remove when workbox-build ships patched ones
 overrides:
   compression: ^1.8.2
+  glob: ^14.0.6
+  minimatch: ^11.0.8
 
 packages:
+  - apps/*
+  - packages/*
   - src/themes/*
 
 # single source of truth for dependency versions, every package.json references
 # them with "catalog:" so the whole workspace upgrades in one place
 catalog:
+  '@base-ui/react': ^1.9.0
   '@jsonresume/jsonresume-theme-tokyo-modernist': ^1.0.12
   '@jsonresume/schema': ^1.11.0
+  '@tailwindcss/vite': ^4.3.5
+  '@testing-library/react': ^16.3.3
   '@types/node': ^26.6.11
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
+  '@vite-pwa/assets-generator': ^2.0.0
+  '@vitejs/plugin-react': ^6.3.1
   '@vitest/coverage-v8': ^5.1.2
+  '@vitest/ui': ^5.1.2
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
   bun: ^1.4.5
-  knip: ~6.53.0
+  class-variance-authority: ^0.7.1
+  clsx: ^2.1.1
+  es-toolkit: ^1.53.2
+  happy-dom: ^21.0.4
   jsonresume-theme-berlin-grid: ^0.2.18
   jsonresume-theme-modern-classic: ^1.1.16
+  knip: ~6.53.0
+  lucide-react: ^1.89.0
+  motion: ^15.0.2
   oxfmt: ^0.82.0
   oxlint: ^1.97.0
   oxlint-tsgolint: ^7.0.2009
@@ -31,6 +51,12 @@ catalog:
   resumed: ^7.1.0
   serve: ^14.2.8
   shuutils: ^12.0.0
+  tailwind-merge: ^3.7.3
+  tailwindcss: ^4.3.5
+  tiny-glob: ^0.2.9
   turbo: ^2.11.14
   typescript: ^7.0.2
+  vite: ^8.4.2
+  vite-plugin-pwa: ^2.0.0
   vitest: ^5.1.2
+  workbox-window: ^7.4.1

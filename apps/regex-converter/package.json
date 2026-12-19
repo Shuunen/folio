@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "author": "Romain Racamier-Lafon <romain.racamier@gmail.com>",
+  "bugs": "https://github.com/Shuunen/regex-converter/issues",
+  "dependencies": {
+    "@shuunen/ui": "workspace:*",
+    "es-toolkit": "catalog:",
+    "lucide-react": "catalog:",
+    "motion": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "workbox-window": "catalog:"
+  },
+  "description": "Web app to apply successive regex text substitutions",
+  "devDependencies": {
+    "@shuunen/config": "workspace:*",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vite-pwa/assets-generator": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "bun": "catalog:",
+    "happy-dom": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "tailwindcss": "catalog:",
+    "tiny-glob": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-pwa": "catalog:",
+    "vitest": "catalog:"
+  },
+  "homepage": "https://github.com/Shuunen/regex-converter",
+  "keywords": [
+    "webapp",
+    "regex",
+    "substitution"
+  ],
+  "license": "GPL-3.0",
+  "name": "@shuunen/regex-converter",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shuunen/regex-converter.git"
+  },
+  "scripts": {
+    "build": "pnpm build:tsc && pnpm build:vite && echo build completed successfully",
+    "build:assets": "pwa-assets-generator --preset minimal-2023 public/logo.svg && echo build:assets completed successfully",
+    "build:tsc": "tsc -b && echo build:tsc completed successfully || (echo Please fix type errors and run pnpm run build:tsc to check for remaining type issues && exit 1)",
+    "build:vite": "vite build && echo build:vite completed successfully || (echo Please fix build errors and run pnpm run build:vite to check for remaining build issues && exit 1)",
+    "dev": "vite",
+    "lint:format": "oxfmt --check && echo lint:format completed successfully || (echo Please run pnpm run lint:format:fix to automatically fix formatting issues && exit 1)",
+    "lint:format:fix": "oxfmt --write && echo lint:format:fix completed successfully || (echo Please run pnpm run lint:format to check for remaining formatting issues && exit 1)",
+    "lint:issues": "oxlint --type-aware --deny-warnings --report-unused-disable-directives && echo lint:issues completed successfully || (echo Please run pnpm run lint:issues:fix to automatically fix linting issues && exit 1)",
+    "lint:issues:fix": "oxlint --fix --fix-suggestions --fix-dangerously --type-aware --deny-warnings --report-unused-disable-directives && echo lint:issues:fix completed successfully || (echo Please run pnpm run lint:issues to check for remaining linting issues && exit 1)",
+    "lint:md": "bun src/bin/lint.cli.ts --target=*.md && echo lint:md completed successfully || (echo Please fix markdown issues && exit 1)",
+    "lint:types": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && echo lint:types completed successfully || (echo Please fix type errors and run pnpm run lint:types to check for remaining type issues && exit 1)",
+    "preview": "vite preview",
+    "test": "pnpm test:unit",
+    "test:ui": "vitest --ui",
+    "test:unit": "vitest run --coverage && echo test:unit completed successfully || (echo Please fix test errors and run pnpm run test:unit to check for remaining test issues && exit 1)",
+    "test:update": "vitest run --update && echo test:update completed successfully",
+    "test:watch": "vitest"
+  },
+  "type": "module",
+  "version": "0.2.1"
+}
