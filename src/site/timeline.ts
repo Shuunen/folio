@@ -1,4 +1,5 @@
 import { slugify } from 'shuutils'
+import { appNames } from './apps.ts'
 import { formatDate, labels, resumes, type Resume } from './content.ts'
 import type { Language } from './language.ts'
 import { companies, projects } from './projects.ts'
@@ -138,7 +139,7 @@ function projectItems(lang: Language): Dated[] {
       shot =>
         ({
           item: {
-            app: project.app?.startsWith('/') ? `/${lang}${project.app}` : project.app,
+            app: appNames.includes(project.name) ? `/${lang}/apps/${project.name}/` : project.app,
             caption: project.name,
             detail: project.description[lang],
             id: project.name,

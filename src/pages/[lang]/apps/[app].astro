@@ -1,0 +1,20 @@
+---
+import Site from '../../../layouts/site.astro'
+import { appNames, apps } from '../../../site/apps.ts'
+import { languages, type Language } from '../../../site/language.ts'
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => appNames.map(app => ({ params: { app, lang } })))
+}
+
+const lang = Astro.params.lang as Language
+const name = Astro.params.app as string
+const { page: Page, title } = apps[name]
+---
+
+<Site lang={lang} path={`apps/${name}/`} title={title[lang]}>
+  <div data-app={name}><Page lang={lang} /></div>
+  <script>
+    import '../../../scripts/app.ts'
+  </script>
+</Site>

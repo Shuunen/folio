@@ -1,20 +1,5 @@
 ---
-// the root only sends the visitor to the page of their language, english when unknown
+import Redirect from '../layouts/redirect.astro'
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
-    <title>Romain Racamier-Lafon</title>
-    <script>
-      import { redirectToLanguage } from '../site/language.ts'
-
-      await Promise.resolve(redirectToLanguage(navigator, globalThis.location))
-    </script>
-  </head>
-  <body>
-    <p><a href="/en/">English</a> · <a href="/fr/">Français</a></p>
-  </body>
-</html>
+<Redirect title="Romain Racamier-Lafon" />

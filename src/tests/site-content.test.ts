@@ -24,6 +24,12 @@ describe('redirectToLanguage', () => {
     redirectToLanguage(navigatorLike, { replace })
     expect(replace).toHaveBeenCalledWith(expected)
   })
+
+  it('sends the visitor to a page of their language and keeps the query string of the link', () => {
+    const replace = vi.fn<(url: string) => void>()
+    redirectToLanguage({ language: 'fr' }, { replace, search: '?rules=abc' }, 'apps/tool/')
+    expect(replace).toHaveBeenCalledWith('/fr/apps/tool/?rules=abc')
+  })
 })
 
 describe('formatDate', () => {

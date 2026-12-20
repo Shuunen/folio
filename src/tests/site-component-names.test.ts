@@ -5,7 +5,12 @@ import { describe, expect, it } from 'vitest'
 const root = path.join(import.meta.dirname, '..')
 const appsFolder = path.join(root, 'apps')
 /** the folders that hold components: the shared ones, and the one of each tool in src/apps */
-const folders = [path.join(root, 'components'), ...readdirSync(appsFolder).map(app => path.join(appsFolder, app))]
+const folders = [
+  path.join(root, 'components'),
+  ...readdirSync(appsFolder, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => path.join(appsFolder, entry.name)),
+]
 const components = folders.flatMap(folder =>
   readdirSync(folder)
     .filter(file => file.endsWith('.tsx'))

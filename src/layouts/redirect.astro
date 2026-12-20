@@ -1,0 +1,26 @@
+---
+// a page that only sends the visitor to the page of their language, english when unknown, and keeps what the link carries
+type Props = { path?: string; title: string }
+const { path = '', title } = Astro.props
+const fallback = `/en/${path}`
+---
+
+<html lang="en" data-redirect-path={path}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+    <title>{title}</title>
+    <script>
+      import { redirectToLanguage } from '../site/language.ts'
+
+      // the page to reach is given by the page that uses this layout
+      const path = document.documentElement.dataset.redirectPath ?? ''
+
+      await Promise.resolve(redirectToLanguage(navigator, globalThis.location, path))
+    </script>
+  </head>
+  <body>
+    <p><a href={fallback}>English</a> · <a href={`/fr/${path}`}>Français</a></p>
+  </body>
+</html>

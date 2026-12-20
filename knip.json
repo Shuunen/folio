@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["src/bin/*.cli.ts", "src/scripts/*.ts", "src/apps/*/script.ts", "src/tests/*.test.ts"],
+      "entry": ["src/bin/*.cli.ts", "src/scripts/*.ts", "src/apps/*/app.ts", "src/apps/*/script.ts", "src/tests/*.test.ts"],
       "project": ["src/**/*.{ts,tsx}"],
       "ignoreDependencies": [
         "@fontsource-variable/archivo",
