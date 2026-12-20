@@ -33,7 +33,6 @@ Always invoke a skill FIRST for matching requests, never answer directly.
   - `src/scripts/`: the thin browser glue, one `.ts` per behaviour, plugged by `data-*` attributes. Their logic lives in `src/site/` where it is tested, the scripts themselves are out of the coverage and checked in a real browser.
   - `src/site/`: the pure helpers and the data of the pages.
   - `src/styles/site.css`: only the tokens, the dark theme, the keyframes and the few shared utilities, no component styling.
-- `apps/`, `packages/`: the workspace apps (`regex-converter`) and their shared `@shuunen/config` and `@shuunen/ui` packages.
 
 Both CLIs export their pure helpers so they can be unit tested, and only auto-run when invoked directly (an `import.meta.url` guard at the bottom of each file). Keep that guard when editing them.
 
@@ -50,7 +49,7 @@ Version lives in `package.json`. Must follow SEMVER `major.minor.patch` format o
 
 ## Dependencies
 
-pnpm workspace, themes are the workspace packages. Dependency versions live in the `catalog:` block of `pnpm-workspace.yaml`, the single source of truth. Never pin a version inside a `package.json`, add or bump it in the catalog instead.
+pnpm workspace, themes are the workspace packages. folio is not a monorepo of apps: a tool that fits in a page lives in the site. Dependency versions live in the `catalog:` block of `pnpm-workspace.yaml`, the single source of truth. Never pin a version inside a `package.json`, add or bump it in the catalog instead.
 
 ## After any codebase change
 

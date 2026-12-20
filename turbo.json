@@ -43,36 +43,6 @@
       "dependsOn": ["//#lint:install"],
       "outputLogs": "errors-only",
       "outputs": ["coverage/**"]
-    },
-    "lint:types": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
-    },
-    "lint:format": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
-    },
-    "lint:issues": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
-    },
-    "lint:md": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
-    },
-    "test:unit": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only",
-      "outputs": ["coverage/**"]
-    },
-    "build:tsc": {
-      "dependsOn": ["//#lint:install"],
-      "outputLogs": "errors-only"
-    },
-    "build:vite": {
-      "dependsOn": ["build:tsc", "//#lint:install"],
-      "outputLogs": "errors-only",
-      "outputs": ["dist/**"]
     }
   }
 }
