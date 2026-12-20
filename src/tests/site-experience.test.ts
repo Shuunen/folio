@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
-import { buildExperiences, experienceSlug, websiteHost } from '../site/experience.ts'
+import { appAddress, buildExperiences, experienceSlug, websiteHost } from '../site/experience.ts'
 import { languages } from '../site/language.ts'
 
 const today = new Date('2026-12-12')
@@ -81,6 +81,15 @@ describe('experienceSlug', () => {
     ['Amundi WeSave', 'amundi-wesave'],
   ])('turns %s into %s', (caption, expected) => {
     expect(experienceSlug(caption)).toBe(expected)
+  })
+})
+
+describe('appAddress', () => {
+  it.each([
+    ['https://image-compare.romain.cloud', 'image-compare.romain.cloud'],
+    ['/fr/apps/regex-converter/', '/fr/apps/regex-converter/'],
+  ])('shows %s as %s', (app, expected) => {
+    expect(appAddress(app)).toBe(expected)
   })
 })
 

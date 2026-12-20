@@ -268,6 +268,7 @@ describe('ProjectPage', () => {
     expect(html).toContain('href="https://github.com/me/tool"')
     expect(html).toContain(labels.fr.projectLive)
     expect(html).toContain('>tool.app</a>')
+    expect(show(ProjectPage, { item: { ...full, app: '/fr/apps/tool/' }, lang: 'fr' })).toContain('href="/fr/apps/tool/">/fr/apps/tool/</a>')
     expect(html).toContain('data-component="BrowserFrame"')
     expect(html).toContain('src="/projects/tool.avif"')
   })

@@ -104,8 +104,15 @@ describe('buildTimeline details', () => {
     expect(items.filter(item => item.image === undefined || !existsSync(`public${item.image}`))).toStrictEqual([])
   })
 
-  it('keeps the hosted app url of a project that has one', () => {
-    expect(buildTimeline('en', today).find(item => item.id === 'regex-converter')?.app).toBe('https://regex-converter.romain.cloud')
+  it.each([
+    ['en', '/en/apps/regex-converter/'],
+    ['fr', '/fr/apps/regex-converter/'],
+  ] as const)('sends a tool of the site to its page in the language of the visitor in %s', (lang, expected) => {
+    expect(buildTimeline(lang, today).find(item => item.id === 'regex-converter')?.app).toBe(expected)
+  })
+
+  it('keeps the address of an app hosted elsewhere as it is', () => {
+    expect(buildTimeline('en', today).find(item => item.id === 'image-compare')?.app).toBe('https://image-compare.romain.cloud')
   })
 })
 

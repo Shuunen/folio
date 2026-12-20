@@ -42,6 +42,15 @@ export function websiteHost(url: string) {
   return new URL(url).hostname.replace(/^www\./u, '')
 }
 
+/**
+ * Show where an app lives: the host of an app hosted elsewhere, the path of a tool of this site.
+ * @param app - the address of the app, a full address or a path starting with a slash
+ * @returns what a visitor reads
+ */
+export function appAddress(app: string) {
+  return app.startsWith('/') ? app : websiteHost(app)
+}
+
 /** the line of the resume that lists the tools, in English and in French */
 const environmentLine = /^(?:environment|environnement)\s*:\s*/iu
 

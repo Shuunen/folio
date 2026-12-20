@@ -138,7 +138,7 @@ function projectItems(lang: Language): Dated[] {
       shot =>
         ({
           item: {
-            app: project.app,
+            app: project.app?.startsWith('/') ? `/${lang}${project.app}` : project.app,
             caption: project.name,
             detail: project.description[lang],
             id: project.name,

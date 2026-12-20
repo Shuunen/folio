@@ -1,5 +1,5 @@
 import { labels } from '../site/content.ts'
-import { websiteHost } from '../site/experience.ts'
+import { appAddress } from '../site/experience.ts'
 import type { Language } from '../site/language.ts'
 import { timelineBack } from '../site/timeline-back.ts'
 import type { TimelineItem } from '../site/timeline.ts'
@@ -24,7 +24,7 @@ function projectFacts(item: TimelineItem, lang: Language) {
   return [
     { label: text.projectYear, value: item.period },
     { label: text.projectCode, value: link === undefined ? undefined : <a href={link}>GitHub</a> },
-    { label: text.projectLive, value: app === undefined ? undefined : <a href={app}>{websiteHost(app)}</a> },
+    { label: text.projectLive, value: app === undefined ? undefined : <a href={app}>{appAddress(app)}</a> },
   ].filter(fact => fact.value !== undefined)
 }
 
@@ -76,7 +76,7 @@ export function ProjectPage({ item, lang, tags }: ProjectPageProps) {
         </dl>
       </div>
       {item.image !== undefined && (
-        <BrowserFrame address={app === undefined ? (link ?? item.caption) : websiteHost(app)}>
+        <BrowserFrame address={app === undefined ? (link ?? item.caption) : appAddress(app)}>
           <img alt="" className="block max-h-144 w-full object-cover" src={item.image} style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }} />
         </BrowserFrame>
       )}

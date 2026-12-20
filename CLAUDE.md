@@ -33,6 +33,7 @@ Always invoke a skill FIRST for matching requests, never answer directly.
   - `src/scripts/`: the thin browser glue, one `.ts` per behaviour, plugged by `data-*` attributes. Their logic lives in `src/site/` where it is tested, the scripts themselves are out of the coverage and checked in a real browser.
   - `src/site/`: the pure helpers and the data of the pages.
   - `src/styles/site.css`: only the tokens, the dark theme, the keyframes and the few shared utilities, no component styling.
+- `src/apps/<name>/`: a tool that fits in a page of the site, one folder per tool (today `regex-converter`), served at `/<lang>/apps/<name>/` by `src/pages/[lang]/apps/<name>.astro`. The folder holds its components (same rules as `src/components/`), its `converter.ts`-style helpers, its `script.ts` (the browser glue, out of the coverage) and their tests, next to them as `<unit>.test.ts`. Not a workspace app: no `package.json`, no build of its own.
 
 Both CLIs export their pure helpers so they can be unit tested, and only auto-run when invoked directly (an `import.meta.url` guard at the bottom of each file). Keep that guard when editing them.
 
@@ -80,7 +81,7 @@ See [TESTING.md](TESTING.md) for the full guide. In short:
 - **Coverage**: 100% is enforced by the vitest thresholds, tests make vibe coding safe
 - **Framework**: Vitest 4.x, no extra assertion library
 - **Globals**: `describe`, `it`, `expect` are imported from `vitest`, not global
-- **File naming**: `src/tests/<subject>.test.ts` only, never `.spec.ts`
+- **File naming**: `src/tests/<subject>.test.ts` only, never `.spec.ts`, except the tests of a tool of `src/apps/<name>/`, which sit in its folder
 - **Naming**: `it` sentences state the behaviour, not the mechanism
 - **Assertions**: assert what the code _does_, never `expect(x).toBeDefined()`
 - **Table-driven**: use `it.each` rather than copy-pasting a block

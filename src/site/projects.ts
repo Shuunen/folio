@@ -5,7 +5,7 @@ type Shot = { image: string; position?: string; surface?: string }
 
 /** a personal project shown on the page */
 export type Project = {
-  /** the url of the hosted app, when there is one */
+  /** the url of the app, when there is one: a full address for an app hosted elsewhere, or a path starting with a slash for a tool of this site, which gets the language of the page in front */
   app?: string
   description: Record<Language, string>
   name: string
@@ -93,12 +93,12 @@ export const projects: readonly Project[] = [
     title: 'Snippets',
   },
   {
-    app: 'https://regex-converter.romain.cloud',
+    app: '/apps/regex-converter/',
     description: { en: 'Apply successive regex substitutions to a text.', fr: 'Applique des substitutions regex successives à un texte.' },
     name: 'regex-converter',
     shots: [{ image: '/projects/regex-converter.svg' }],
     since: '2015-10',
-    tags: ['React', 'PWA', 'Tailwind'],
+    tags: ['React', 'Tailwind'],
     title: 'Regex Converter',
   },
   {
