@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
 
 const root = path.join(import.meta.dirname, '..')
 const appsFolder = path.join(root, 'apps')

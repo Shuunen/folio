@@ -1,5 +1,4 @@
 import { createElement } from 'react'
-import { describe, expect, it } from 'vitest'
 import { BackLink } from '../components/back-link.tsx'
 import { Button } from '../components/button.tsx'
 import { CardGrid } from '../components/card-grid.tsx'

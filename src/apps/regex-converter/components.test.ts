@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { languages } from '../../site/language.ts'
 import { show } from '../../tests/site-render.ts'
 import { defaultRules, regexLabels } from './converter.ts'

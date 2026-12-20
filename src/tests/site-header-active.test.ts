@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { activeSection } from '../site/header-active.ts'
 
 describe('activeSection', () => {

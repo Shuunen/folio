@@ -77,7 +77,7 @@ export function ProjectPage({ item, lang, tags }: ProjectPageProps) {
       </div>
       {item.image !== undefined && (
         <BrowserFrame address={app === undefined ? (link ?? item.caption) : appAddress(app)}>
-          <img alt="" className="block max-h-144 w-full object-cover" src={item.image} style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }} />
+          <img alt="" height={720} className="block max-h-144 w-full object-cover" src={item.image} width={1280} style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }} />
         </BrowserFrame>
       )}
     </Container>

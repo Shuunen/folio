@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [5.2.0] - 2026-12-19
 
-### Added
+### Added in 5.2.0
 
 - The key figures of the home page are flat tiles with a pictogram, and each tile opens, under the row, a sentence in my own words that tells where its figure comes from, set as a quote with a big opening quote, the names in the accent color and linked to their website, a small popover explaining the names that changed (Jouve is now Luminess, Alyotech was bought by Eurogiciel, now Scalian); the clients figure is the count of the companies that hired me and of the clients served through service companies, and the web projects figure is a hard number summed from the resume
 - A timeline page, `/timeline/`, with the years on a central rail, the employer or the school on the left, its clients or the diploma on the right, and the side projects slotted between the jobs, set apart by a teal year. A floating control shows everything, the jobs only (`?show=work`), the side projects only (`?show=perso`) or the studies and certifications only (`?show=education`) on the same page, the top navigation links open the matching view, the rows fold away and unfold with a transition, and each city lived in is a pill with a photo behind its name, credited at the bottom of the page: it sharpens into an eye under the pointer, a click turns it into a big circle that shrinks a little under the pointer, and another click back into a pill. The page builds itself when it opens, the rows rise one after the other. The pages of a job and of a side project opened from the timeline lead back to it, with its filter, through a real back that keeps the scroll position
@@ -21,7 +21,7 @@ All notable changes to this project are documented in this file.
 - Hide the HumaCode profile from the contact links of the page, the resumes keep it
 - List every side project of the GitHub account as a card with its page, each with a screenshot or an animated demo, instead of a line of links under the list, and let the pictures fill their frame down to the edges
 
-### Changed
+### Changed in 5.2.0
 
 - The side projects of the home page end with a pile like the one of the jobs, "+13 more side projects, from X to Y. See all", and both sections lose the link next to their title, the pile does the job
 - The contact area, the dark block with the buttons and the terminal, moves into the footer, so every page ends with it, and the Contact link of the top bar and of the footer leads to it on the page itself
@@ -41,7 +41,7 @@ All notable changes to this project are documented in this file.
 - Draw the logo strip as one row of grey logos under a title, drifting slowly to the left and pausing on hover and focus, it stops and wraps for the visitors who asked for less motion, and give the top of the hero more room
 - Show the key figures as four flat tiles with a pictogram, the first one filled with the accent, instead of the stacked cards, the third counts the clients I worked with (the companies that hired me and the clients I worked for through a service company) and the last one the web projects as a hard number, summed from what each job of the resume states
 
-### Fixed
+### Fixed in 5.2.0
 
 - Type-check the Astro pages in `lint:types` with `@astrojs/ts-content-mapper`, which needs TypeScript 7.1 (`7.1.1-rc` for now), and declare the Astro client types so the CSS imports type-check without a generated `.astro` folder
 - Keep Space and the keyboard activation working on buttons and links, the terminal only takes the keys typed elsewhere on the page

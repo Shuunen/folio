@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { JourneyCard } from '../components/journey-card.tsx'
 import { JourneyCity } from '../components/journey-city.tsx'
 import { JourneyCredits } from '../components/journey-credits.tsx'

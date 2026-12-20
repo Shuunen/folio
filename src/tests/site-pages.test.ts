@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { EducationSection } from '../components/education-section.tsx'
 import { ExperiencePage } from '../components/experience-page.tsx'
 import { HomePage } from '../components/home-page.tsx'

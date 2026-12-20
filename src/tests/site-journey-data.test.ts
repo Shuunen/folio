@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import type { Resume } from '../site/content.ts'
 import { journeySteps } from '../site/journey-data.ts'
 

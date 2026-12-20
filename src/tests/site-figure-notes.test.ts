@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { fillNote, glueName, noteLinks, splitNote } from '../site/figure-notes.ts'
 
 describe('fillNote', () => {

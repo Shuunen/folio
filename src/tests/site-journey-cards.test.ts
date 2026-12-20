@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { createCards } from '../site/journey-cards.ts'
 import { buildJourney } from '../site/journey.ts'
 import { projects } from '../site/projects.ts'

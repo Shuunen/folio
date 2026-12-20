@@ -25,7 +25,11 @@ export function WorkCard({ item, lang }: { item: TimelineItem; lang: Language })
         </>
       }
       read={text.readExperience}
-      shot={item.image !== undefined && <img alt="" className="block aspect-video w-full rounded-t-3xl border-b border-rule object-cover" loading="lazy" src={item.image} style={{ objectPosition: item.imagePosition ?? 'center top' }} />}
+      shot={
+        item.image !== undefined && (
+          <img alt="" height={720} className="block aspect-video w-full rounded-t-3xl border-b border-rule object-cover" loading="lazy" src={item.image} width={1280} style={{ objectPosition: item.imagePosition ?? 'center top' }} />
+        )
+      }
       title={item.headline ?? item.detail}
     >
       {item.note !== undefined && <p className="text-sm text-ink-soft">{item.note}</p>}

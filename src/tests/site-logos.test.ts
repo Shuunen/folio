@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
 import { languages } from '../site/language.ts'
 import { companyLogos } from '../site/logos.ts'

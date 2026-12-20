@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { isPlainClick, type ClickInfo } from '../site/plain-click.ts'
 
 const plain: ClickInfo = { altKey: false, button: 0, ctrlKey: false, defaultPrevented: false, metaKey: false, shiftKey: false }

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { applyRules, decodeFromUrl, defaultRules, encodeForUrl, readRules, rulesSearch, sampleInput, type Rule } from './converter.ts'
 
 const rule = (pattern: string, replacement: string, enabled = true): Rule => ({ enabled, id: pattern, pattern, replacement })

@@ -1,5 +1,4 @@
 import { existsSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
 import { languages } from '../site/language.ts'
 import { projects } from '../site/projects.ts'

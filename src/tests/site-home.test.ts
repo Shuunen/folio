@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { knockoutLogos, logoHeights, resumes } from '../site/content.ts'
 import { homeProjectCount, homeWorkCount } from '../site/facts.ts'
 import { buildHome } from '../site/home.ts'

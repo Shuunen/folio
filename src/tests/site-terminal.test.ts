@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { terminalReply, terminalTakesKey, type KeyPress } from '../site/terminal.ts'
 
 const data = { inputLabel: 'command', replies: { help: 'try: whoami' }, unknown: 'unknown command: {command}' }

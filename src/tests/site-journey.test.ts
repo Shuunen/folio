@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
 import { buildJourney, cityPhotos, journeyLink, journeySearch, journeyDelays, parseJourneyMode, parseJourneyView, type JourneyRow } from '../site/journey.ts'
 import { languages } from '../site/language.ts'
 

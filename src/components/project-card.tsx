@@ -26,10 +26,12 @@ export function ProjectCard({ item, lang }: { item: TimelineItem; lang: Language
         item.image !== undefined && (
           <div className="relative">
             <img
+              height={720}
               alt=""
               className="block aspect-video w-full rounded-t-3xl border-b border-rule object-cover"
               loading="lazy"
               src={item.image}
+              width={1280}
               style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }}
             />
             <span className="absolute top-3 right-3 rounded-full bg-paper px-3 py-1 font-mono text-xs font-bold text-ink">{item.year}</span>

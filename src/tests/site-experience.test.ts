@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { resumes } from '../site/content.ts'
 import { appAddress, buildExperiences, experienceSlug, websiteHost } from '../site/experience.ts'
 import { languages } from '../site/language.ts'

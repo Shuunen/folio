@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { clothPath, lift, starCount, starPosition } from '../site/flag.ts'
 
 // the highest the cloth gets at a distance along the flag, over a long time

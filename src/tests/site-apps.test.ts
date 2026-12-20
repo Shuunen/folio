@@ -1,6 +1,5 @@
 import { readdirSync, existsSync } from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
 import { appNames, apps } from '../site/apps.ts'
 import { languages } from '../site/language.ts'
 import { show } from './site-render.ts'

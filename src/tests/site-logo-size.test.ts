@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { applyLogoHeights, evenLogoHeight, logoKey, logoSize, markKnockoutLogos, parseViewBoxSize, wantedLogoHeight } from '../site/logo-size.ts'
 
 describe('parseViewBoxSize', () => {

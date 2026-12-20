@@ -24,9 +24,11 @@ export function ExperiencePage({ experience, lang }: ExperienceProps) {
       <ExperienceTop experience={experience} lang={lang} />
       {experience.image !== undefined && (
         <img
+          height={720}
           alt={text.shotAlt.replace('{company}', experience.caption)}
           className="mb-12 block max-h-128 w-full rounded-3xl border border-rule object-cover"
           src={experience.image}
+          width={1280}
           style={{ objectPosition: experience.imagePosition ?? 'center top' }}
         />
       )}

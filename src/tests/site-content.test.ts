@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { cvFiles, formatDate, labels, legalEntity, resumes } from '../site/content.ts'
 import { languages, locales, pickLanguage, redirectToLanguage } from '../site/language.ts'
 

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { easeTowards, portraitTarget, portraitTransform } from '../site/portrait.ts'
 
 const box = { height: 200, left: 100, top: 50, width: 400 }

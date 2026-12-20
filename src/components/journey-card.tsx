@@ -12,10 +12,12 @@ function cardParts(card: JourneyCardData) {
     <>
       {image !== undefined && (
         <img
+          height={720}
           alt=""
           className="block aspect-video w-full border-b border-rule object-cover md:col-span-2 md:h-full md:border-r md:border-b-0"
           loading="lazy"
           src={image.src}
+          width={1280}
           style={{ background: image.surface ?? 'var(--paper-deep)', objectPosition: image.position ?? 'center top' }}
         />
       )}

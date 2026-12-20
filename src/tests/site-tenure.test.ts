@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { monthsBetween, roundTenure } from '../site/tenure.ts'
 
 describe('monthsBetween', () => {

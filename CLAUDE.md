@@ -80,7 +80,7 @@ See [TESTING.md](TESTING.md) for the full guide. In short:
 
 - **Coverage**: 100% is enforced by the vitest thresholds, tests make vibe coding safe
 - **Framework**: Vitest 4.x, no extra assertion library
-- **Globals**: `describe`, `it`, `expect` are imported from `vitest`, not global
+- **Globals**: `describe`, `it`, `expect` are vitest globals, never imported from `vitest` (repo-check enforces it)
 - **File naming**: `src/tests/<subject>.test.ts` only, never `.spec.ts`, except the tests of a tool of `src/apps/<name>/`, which sit in its folder
 - **Naming**: `it` sentences state the behaviour, not the mechanism
 - **Assertions**: assert what the code _does_, never `expect(x).toBeDefined()`

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { countDuration, countProgress, countText } from '../site/count-up.ts'
 
 describe('countProgress', () => {
