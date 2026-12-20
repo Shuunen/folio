@@ -18,7 +18,7 @@ export function JourneyDetail({ card, tone, year }: JourneyDetailProps) {
   return (
     <div data-component="JourneyDetail" className="journey-detail relative py-7">
       <span aria-hidden="true" className={`journey-dot absolute top-9.5 size-3.5 -translate-x-1/2 rounded-full ring-4 ring-paper ${tones[tone].split(' ')[0]}`} />
-      <p className={`heading mb-3 text-2xl font-bold ${tones[tone].split(' ')[1]}`}>{year}</p>
+      <p className={`mb-3 heading text-2xl font-bold ${tones[tone].split(' ')[1]}`}>{year}</p>
       <JourneyCard card={card} />
     </div>
   )

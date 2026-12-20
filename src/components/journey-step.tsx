@@ -15,21 +15,21 @@ type JourneyStepProps = { delays: RowDelays; row: Extract<JourneyRow, { kind: 's
 export function JourneyStep({ delays, row }: JourneyStepProps) {
   const { employer, label, name, text, url, year } = row
   return (
-    <li data-component="JourneyStep" data-folds={row.study ? 'perso work' : 'education perso'} data-kind={row.study ? 'study' : 'step'} style={delays} className={`journey-row animate-rise journey-delay ${row.study ? 'link-study' : ''}`}>
+    <li data-component="JourneyStep" data-folds={row.study ? 'perso work' : 'education perso'} data-kind={row.study ? 'study' : 'step'} style={delays} className={`journey-row journey-delay animate-rise ${row.study ? 'link-study' : ''}`}>
       <div>
-        <div className="journey-compact relative py-7 md:flex md:items-baseline max-md:flex max-md:flex-col max-md:pl-8">
-          <div className="md:flex-1 md:text-right max-md:order-2">
+        <div className="journey-compact relative py-7 max-md:flex max-md:flex-col max-md:pl-8 md:flex md:items-baseline">
+          <div className="max-md:order-2 md:flex-1 md:text-right">
             {employer !== undefined && (
               <>
-                <p className="heading font-bold text-3xl">
+                <p className="heading text-3xl font-bold">
                   <JourneyLink url={employer.url}>{employer.name}</JourneyLink>
                 </p>
                 <p className="mt-1 text-ink-soft">{employer.meta}</p>
               </>
             )}
           </div>
-          <p className={`heading font-bold bg-paper py-1 text-2xl ${row.study ? 'text-study' : 'text-accent'} md:w-32 md:shrink-0 md:text-center max-md:order-1`}>{year}</p>
-          <div className="relative md:flex-1 max-md:order-3 max-md:mt-8">
+          <p className={`bg-paper py-1 heading text-2xl font-bold ${row.study ? 'text-study' : 'text-accent'} max-md:order-1 md:w-32 md:shrink-0 md:text-center`}>{year}</p>
+          <div className="relative max-md:order-3 max-md:mt-8 md:flex-1">
             <p className={`absolute -top-5.5 text-xs font-bold tracking-widest uppercase ${row.study ? 'text-study' : 'text-ink-soft'}`}>{label}</p>
             {name === undefined ? (
               <p className="font-semibold">
@@ -37,7 +37,7 @@ export function JourneyStep({ delays, row }: JourneyStepProps) {
               </p>
             ) : (
               <>
-                <p className="heading font-bold text-xl">
+                <p className="heading text-xl font-bold">
                   <JourneyLink url={url}>{name}</JourneyLink>
                 </p>
                 <p className="mt-0.5 text-ink-soft">{text}</p>

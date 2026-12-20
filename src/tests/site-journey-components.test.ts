@@ -17,7 +17,8 @@ const names = { all: 'All', education: 'Studies', perso: 'Personal', work: 'Work
 describe('JourneyCity', () => {
   it('shows the name of the city over its photo', () => {
     const html = show(JourneyCity, { city: 'Nantes', delays: {}, has: { education: true, perso: true, work: true } })
-    expect(html).toContain('animate-rise journey-delay')
+    expect(html).toContain('animate-rise')
+    expect(html).toContain('journey-delay')
     expect(html).toContain('Nantes')
     expect(html).toContain('src="/cities/nantes.webp"')
     expect(html).toContain('alt=""')
@@ -91,7 +92,8 @@ describe('JourneyStep', () => {
     const html = show(JourneyStep, { delays: { '--delay-all': '360ms', '--delay-work': '120ms' }, row: base })
     expect(html).toContain('--delay-all:360ms')
     expect(html).toContain('--delay-work:120ms')
-    expect(html).toContain('animate-rise journey-delay')
+    expect(html).toContain('animate-rise')
+    expect(html).toContain('journey-delay')
   })
 
   it('links the sentence of a diploma to its page when it has one', () => {

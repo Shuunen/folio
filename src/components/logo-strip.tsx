@@ -20,8 +20,8 @@ export function LogoStrip({ label, logos }: LogoStripProps) {
         </filter>
       </svg>
       <Container className="py-8">
-        <p className="text-center text-sm font-bold tracking-widest text-ink-soft uppercase sr-only">{label}</p>
-        <div className="mask-x-from-90% mask-x-to-100% overflow-hidden motion-reduce:mask-none">
+        <p className="sr-only text-center text-sm font-bold tracking-widest text-ink-soft uppercase">{label}</p>
+        <div className="overflow-hidden mask-x-from-90% mask-x-to-100% motion-reduce:mask-none">
           <div className="flex w-max animate-marquee marquee-pause motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
             <LogoRow logos={logos} />
             <LogoRow copy logos={logos} />

@@ -64,7 +64,7 @@ export function FigureTile({ figure, index }: { figure: Figure; index: number })
       >
         <path d="M12 5v14M5 12l7 7 7-7" />
       </svg>
-      <strong className="heading block text-4xl leading-none font-black md:text-5xl" data-count={figure.value} data-suffix={figure.suffix}>
+      <strong className="block heading text-4xl leading-none font-black md:text-5xl" data-count={figure.value} data-suffix={figure.suffix}>
         {figure.value}
         {figure.suffix}
       </strong>

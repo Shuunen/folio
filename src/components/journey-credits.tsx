@@ -14,7 +14,7 @@ const cities = Object.keys(cityPhotos) as CityName[]
 export function JourneyCredits({ note, title }: JourneyCreditsProps) {
   return (
     <section data-component="JourneyCredits" className="mt-12 border-t border-rule pt-6 text-sm text-ink-soft">
-      <h2 className="heading font-bold text-base text-ink">{title}</h2>
+      <h2 className="heading text-base font-bold text-ink">{title}</h2>
       <p className="mt-1">{note}</p>
       <ul className="mt-3 grid gap-1">
         {cities.map(city => {

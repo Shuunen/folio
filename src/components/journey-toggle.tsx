@@ -22,7 +22,7 @@ export function JourneyToggle({ current, detail, label, names }: JourneyTogglePr
           <div className="relative grid grid-cols-4">
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 w-1/4 rounded-full bg-ink transition-all duration-300 ease-out mode-education:left-3/4 mode-education:bg-study/15 mode-perso:left-1/2 mode-perso:bg-project/15 mode-work:left-1/4 mode-work:bg-accent/15"
+              className="absolute inset-y-0 left-0 w-1/4 rounded-full bg-ink transition-all duration-300 ease-out mode-work:left-1/4 mode-work:bg-accent/15 mode-perso:left-1/2 mode-perso:bg-project/15 mode-education:left-3/4 mode-education:bg-study/15"
             />
             {journeyModes.map(mode => (
               <button

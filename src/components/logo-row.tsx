@@ -23,7 +23,7 @@ export function LogoRow({ copy = false, logos }: LogoRowProps) {
           <a className="group flex h-10 items-center overflow-hidden" href={logo.href} rel="noopener" tabIndex={copy ? -1 : undefined}>
             <img
               alt={copy ? '' : logo.name}
-              className="block h-auto w-auto object-contain opacity-55 brightness-0 transition-opacity duration-200 hover:opacity-100 group-focus-visible:opacity-100"
+              className="block h-auto w-auto object-contain opacity-55 brightness-0 transition-opacity duration-200 group-focus-visible:opacity-100 hover:opacity-100"
               loading="lazy"
               src={logo.src}
               style={{ ...(logo.knockout === true && { clipPath: 'inset(1px)', filter: 'url(#logo-knockout)' }), height: wantedLogoHeight(logo) }}

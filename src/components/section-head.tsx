@@ -15,7 +15,7 @@ export function SectionHead({ href, level: Level = 'h2', link, note, title }: Se
     <div data-component="SectionHead" className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-ink pb-6">
       <Level className="text-3xl leading-none md:text-4xl">{title}</Level>
       {href !== undefined && (
-        <a className="link-line inline-flex min-h-11 items-center text-sm font-medium" href={href}>
+        <a className="inline-flex min-h-11 items-center text-sm font-medium link-line" href={href}>
           {link} →
         </a>
       )}

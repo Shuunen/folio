@@ -8,7 +8,7 @@ import { starCount } from '../site/flag.ts'
  */
 export function EuFlag({ label }: { label: string }) {
   return (
-    <svg data-component="EuFlag" aria-label={label} className="relative top-2 md:top-0 inline-block h-12 w-auto flag-fit xs:h-11 md:h-18 align-baseline" data-flag role="img" viewBox="-8 -8 44 41">
+    <svg data-component="EuFlag" aria-label={label} className="relative top-2 flag-fit inline-block h-12 w-auto align-baseline xs:h-11 md:top-0 md:h-18" data-flag role="img" viewBox="-8 -8 44 41">
       <g className="animate-sprout motion-reduce:animate-none">
         <g transform="rotate(-9 2.3 32)">
           <path d="M3 2.5h24v16H3z" data-cloth fill="#039" />

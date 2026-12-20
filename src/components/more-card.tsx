@@ -12,7 +12,7 @@ type MoreCardProps = { count: number; href: string; link: string; range: string 
 export function MoreCard({ count, href, link, range }: MoreCardProps) {
   return (
     <a className="group mt-12 mr-3.5 mb-3.5 block text-inherit no-underline" data-component="MoreCard" href={href}>
-      <div className="stack flex items-center gap-6 bg-paper p-6">
+      <div className="flex stack items-center gap-6 bg-paper p-6">
         <strong className="heading text-5xl leading-none font-black text-accent">+{count}</strong>
         <span className="flex-1 text-lg">
           {range} <i className="font-bold whitespace-nowrap not-italic">{link} →</i>

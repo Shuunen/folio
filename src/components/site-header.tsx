@@ -27,7 +27,7 @@ export function SiteHeader({ labels: text, lang, name, path }: SiteHeaderProps) 
   return (
     <header data-component="SiteHeader" className="sticky top-0 z-10 border-b border-rule bg-paper/88 backdrop-blur-md">
       <div className="mx-auto flex h-17 max-w-site items-center justify-between gap-4 px-8 max-md:px-4">
-        <a className="heading inline-flex min-h-11 items-center gap-1 text-lg font-bold whitespace-nowrap no-underline" href={`${home}#top`}>
+        <a className="inline-flex min-h-11 items-center gap-1 heading text-lg font-bold whitespace-nowrap no-underline" href={`${home}#top`}>
           {firstName}{' '}
           <span className="text-accent">
             {familyMain}

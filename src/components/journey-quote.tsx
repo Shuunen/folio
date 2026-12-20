@@ -15,7 +15,7 @@ export function JourneyQuote({ current, quotes }: { current: JourneyMode; quotes
   return (
     <div data-component="JourneyQuote" data-journey-quote data-mode={current} className="mt-10 max-md:mt-28">
       {modes.map(mode => (
-        <p className={`heading relative hidden w-full pl-9 text-xl leading-snug font-bold md:pl-20 md:text-2xl ${shown[mode]}`} key={mode}>
+        <p className={`relative hidden w-full pl-9 heading text-xl leading-snug font-bold md:pl-20 md:text-2xl ${shown[mode]}`} key={mode}>
           <span aria-hidden="true" className="absolute -top-2 left-0 text-6xl leading-none text-accent md:-top-5 md:text-9xl">
             “
           </span>

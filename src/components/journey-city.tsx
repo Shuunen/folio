@@ -22,14 +22,14 @@ export function JourneyCity({ delays, city, has }: JourneyCityProps) {
           <button
             aria-pressed="false"
             style={delays}
-            className="animate-rise journey-delay group relative block h-24 w-72 cursor-pointer transition-all duration-500 ease-out aria-pressed:h-72 md:w-90 md:aria-pressed:h-90"
+            className="journey-delay group relative block h-24 w-72 animate-rise cursor-pointer transition-all duration-500 ease-out aria-pressed:h-72 md:w-90 md:aria-pressed:h-90"
             data-journey-city
             type="button"
           >
             <span className="journey-shape absolute inset-0 overflow-hidden bg-night transition-all duration-500 ease-out group-hover:-inset-y-3 group-aria-pressed:group-hover:inset-y-0">
               <img alt="" className="absolute inset-0 size-full object-cover" height="733" loading="lazy" src={photo.image} width="1100" />
               <span className="absolute inset-0 bg-night/55" />
-              <span className="journey-city-name heading absolute inset-0 flex items-center justify-center text-2xl font-bold text-white">{city}</span>
+              <span className="journey-city-name absolute inset-0 flex items-center justify-center heading text-2xl font-bold text-white">{city}</span>
             </span>
           </button>
         </div>

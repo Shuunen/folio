@@ -16,7 +16,7 @@ export function FigureNote({ hints, index, links, note }: { hints: Readonly<Reco
       data-component="FigureNote"
       aria-hidden={index === 0 ? undefined : 'true'}
       inert={index !== 0}
-      className="heading relative w-full pl-9 text-quote leading-snug font-bold lg:text-quote-row transition duration-500 aria-hidden:pointer-events-none aria-hidden:absolute aria-hidden:top-0 aria-hidden:left-0 aria-hidden:translate-y-3 aria-hidden:opacity-0 md:pl-20"
+      className="relative w-full pl-9 heading text-quote leading-snug font-bold transition duration-500 aria-hidden:pointer-events-none aria-hidden:absolute aria-hidden:top-0 aria-hidden:left-0 aria-hidden:translate-y-3 aria-hidden:opacity-0 md:pl-20 lg:text-quote-row"
       data-figure-note={index}
     >
       <span aria-hidden="true" className="absolute -top-1 left-0 text-6xl leading-none text-accent md:-top-2.5 md:text-9xl">

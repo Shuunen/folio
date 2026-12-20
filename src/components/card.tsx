@@ -16,7 +16,7 @@ type CardProps = { children?: ReactNode; component?: string; href: string; meta:
  */
 export function Card({ children, component = 'Card', href, meta, read, shot, title }: CardProps) {
   return (
-    <a className="stack flex flex-col bg-card no-underline" data-component={component} href={href}>
+    <a className="flex stack flex-col bg-card no-underline" data-component={component} href={href}>
       {shot}
       <div className="flex flex-1 flex-col gap-3 p-6">
         <p className="flex items-center justify-between font-mono text-sm font-semibold text-ink-soft uppercase">{meta}</p>

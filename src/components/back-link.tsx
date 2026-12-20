@@ -12,7 +12,7 @@ import type { TimelineBack } from '../site/timeline-back.ts'
 export function BackLink({ children, href, timeline }: { children: ReactNode; href: string; timeline?: TimelineBack }) {
   return (
     <p data-component="BackLink" className="mb-4">
-      <a className="link-line inline-block py-2 text-sm font-medium" data-back-timeline={timeline === undefined ? undefined : JSON.stringify(timeline)} href={href}>
+      <a className="inline-block py-2 text-sm font-medium link-line" data-back-timeline={timeline === undefined ? undefined : JSON.stringify(timeline)} href={href}>
         {children}
       </a>
     </p>
