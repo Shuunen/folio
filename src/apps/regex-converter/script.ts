@@ -26,9 +26,12 @@ if (root && input && output && list && template) {
     replacement.value = rule.replacement
     list.append(row)
   }
+  const convert = () => {
+    output.value = applyRules(input.value, readRows())
+  }
   const update = () => {
     const rules = readRows()
-    output.value = applyRules(input.value, rules)
+    convert()
     try {
       globalThis.history.replaceState(undefined, '', `${globalThis.location.pathname}${rulesSearch(globalThis.location.search, rules)}`)
     } catch (error) {
@@ -45,5 +48,6 @@ if (root && input && output && list && template) {
     else addRow({ enabled: false, id: crypto.randomUUID(), pattern: '', replacement: '' })
     update()
   })
-  update()
+  // the link is only rewritten once the visitor changes something, opening the page leaves it as it was
+  convert()
 }

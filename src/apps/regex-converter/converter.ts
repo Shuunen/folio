@@ -64,11 +64,14 @@ export const regexLabels: Record<
   },
 }
 
+/** a pattern longer than this is skipped, a link can carry any rule and a huge pattern would freeze the page */
+export const maxPatternLength = 200
+
 const hexRadix = 16
 const hexLength = 2
 
 /**
- * Apply the enabled rules one after the other, a rule with an invalid pattern is skipped.
+ * Apply the enabled rules one after the other, a rule with an empty, too long or invalid pattern is skipped.
  * @param text - the text to convert
  * @param rules - the rules, applied in order
  * @returns the converted text
@@ -76,7 +79,7 @@ const hexLength = 2
 export function applyRules(text: string, rules: readonly Rule[]) {
   let result = text
   for (const rule of rules) {
-    if (!rule.enabled) continue
+    if (!rule.enabled || rule.pattern === '' || rule.pattern.length > maxPatternLength) continue
     try {
       result = result.replaceAll(new RegExp(rule.pattern, 'gu'), rule.replacement)
     } catch {

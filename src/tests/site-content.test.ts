@@ -29,6 +29,12 @@ describe('redirectToLanguage', () => {
     redirectToLanguage({ language: 'fr' }, { replace, search: '?rules=abc' }, 'apps/tool/')
     expect(replace).toHaveBeenCalledWith('/fr/apps/tool/?rules=abc')
   })
+
+  it('keeps the hash of the link', () => {
+    const replace = vi.fn<(url: string) => void>()
+    redirectToLanguage({ language: 'fr' }, { hash: '#rules', replace, search: '?a=1' }, 'apps/tool/')
+    expect(replace).toHaveBeenCalledWith('/fr/apps/tool/?a=1#rules')
+  })
 })
 
 describe('formatDate', () => {

@@ -1,4 +1,4 @@
-import { applyRules, decodeFromUrl, defaultRules, encodeForUrl, readRules, rulesSearch, sampleInput, type Rule } from './converter.ts'
+import { applyRules, maxPatternLength, decodeFromUrl, defaultRules, encodeForUrl, readRules, rulesSearch, sampleInput, type Rule } from './converter.ts'
 
 const rule = (pattern: string, replacement: string, enabled = true): Rule => ({ enabled, id: pattern, pattern, replacement })
 
@@ -13,6 +13,15 @@ describe('applyRules', () => {
 
   it('skips a rule whose pattern is not a valid regex yet', () => {
     expect(applyRules('abc', [rule('(', 'x'), rule('b', 'y')])).toBe('ayc')
+  })
+
+  it('skips a rule with an empty pattern, it would match between every character', () => {
+    expect(applyRules('abc', [rule('', 'x')])).toBe('abc')
+  })
+
+  it('skips a rule whose pattern is too long', () => {
+    const tooLong = 'a'.repeat(maxPatternLength + 1)
+    expect(applyRules('abc', [rule(tooLong, 'x')])).toBe('abc')
   })
 
   it('converts the sample with the default rules the way the page promises', () => {

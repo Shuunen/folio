@@ -27,8 +27,9 @@ export function pickLanguage(browserLanguages: readonly string[]): Language {
  * @param location - where to send the visitor
  * @param location.replace - replaces the current page without leaving a history entry
  * @param location.search - the query string of the current page, kept so a shared link still works
+ * @param location.hash - the hash of the current page, kept so an anchor still works
  * @param path - the page to reach in that language, none for the home page, like `apps/regex-converter/`
  */
-export function redirectToLanguage(navigatorLike: { language: string; languages?: readonly string[] }, location: { replace: (url: string) => void; search?: string }, path = '') {
-  location.replace(`/${pickLanguage(navigatorLike.languages ?? [navigatorLike.language])}/${path}${location.search ?? ''}`)
+export function redirectToLanguage(navigatorLike: { language: string; languages?: readonly string[] }, location: { replace: (url: string) => void; hash?: string; search?: string }, path = '') {
+  location.replace(`/${pickLanguage(navigatorLike.languages ?? [navigatorLike.language])}/${path}${location.search ?? ''}${location.hash ?? ''}`)
 }
