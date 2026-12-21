@@ -3,12 +3,10 @@ import { ExperiencePage } from '../components/experience-page.tsx'
 import { HomePage } from '../components/home-page.tsx'
 import { ProjectCard } from '../components/project-card.tsx'
 import { ProjectPage } from '../components/project-page.tsx'
-import { ProjectsPage } from '../components/projects-page.tsx'
 import { SiteFooter } from '../components/site-footer.tsx'
 import { SiteHeader } from '../components/site-header.tsx'
 import { SkillsSection } from '../components/skills-section.tsx'
 import { WorkCard } from '../components/work-card.tsx'
-import { WorkPage } from '../components/work-page.tsx'
 import { labels, resumes } from '../site/content.ts'
 import { buildExperiences, type Experience } from '../site/experience.ts'
 import { languages } from '../site/language.ts'
@@ -80,13 +78,13 @@ describe('ProjectCard', () => {
 })
 
 describe('SiteHeader', () => {
-  const props = { labels: labels.en, lang: 'en' as const, path: 'work/' }
+  const props = { labels: labels.en, lang: 'en' as const, path: 'experiences/acme/' }
 
   it('cuts a compound family name so a small screen can drop its end', () => {
     const html = show(SiteHeader, { ...props, name: 'Romain Racamier-Lafon' })
     expect(html).toContain('Racamier')
     expect(html).toContain('max-xs:hidden')
-    expect(html).toContain('href="/fr/work/"')
+    expect(html).toContain('href="/fr/experiences/acme/"')
   })
 
   it('sends the experiences, the projects and the studies to their own view of the timeline', () => {
@@ -97,24 +95,25 @@ describe('SiteHeader', () => {
     expect(html).not.toContain('#education')
   })
 
-  it('underlines the link of the section of the page and only that one', () => {
-    const work = show(SiteHeader, { ...props, name: 'Jane Doe' })
-    expect(work.match(/aria-current="page"/gu)).toHaveLength(1)
-    expect(work).toMatch(/aria-current="page" class="nav-link[^"]*" data-nav-mode="work" href="\/en\/timeline\/\?show=work"/u)
-    const projects = show(SiteHeader, { ...props, name: 'Jane Doe', path: 'perso/jozzo/' })
-    expect(projects).toMatch(/aria-current="page" class="nav-link[^"]*" data-nav-mode="perso" href="\/en\/timeline\/\?show=perso"/u)
-    expect(show(SiteHeader, { ...props, name: 'Jane Doe', path: '' })).not.toContain('aria-current="page"')
+  it('writes work experience in full from a wide screen up and shortens it where the bar is tight', () => {
+    const html = show(SiteHeader, { ...props, name: 'Jane Doe' })
+    expect(html).toContain('<span class="lg:hidden">Work</span>')
+    expect(html).toContain('<span class="hidden lg:inline">Work experience</span>')
+  })
+
+  it('underlines no link by itself, the timeline does it from the filter', () => {
+    for (const path of ['', 'experiences/acme/', 'perso/jozzo/']) expect(show(SiteHeader, { ...props, name: 'Jane Doe', path })).not.toContain('aria-current="page"')
   })
 
   it('shows the languages as text, the current one in bold and the other one as a link to the same page', () => {
     const html = show(SiteHeader, { ...props, name: 'Jane Doe' })
     expect(html).toContain('<b aria-current="true" class="text-ink">EN</b>')
-    expect(html).toMatch(/<a aria-label="Français"[^>]*href="\/fr\/work\/" hrefLang="fr">FR<\/a>/u)
+    expect(html).toMatch(/<a aria-label="Français"[^>]*href="\/fr\/experiences\/acme\/" hrefLang="fr">FR<\/a>/u)
     expect(show(SiteHeader, { ...props, labels: labels.fr, lang: 'fr', name: 'Jane Doe' })).toContain('<b aria-current="true" class="text-ink">FR</b>')
   })
 
   it('sends the contact link to the contact area of the page itself, every page has one', () => {
-    for (const path of ['', 'work/']) expect(show(SiteHeader, { ...props, name: 'Jane Doe', path })).toContain('href="#contact"')
+    for (const path of ['', 'experiences/acme/']) expect(show(SiteHeader, { ...props, name: 'Jane Doe', path })).toContain('href="#contact"')
   })
 
   it('keeps a simple name whole', () => {
@@ -182,10 +181,16 @@ describe.each(languages)('the pages in %s', lang => {
     for (const name of ['HomePage', 'Hero', 'LogoStrip', 'Figures', 'WorkSection', 'WorkCard', 'ProjectsSection', 'ProjectCard', 'MoreCard', 'SkillsSection', 'EducationSection']) expect(html).toContain(`data-component="${name}"`)
   })
 
-  it('shows the full list of jobs and the full list of projects', () => {
-    expect(show(WorkPage, { lang, today })).toContain(`href="/${lang}/#work"`)
-    const projects = show(ProjectsPage, { lang, today })
-    expect(projects).toContain(`href="/${lang}/#projects"`)
+  it('leads the more cards of the home page to the timeline, filtered on what they hold', () => {
+    const html = show(HomePage, { lang, today })
+    expect(html).toContain(`href="/${lang}/timeline/?show=work"`)
+    expect(html).toContain(`href="/${lang}/timeline/?show=perso"`)
+    expect(html).not.toContain(`href="/${lang}/work/"`)
+    expect(html).not.toContain(`href="/${lang}/perso/"`)
+  })
+
+  it('keeps h3 for the cards of the home page', () => {
+    expect(show(HomePage, { lang, today })).toContain('<h3 class="text-2xl')
   })
 
   it('shows the page of every job', () => {

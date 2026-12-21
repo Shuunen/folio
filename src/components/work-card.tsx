@@ -10,12 +10,14 @@ import { Card } from './card.tsx'
  * @param props - the job and the language of the page
  * @param props.item - the job
  * @param props.lang - the language of the page
+ * @param props.level - the level of the title of the card
  * @returns the card
  */
-export function WorkCard({ item, lang }: { item: TimelineItem; lang: Language }) {
+export function WorkCard({ item, lang, level }: { item: TimelineItem; lang: Language; level?: 'h2' | 'h3' }) {
   const text = labels[lang]
   return (
     <Card
+      level={level}
       component="WorkCard"
       href={`/${lang}/experiences/${experienceSlug(item.caption)}/`}
       meta={

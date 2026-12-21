@@ -18,11 +18,11 @@ export function JourneyCity({ delays, city, has }: JourneyCityProps) {
   return (
     <li data-component="JourneyCity" data-folds={folds} data-kind="city" className="journey-row">
       <div>
-        <div className="journey-city-band relative flex bg-paper py-9">
+        <div className="journey-city-band relative flex bg-paper py-9 max-md:pb-0">
           <button
             aria-pressed="false"
             style={delays}
-            className="journey-delay group relative block h-24 w-72 animate-rise cursor-pointer transition-all duration-500 ease-out aria-pressed:h-72 md:w-90 md:aria-pressed:h-90"
+            className="journey-delay group relative block h-20 w-full animate-rise cursor-pointer transition-all duration-500 ease-out aria-pressed:h-72 aria-pressed:w-72 md:h-24 md:w-90 md:aria-pressed:h-90 md:aria-pressed:w-90"
             data-journey-city
             type="button"
           >

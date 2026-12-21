@@ -12,12 +12,14 @@ const tagsShown = 2
  * @param props - the project and the language of the page
  * @param props.item - the project
  * @param props.lang - the language of the page
+ * @param props.level - the level of the title of the card
  * @returns the card
  */
-export function ProjectCard({ item, lang }: { item: TimelineItem; lang: Language }) {
+export function ProjectCard({ item, lang, level }: { item: TimelineItem; lang: Language; level?: 'h2' | 'h3' }) {
   const text = labels[lang]
   return (
     <Card
+      level={level}
       component="ProjectCard"
       href={`/${lang}/perso/${item.id}/`}
       meta={<span>{text.tagProject}</span>}

@@ -1,8 +1,26 @@
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach } from 'vitest'
-import { buildCard, buildIndex, escapeHtml, findBrowser, isLocalImage, langOrder, localAssets, parseArgs, pdfToText, publishResume, readResume, renderWith, selectThemes, toPublishedHtml, type Theme } from '../bin/json-resume-render.cli.ts'
+import {
+  buildCard,
+  buildIndex,
+  escapeHtml,
+  findBrowser,
+  isLocalImage,
+  isSameHtml,
+  keptPdf,
+  langOrder,
+  localAssets,
+  parseArgs,
+  pdfToText,
+  publishResume,
+  readResume,
+  renderWith,
+  selectThemes,
+  toPublishedHtml,
+  type Theme,
+} from '../bin/json-resume-render.cli.ts'
 
 describe(parseArgs, () => {
   it('reads the logos folder from -i and --icons, public/cv/icons by default', () => {
@@ -459,5 +477,51 @@ describe(publishResume, () => {
     expect.hasAssertions()
     const directory = await mkdtemp(path.join(tmpdir(), 'folio-publish-'))
     await expect(publishResume({ html: '', lang, pdf: path.join(directory, 'missing.pdf'), publish: directory, slug: 'Ada - CV (2026)', theme })).resolves.toBe(false)
+  })
+})
+
+describe(isSameHtml, () => {
+  it.each([
+    ['the same page', ['<p>a</p>', '<p>a</p>'], true],
+    ['spaces and self-closing slashes added by the formatter', ['<meta charset="utf-8"><p>a  b</p>', '<meta charset="utf-8" />\n<p>a b</p>'], true],
+    ['another text', ['<p>a</p>', '<p>b</p>'], false],
+  ])('tells %s', (_name, [one = '', other = ''], expected) => {
+    expect(isSameHtml(one, other)).toBe(expected)
+  })
+})
+
+describe(keptPdf, () => {
+  const slug = 'Ada - CV (2026)'
+  const publishedIn = async (html: string | undefined, withPdf = true) => {
+    const publish = await mkdtemp(path.join(tmpdir(), 'folio-kept-'))
+    await mkdir(path.join(publish, 'fr/cv'), { recursive: true })
+    if (html !== undefined) await writeFile(path.join(publish, 'fr/cv/index.html'), html, 'utf8')
+    if (withPdf) await writeFile(path.join(publish, `fr/cv/${slug}.pdf`), 'pdf', 'utf8')
+    return publish
+  }
+
+  it('keeps the published pdf when the html to publish is the published one', async () => {
+    expect.hasAssertions()
+    const publish = await publishedIn('<img src="/cv/icons/a.svg" />')
+    await expect(keptPdf({ html: '<img src="icons/a.svg">', lang: 'fr', publish, slug, theme: 'blue-buzz' })).resolves.toBe(path.join(publish, `fr/cv/${slug}.pdf`))
+  })
+
+  it.each([
+    ['the html changed', { html: '<p>old</p>', withPdf: true }],
+    ['nothing is published yet', { html: undefined, withPdf: true }],
+    ['the pdf is missing', { html: '<p>new</p>', withPdf: false }],
+  ])('prints again when %s', async (_name, published) => {
+    expect.hasAssertions()
+    const publish = await publishedIn(published.html, published.withPdf)
+    await expect(keptPdf({ html: '<p>new</p>', lang: 'fr', publish, slug, theme: 'blue-buzz' })).resolves.toBeUndefined()
+  })
+
+  it.each([
+    ['another theme', 'fr', 'berlin-grid'],
+    ['a language the site does not have', 'xx', 'blue-buzz'],
+  ])('keeps nothing for %s', async (_name, lang, theme) => {
+    expect.hasAssertions()
+    const publish = await publishedIn('<p>new</p>')
+    await expect(keptPdf({ html: '<p>new</p>', lang, publish, slug, theme })).resolves.toBeUndefined()
   })
 })

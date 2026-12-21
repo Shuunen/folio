@@ -28,6 +28,8 @@ export type JourneyLine = JourneyData | JourneyData[]
 /** a line of the timeline once read from the resume, still without the language of its links */
 export type JourneyStep = {
   employer?: { meta: string; name: string; url?: string }
+  /** who the person worked for, known for every line, the employer above only shows on the first line of a run */
+  employerName: string
   id: string
   label: 'certificate' | 'client' | 'degree' | 'project'
   name?: string
@@ -50,6 +52,7 @@ function stepOf(row: JourneyData, id: string, base: Base): JourneyStep {
   const { meta } = row
   return {
     employer: meta === undefined ? undefined : { meta, name: row.employer?.name ?? base.employer.name, url: row.employer?.url ?? base.employer.url },
+    employerName: row.employer?.name ?? base.employer.name,
     id,
     label: row.label ?? base.label,
     name: row.name ?? base.name,

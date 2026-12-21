@@ -5,7 +5,7 @@ const shown = { all: 'mode-all:block', education: 'mode-education:block', perso:
 const modes = ['all', 'work', 'perso', 'education'] as const satisfies readonly JourneyMode[]
 
 /**
- * Show a sentence under the title of the timeline like the ones of the key figures of the home page: a big opening quote and a closing one around it, the accent words in the accent color. There is one sentence per mode, only the one of the mode of the page is shown.
+ * Show the sentence that sums up what the timeline shows, the accent words in the accent color. There is one sentence per mode, only the one of the mode of the page is shown.
  * @param props - the sentences
  * @param props.current - the mode the page opens on
  * @param props.quotes - the sentence of each mode, with its `*accent*` words
@@ -13,12 +13,9 @@ const modes = ['all', 'work', 'perso', 'education'] as const satisfies readonly 
  */
 export function JourneyQuote({ current, quotes }: { current: JourneyMode; quotes: Record<JourneyMode, string> }) {
   return (
-    <div data-component="JourneyQuote" data-journey-quote data-mode={current} className="mt-10 max-md:mt-28">
+    <div data-component="JourneyQuote" data-journey-quote data-mode={current} className="mt-3 mb-5 lg:mt-5 lg:mb-6">
       {modes.map(mode => (
-        <p className={`relative hidden w-full pl-9 heading text-xl leading-snug font-bold md:pl-20 md:text-2xl ${shown[mode]}`} key={mode}>
-          <span aria-hidden="true" className="absolute -top-2 left-0 text-6xl leading-none text-accent md:-top-5 md:text-9xl">
-            “
-          </span>
+        <p className={`hidden text-base leading-relaxed font-medium text-ink-soft ${shown[mode]}`} key={mode}>
           {splitNote(quotes[mode]).map(part =>
             part.accent ? (
               <em className="text-accent not-italic" key={part.text}>
@@ -28,9 +25,6 @@ export function JourneyQuote({ current, quotes }: { current: JourneyMode; quotes
               part.text
             ),
           )}
-          <span aria-hidden="true" className="ml-1 inline-block h-3 -translate-y-1 align-top text-4xl leading-none text-accent md:h-5 md:text-6xl">
-            ”
-          </span>
         </p>
       ))}
     </div>

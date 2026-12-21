@@ -1,6 +1,7 @@
 ---
 import Redirect from '../../layouts/redirect.astro'
-import { appNames, apps } from '../../site/apps.ts'
+import { appNames } from '../../site/app-names.ts'
+import { apps } from '../../site/apps.ts'
 
 export function getStaticPaths() {
   return appNames.map(app => ({ params: { app } }))

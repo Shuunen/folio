@@ -1,5 +1,6 @@
 import { slugify } from 'shuutils'
-import { appNames } from './apps.ts'
+import { appNames } from './app-names.ts'
+import { codeHost } from './code-host.ts'
 import { formatDate, labels, resumes, type Resume } from './content.ts'
 import type { Language } from './language.ts'
 import { companies, projects } from './projects.ts'
@@ -133,6 +134,7 @@ function workItems(resume: Resume, lang: Language, currentYear: number): Dated[]
  * @returns the projects with the month of their first commit
  */
 function projectItems(lang: Language): Dated[] {
+  const host = codeHost(resumes[lang])
   return projects.flatMap(project => {
     const year = Number(project.since.slice(0, yearLength))
     return project.shots.map(
@@ -146,7 +148,7 @@ function projectItems(lang: Language): Dated[] {
             image: shot.image,
             imagePosition: shot.position,
             kind: 'project',
-            link: `https://github.com/Shuunen/${project.name}`,
+            link: `${host.url}/${project.name}`,
             period: String(year),
             surface: shot.surface,
             tag: `${labels[lang].tagProject} · ${year}`,

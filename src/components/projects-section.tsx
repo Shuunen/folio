@@ -1,4 +1,5 @@
 import { labels } from '../site/content.ts'
+import { journeyLink } from '../site/journey.ts'
 import type { Language } from '../site/language.ts'
 import type { TimelineItem } from '../site/timeline.ts'
 import { CardGrid } from './card-grid.tsx'
@@ -25,7 +26,7 @@ export function ProjectsSection({ items, lang, others }: { items: TimelineItem[]
           <ProjectCard item={item} key={item.id} lang={lang} />
         ))}
       </CardGrid>
-      <MoreCard count={others.count} href={`/${lang}/perso/`} link={text.seeAll} range={text.moreProjectsRange.replace('{first}', others.first).replace('{last}', others.last)} />
+      <MoreCard count={others.count} href={journeyLink(lang, 'perso')} link={text.seeAll} range={text.moreProjectsRange.replace('{first}', others.first).replace('{last}', others.last)} />
     </Container>
   )
 }

@@ -3,7 +3,7 @@ import { buildJourney } from '../site/journey.ts'
 import { projects } from '../site/projects.ts'
 
 describe(createCards, () => {
-  const step = { id: 'x', label: 'client', text: 'Rebuilt the site', year: 2025 } as const
+  const step = { employerName: 'Someone', id: 'x', label: 'client', text: 'Rebuilt the site', year: 2025 } as const
 
   it('leads a side project to its page, with its first picture and its description', () => {
     const card = createCards('en', projects).project({ description: 'Portfolio tracker', label: 'Side project', repo: 'invest', title: 'Invest', year: 2026 })

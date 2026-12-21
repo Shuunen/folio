@@ -1,4 +1,5 @@
 import { labels } from '../site/content.ts'
+import { journeyLink } from '../site/journey.ts'
 import { timelineBack } from '../site/timeline-back.ts'
 import { BackLink } from './back-link.tsx'
 import { Container } from './container.tsx'
@@ -18,7 +19,7 @@ export function ExperiencePage({ experience, lang }: ExperienceProps) {
   const text = labels[lang]
   return (
     <Container component="ExperiencePage" className="pt-8">
-      <BackLink href={`/${lang}/work/`} timeline={timelineBack(lang)}>
+      <BackLink href={journeyLink(lang, 'work')} timeline={timelineBack(lang)}>
         ← {text.allExperiences}
       </BackLink>
       <ExperienceTop experience={experience} lang={lang} />

@@ -90,6 +90,7 @@
         {
           "id": "master-2",
           "year": 2011,
+          "name": "Master 2",
           "text": "Master Manager en Ingénierie Informatique, 2e année",
           "meta": "Études supérieures en alternance",
           "url": "https://www.onisep.fr/ressources/structures-enseignement/pays-de-la-loire/mayenne/institut-d-informatique-appliquee/manager-en-ingenierie-informatique"
@@ -97,6 +98,7 @@
         {
           "id": "master-1",
           "year": 2010,
+          "name": "Master 1",
           "text": "Master Manager en Ingénierie Informatique, 1re année",
           "meta": "Études supérieures en alternance",
           "url": "https://www.onisep.fr/ressources/structures-enseignement/pays-de-la-loire/mayenne/institut-d-informatique-appliquee/manager-en-ingenierie-informatique"
@@ -113,6 +115,7 @@
       "journey": {
         "id": "bachelor",
         "year": 2009,
+        "name": "Licence",
         "text": "Licence en Ingénierie Informatique Réseaux et Télécoms",
         "meta": "Études supérieures en alternance"
       }
@@ -126,6 +129,7 @@
       "url": "http://www.iut-laval.univ-lemans.fr",
       "journey": {
         "year": 2009,
+        "name": "DUT",
         "text": "DUT Services et Réseaux de Communication",
         "meta": "Études supérieures",
         "employer": {
@@ -293,7 +297,7 @@
       "journey": {
         "year": 2025,
         "text": "Deux applications web pour des processus européens, lead tech d’une équipe de 8",
-        "meta": "Freelance · près de 3 ans"
+        "meta": "Freelance"
       }
     },
     {
@@ -322,6 +326,7 @@
       "journey": {
         "year": 2024,
         "text": "Migration complète de Vue 2 vers Vue 3",
+        "meta": "Freelance",
         "name": "Batvoice"
       }
     },
@@ -352,6 +357,7 @@
       "journey": {
         "year": 2024,
         "text": "Monorepo pour industrialiser les développements, application Nuxt 3",
+        "meta": "Freelance",
         "name": "Collectif Énergie"
       }
     },

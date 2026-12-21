@@ -53,70 +53,38 @@
   --link-hover: var(--study);
 }
 
-/* the detailed view: the rail leaves the middle for the center of the city band, which leans on the left of the page, a row shows its card instead of its two columns, and all of it slides and fades in when the view changes. On a narrow screen the rail stays at the left edge and the band stays centered. */
-[data-journey] {
-  --rail: 0.625rem;
-}
-
-@media (min-width: 48rem) {
-  [data-journey][data-view='detail'] {
-    --rail: 13.5rem;
-  }
-}
-
+/* the detailed view keeps the rail in the middle of the page, as the compact view does on a wide screen: a row shows its card instead of its two columns, the card sits in front of the rail, which shows again between two cards, and all of it slides and fades in when the view changes. On a narrow screen the compact view keeps the rail at the left edge, the detailed one brings it to the middle and the city band with it. */
 [data-journey] > ol::before {
   transition: left 0.5s ease;
 }
 
 [data-view='detail'] > ol::before {
-  left: var(--rail);
+  left: 50%;
 }
 
-/* the band is centered in the compact view and leans on the left in the detailed one, its center always on the rail */
+/* the band spans the width on a phone and stands on the middle rail everywhere else */
 .journey-city-band > button {
-  margin-inline-start: calc(50% - 9rem);
+  margin-inline-start: 0;
+}
+
+@media (max-width: 47.99rem) {
+  .journey-city-band > button[aria-pressed='true'] {
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 48rem) {
   .journey-city-band > button {
     margin-inline-start: calc(50% - 11.25rem);
   }
-
-  /* the detailed view is roomier, so the band is bigger: 27rem wide, its circle as high as it is wide, so the rail at its center sits at 13.5rem */
-  [data-view='detail'] .journey-city-band > button {
-    height: 7rem;
-    margin-inline-start: 0;
-    width: 27rem;
-  }
-
-  [data-view='detail'] .journey-city-band > button[aria-pressed='true'] {
-    height: 27rem;
-  }
-
-  [data-view='detail'] .journey-city-name {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-  }
 }
 
 .journey-detail {
   display: none;
-  padding-inline-start: calc(var(--rail) + 2rem);
-}
-
-.journey-dot {
-  left: var(--rail);
 }
 
 [data-view='detail'] .journey-detail {
   display: block;
-}
-
-/* a space on the right of the card, as the rail leaves one on its left */
-@media (min-width: 48rem) {
-  .journey-detail {
-    padding-inline-end: 4rem;
-  }
 }
 
 [data-view='detail'] .journey-compact {
@@ -161,5 +129,58 @@
   [data-swap] .journey-detail,
   [data-swap] .journey-compact {
     animation: none;
+  }
+}
+
+/* the bar of the filters breathes under its chips at rest, and shrinks to the room it has above once it sticks under the header, so it takes less of the screen while one reads */
+.journey-bar {
+  container-type: scroll-state;
+}
+
+@media (max-width: 59.99rem) {
+  @container scroll-state(stuck: top) {
+    .journey-bar-inner {
+      padding-bottom: 0.5rem;
+    }
+  }
+}
+
+/* on a phone the title of a row stays on one line and ends with an ellipsis when it is too long, so the year never sits away from it */
+@media (max-width: 47.99rem) {
+  .journey-clip > a {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+/* on a wide screen the filled background of the chosen filter is a pill that slides to the filter that is picked and takes its color on the way, the buttons stay transparent above it */
+.journey-pill {
+  background-color: var(--color-ink);
+  transition:
+    translate 0.3s ease,
+    background-color 0.3s ease;
+}
+
+[data-mode='work'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  translate: 0 3rem;
+}
+
+[data-mode='perso'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-project) 15%, transparent);
+  translate: 0 6rem;
+}
+
+[data-mode='education'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-study) 15%, transparent);
+  translate: 0 9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-pill {
+    transition: none;
   }
 }

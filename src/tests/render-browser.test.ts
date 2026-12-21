@@ -170,6 +170,22 @@ describe(start, () => {
     await expect(readFile(path.join(publish, 'en/cv/index.html'), 'utf8')).resolves.toContain('Ada Lovelace')
   })
 
+  it('keeps the published pdf as it is when the html to publish did not change', async () => {
+    expect.hasAssertions()
+    const directory = await makeFolder({ 'good.json': resume })
+    const publish = path.join(directory, 'public')
+    const args = ['--out', path.join(directory, 'out'), '--publish', publish, path.join(directory, 'good.json')]
+    page.pdf.mockImplementationOnce(options => writeFile((options as { path: string }).path, 'first pdf', 'utf8'))
+    await start(args, [localTheme])
+    page.pdf.mockClear()
+    const output = captureOutput()
+    await expect(start(args, [localTheme])).resolves.toBe(0)
+    expect(page.pdf).not.toHaveBeenCalled()
+    expect(output()).not.toContain('published in')
+    await expect(readFile(path.join(publish, 'en/cv/good.pdf'), 'utf8')).resolves.toBe('first pdf')
+    await expect(readFile(path.join(directory, 'out/good - blue-buzz.pdf'), 'utf8')).resolves.toBe('first pdf')
+  })
+
   it('exits 1 and lists the available themes when --theme matches none', async () => {
     expect.hasAssertions()
     const directory = await makeFolder({ 'good.json': resume })

@@ -44,7 +44,7 @@ export function FigureTile({ figure, index }: { figure: Figure; index: number })
     <button
       data-component="FigureTile"
       aria-pressed={index === 0}
-      className="group relative block h-full w-full cursor-pointer rounded-2xl bg-linear-to-t from-paper-deep to-paper-deep/50 px-5 py-5 text-left text-ink transition duration-200 hover:-translate-y-1 active:translate-y-0 aria-pressed:from-accent aria-pressed:to-accent/75 aria-pressed:text-paper"
+      className="group relative block h-full w-full cursor-pointer rounded-2xl bg-linear-to-t from-paper-deep to-paper-deep/50 px-5 py-5 text-left text-ink transition duration-200 hover:-translate-y-1 active:translate-y-0 aria-pressed:from-accent aria-pressed:from-40% aria-pressed:to-accent/80 aria-pressed:text-paper"
       data-figure-tab={index}
       type="button"
     >
@@ -68,7 +68,7 @@ export function FigureTile({ figure, index }: { figure: Figure; index: number })
         {figure.value}
         {figure.suffix}
       </strong>
-      <span className="mt-2 block text-lg leading-snug text-ink-soft group-aria-pressed:text-paper group-aria-pressed:opacity-90">{figure.label}</span>
+      <span className="mt-2 block text-lg leading-snug text-ink-soft group-aria-pressed:text-paper">{figure.label}</span>
     </button>
   )
 }

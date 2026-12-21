@@ -1,5 +1,5 @@
 import { labels } from '../site/content.ts'
-import { inlineLink } from './footer-styles.ts'
+import { lineLink } from './footer-styles.ts'
 import type { FooterProps } from './footer-types.ts'
 
 /**
@@ -21,7 +21,7 @@ export function FooterAbout({ company, email, lang, name }: Pick<FooterProps, 'c
         {company === undefined ? '' : ` ${text.at} ${company}`}
       </p>
       <p className="mt-1.5">
-        <a className={inlineLink} href={`mailto:${email}`}>
+        <a className={lineLink} href={`mailto:${email}`}>
           {email}
         </a>
       </p>

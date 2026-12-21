@@ -37,17 +37,28 @@ describe(journeySteps, () => {
   const steps = journeySteps(resume)
 
   it('names a job line after its job, links its page and takes the employer of the job', () => {
-    expect(steps.get('amdocs-rennes')).toStrictEqual({ employer: undefined, id: 'amdocs-rennes', label: 'client', name: 'Amdocs Rennes', page: 'amdocs-rennes', text: 'Catalogue', url: undefined, year: 2014 })
+    expect(steps.get('amdocs-rennes')).toStrictEqual({ employer: undefined, employerName: 'Niji', id: 'amdocs-rennes', label: 'client', name: 'Amdocs Rennes', page: 'amdocs-rennes', text: 'Catalogue', url: undefined, year: 2014 })
   })
 
   it('names a client line after its client, on the page and with the employer of its job', () => {
-    expect(steps.get('optus')).toStrictEqual({ employer: { meta: '4 years', name: 'Niji', url: 'https://niji.fr' }, id: 'optus', label: 'client', name: 'Optus', page: 'niji', text: 'Sydney', url: undefined, year: 2015 })
+    expect(steps.get('optus')).toStrictEqual({
+      employer: { meta: '4 years', name: 'Niji', url: 'https://niji.fr' },
+      employerName: 'Niji',
+      id: 'optus',
+      label: 'client',
+      name: 'Optus',
+      page: 'niji',
+      text: 'Sydney',
+      url: undefined,
+      year: 2015,
+    })
     expect(steps.has('without-a-line')).toBe(false)
   })
 
   it('falls back on the job itself for the employer, and lets a line change the name, the label and the url', () => {
     expect(steps.get('amundi-wesave')).toStrictEqual({
       employer: { meta: 'Amundi', name: 'WeSave', url: 'https://wesave.fr' },
+      employerName: 'WeSave',
       id: 'amundi-wesave',
       label: 'project',
       name: 'Amundi WeSave',
@@ -61,6 +72,7 @@ describe(journeySteps, () => {
   it('draws the lines of a school, one or several, and of a certificate from their entry', () => {
     expect(steps.get('master')).toStrictEqual({
       employer: { meta: 'Work-study', name: 'IIA Laval', url: 'https://iia.fr' },
+      employerName: 'IIA Laval',
       id: 'master',
       label: 'degree',
       name: undefined,
@@ -70,7 +82,17 @@ describe(journeySteps, () => {
       year: 2011,
     })
     expect(steps.get('bachelor')?.employer).toBeUndefined()
-    expect(steps.get('unow')).toStrictEqual({ employer: { meta: 'Training', name: 'Unow', url: undefined }, id: 'unow', label: 'certificate', name: 'Tutor', page: undefined, text: 'Certified', url: 'https://unow.fr/tutor', year: 2020 })
+    expect(steps.get('unow')).toStrictEqual({
+      employer: { meta: 'Training', name: 'Unow', url: undefined },
+      employerName: 'Unow',
+      id: 'unow',
+      label: 'certificate',
+      name: 'Tutor',
+      page: undefined,
+      text: 'Certified',
+      url: 'https://unow.fr/tutor',
+      year: 2020,
+    })
   })
 
   it('reads nothing from a resume that has no job, school or certificate', () => {

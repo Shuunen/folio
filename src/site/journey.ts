@@ -1,3 +1,4 @@
+import { codeHost } from './code-host.ts'
 import { resumes, type Resume } from './content.ts'
 import { createCards, type JourneyCard } from './journey-cards.ts'
 import { journeySteps } from './journey-data.ts'
@@ -25,8 +26,8 @@ type JourneyEmployer = { meta: string; name: string; url?: string }
 /** one line of the page, a city band, a step of the career or a side project */
 export type JourneyRow =
   | { city: CityName; has: Record<'education' | 'perso' | 'work', boolean>; kind: 'city' }
-  | { card: JourneyCard; code: string; description: string; kind: 'project'; title: string; url: string; year: number }
-  | { card: JourneyCard; employer?: JourneyEmployer; kind: 'step'; label: string; name?: string; study: boolean; text: string; url?: string; year: number }
+  | { card: JourneyCard; code: string; description: string; host: string; kind: 'project'; title: string; url: string; year: number }
+  | { card: JourneyCard; employer?: JourneyEmployer; employerLabel?: string; employerName: string; kind: 'step'; label: string; name?: string; study: boolean; text: string; url?: string; year: number }
 
 /** the photo behind the band of a city, and what the licence asks to credit */
 export type JourneyPhoto = { author: string; image: string; licence?: { name: string; url: string }; source: string; url: string }
@@ -76,6 +77,7 @@ export function buildJourney(lang: Language, list: readonly Project[] = projects
   const labelOf = { certificate: text.journeyCertificate, client: text.journeyClient, degree: text.journeyDegree, project: text.journeyProject }
   const steps = journeySteps(resume)
   const cards = createCards(lang, list, resume)
+  const host = codeHost(resumes[lang])
   const rows = story.map((source): JourneyRow => {
     if ('city' in source) return { city: source.city, has: { education: false, perso: false, work: false }, kind: 'city' }
     if ('side' in source) {
@@ -83,18 +85,22 @@ export function buildJourney(lang: Language, list: readonly Project[] = projects
       const project = list.find(entry => entry.name === repo)
       if (project === undefined) throw new Error(`journey: the side project ${repo} is not in the list of projects`)
       const description = withoutPeriod(project.description[lang])
-      return { card: cards.project({ description, label: text.journeySide, repo, title, year }), code: `https://github.com/Shuunen/${repo}`, description, kind: 'project', title, url: `/${lang}/perso/${repo}/`, year }
+      return { card: cards.project({ description, label: text.journeySide, repo, title, year }), code: `${host.url}/${repo}`, description, host: host.name, kind: 'project', title, url: `/${lang}/perso/${repo}/`, year }
     }
     const step = steps.get(source.step)
     if (step === undefined) throw new Error(`journey: the step ${source.step} is not written in the resume`)
-    const { employer, label, name, page, text: words, url, year } = step
+    const { employer, employerName, label, name, page, text: words, url, year } = step
+    const study = label === 'degree' || label === 'certificate'
     return {
       card: cards.step(step, labelOf[label]),
       employer,
+      // a school or an issuer is not an employer, so only the jobs tell who the employer is
+      employerLabel: study ? undefined : text.journeyEmployer,
+      employerName,
       kind: 'step',
       label: labelOf[label],
       name,
-      study: label === 'degree' || label === 'certificate',
+      study,
       text: words,
       url: page === undefined ? url : `/${lang}/experiences/${page}/`,
       year,

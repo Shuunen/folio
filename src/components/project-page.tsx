@@ -1,5 +1,7 @@
-import { labels } from '../site/content.ts'
+import { codeHost } from '../site/code-host.ts'
+import { labels, resumes } from '../site/content.ts'
 import { appAddress } from '../site/experience.ts'
+import { journeyLink } from '../site/journey.ts'
 import type { Language } from '../site/language.ts'
 import { timelineBack } from '../site/timeline-back.ts'
 import type { TimelineItem } from '../site/timeline.ts'
@@ -21,9 +23,10 @@ type ProjectPageProps = { item: TimelineItem; lang: Language; tags?: readonly st
 function projectFacts(item: TimelineItem, lang: Language) {
   const text = labels[lang]
   const { app, link } = item
+  const host = codeHost(resumes[lang]).name
   return [
     { label: text.projectYear, value: item.period },
-    { label: text.projectCode, value: link === undefined ? undefined : <a href={link}>GitHub</a> },
+    { label: text.projectCode, value: link === undefined ? undefined : <a href={link}>{host}</a> },
     { label: text.projectLive, value: app === undefined ? undefined : <a href={app}>{appAddress(app)}</a> },
   ].filter(fact => fact.value !== undefined)
 }
@@ -39,10 +42,11 @@ function projectFacts(item: TimelineItem, lang: Language) {
 export function ProjectPage({ item, lang, tags }: ProjectPageProps) {
   const text = labels[lang]
   const { app, link } = item
+  const host = codeHost(resumes[lang]).name
   const facts = projectFacts(item, lang)
   return (
     <Container component="ProjectPage" className="pt-8">
-      <BackLink href={`/${lang}/perso/`} timeline={timelineBack(lang)}>
+      <BackLink href={journeyLink(lang, 'perso')} timeline={timelineBack(lang)}>
         ← {text.allProjects}
       </BackLink>
       <div className="grid grid-cols-1 items-end gap-x-12 gap-y-8 pt-6 pb-10 lg:grid-cols-7">
@@ -61,7 +65,7 @@ export function ProjectPage({ item, lang, tags }: ProjectPageProps) {
             {app !== undefined && <Button href={app}>{text.open} ↗</Button>}
             {link !== undefined && (
               <Button href={link} variant={app === undefined ? 'solid' : 'ghost'}>
-                GitHub ↗
+                {host} ↗
               </Button>
             )}
           </p>

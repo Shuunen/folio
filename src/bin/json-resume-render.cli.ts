@@ -450,6 +450,39 @@ export function toPublishedHtml(html: string) {
 }
 
 /**
+ * Strip what a formatter changes in an html document: the spaces and the slash before `>`
+ * @param html - an html document
+ * @returns the html without them
+ */
+function withoutFormatting(html: string) {
+  return html.replaceAll(/\s+|\/(?=>)/gu, '')
+}
+
+/**
+ * Tell whether two html documents are the same page, whatever the formatter did to the spaces and the self-closing slashes of the published one
+ * @param one - an html document
+ * @param other - another html document
+ * @returns true when both read the same once spaces and the slash before `>` are ignored
+ */
+export function isSameHtml(one: string, other: string) {
+  return withoutFormatting(one) === withoutFormatting(other)
+}
+
+/**
+ * Find the published pdf of a resume when the html to publish is the one already published, so the pdf has no reason to change
+ * @param context - the publish folder, the language, the theme name, the rendered html and the resume name
+ * @returns the path of the published pdf to keep, undefined when the resume must be printed and published again
+ */
+export async function keptPdf(context: { html: string; lang: string; publish: string; slug: string; theme: string }) {
+  if (context.theme !== publishedTheme || !(languages as readonly string[]).includes(context.lang)) return undefined
+  const files = publishedFiles(context.lang, context.slug)
+  const pdf = path.join(context.publish, files.pdf)
+  const published = await readFile(path.join(context.publish, files.html), 'utf8').catch(() => undefined)
+  if (published === undefined || !existsSync(pdf) || !isSameHtml(toPublishedHtml(context.html), published)) return undefined
+  return pdf
+}
+
+/**
  * Copy the html & pdf of a resume to where the site links to them, nothing happens for a theme or a language that is not published
  * @param context - the publish folder, the language, the theme name, the rendered html, the resume name, the pdf path and optionally the pdftotext binary
  * @returns true when the files were published
@@ -481,8 +514,11 @@ async function renderOne(context: { browser: Awaited<ReturnType<typeof createBro
     const html = await renderWith(theme, resume.content)
     await writeFile(target, html, 'utf8')
     const pdf = target.replace(/\.html$/u, '.pdf')
-    await browser.print(target, pdf)
-    if (publish !== undefined && (await publishResume({ html, lang: resume.lang, pdf, publish, slug: resume.slug, theme: theme.name }))) stdout.write(`${colors.dim}published in ${publish}${colors.reset}\n`)
+    // an html that is already published keeps its published pdf, Chrome would only stamp it with a new date
+    const kept = publish === undefined ? undefined : await keptPdf({ html, lang: resume.lang, publish, slug: resume.slug, theme: theme.name })
+    if (kept === undefined) await browser.print(target, pdf)
+    else await copyFile(kept, pdf)
+    if (publish !== undefined && kept === undefined && (await publishResume({ html, lang: resume.lang, pdf, publish, slug: resume.slug, theme: theme.name }))) stdout.write(`${colors.dim}published in ${publish}${colors.reset}\n`)
     card.files.push({ href: htmlName, label: `${resume.lang}.html` }, { href: htmlName.replace(/\.html$/u, '.pdf'), label: `${resume.lang}.pdf` })
     if (card.preview === undefined) {
       const previewName = `${theme.name}.png`

@@ -29,7 +29,7 @@ describe('backFromTimeline', () => {
 
   it.each([
     ['', 'a visitor with no previous page'],
-    [`${origin}/fr/work/`, 'a visitor from the list of jobs'],
+    [`${origin}/fr/experiences/acme/`, 'a visitor from the page of a job'],
     ['https://elsewhere.test/fr/timeline/', 'a visitor from another site'],
     [`${origin}/en/timeline/`, 'a visitor from the timeline in the other language'],
   ])('leaves the link alone for %#, %s', referrer => {

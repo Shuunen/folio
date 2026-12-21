@@ -30,7 +30,7 @@ export function SkillsSection({ groups, lang }: { groups: SkillGroup[]; lang: La
         ))}
       </ul>
       <h3 className="mt-10 mb-3 font-mono text-sm font-bold tracking-widest text-ink-soft uppercase font-stretch-normal">{text.skillsAlsoUsed}</h3>
-      <p className="max-w-4xl leading-loose text-ink-soft">{alsoUsed.map(chip => chip.name).join(' · ')}</p>
+      <p className="max-w-4xl leading-loose text-pretty text-ink-soft">{alsoUsed.map(chip => chip.name).join(' · ')}</p>
     </Container>
   )
 }

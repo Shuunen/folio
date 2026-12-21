@@ -45,10 +45,10 @@ describe.each(languages)('buildJourney in %s', lang => {
     }
   })
 
-  it('gives the employer only to the first step of a run and links every client to the page of its job', () => {
+  it('gives the employer to every client of the freelance run and links every client to the page of its job', () => {
     const steps = rows.filter(row => row.kind === 'step')
-    expect(steps[0]?.employer?.name).toBe('HumaCode')
-    expect(steps[1]?.employer).toBeUndefined()
+    for (const step of steps.slice(0, 3)) expect(step.employer?.name).toBe('HumaCode')
+    expect(steps[3]?.employer?.name).not.toBe('HumaCode')
     const clients = steps.filter(step => step.label === 'Client')
     for (const step of clients) expect(step.url).toMatch(new RegExp(`^/${lang}/experiences/[a-z-]+/$`, 'u'))
     expect(clients.find(step => step.name === 'Auchan')?.url).toBe(`/${lang}/experiences/niji/`)
@@ -72,7 +72,9 @@ describe.each(languages)('buildJourney in %s', lang => {
     const steps = rows.filter(row => row.kind === 'step')
     const certifications = steps.filter(step => step.label === 'Certification')
     expect(certifications.every(step => step.url?.startsWith('https://') === true && step.employer?.url?.startsWith('https://') === true)).toBe(true)
-    expect(steps.filter(step => step.study && step.name === undefined && step.url !== undefined)).toHaveLength(3)
+    const diplomas = steps.filter(step => step.study && step.label !== 'Certification')
+    expect(diplomas.filter(step => step.url !== undefined)).toHaveLength(3)
+    expect(diplomas.map(step => step.name)).toStrictEqual(['Master 2', 'Master 1', lang === 'fr' ? 'Licence' : 'Bachelor', lang === 'fr' ? 'DUT' : 'Associate degree'])
   })
 
   it('names the kind of each step in the language of the page', () => {

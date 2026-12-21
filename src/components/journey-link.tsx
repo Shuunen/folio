@@ -13,7 +13,7 @@ export function JourneyLink({ children, url }: JourneyLinkProps) {
   if (url === undefined) return children
   const outside = !url.startsWith('/')
   return (
-    <a data-component="JourneyLink" className="inline-block py-1 link-line" href={url} rel={outside ? 'noopener noreferrer' : undefined} target={outside ? '_blank' : undefined}>
+    <a data-component="JourneyLink" className="inline-block pb-1 link-line" href={url} rel={outside ? 'noopener noreferrer' : undefined} target={outside ? '_blank' : undefined}>
       {children}
     </a>
   )

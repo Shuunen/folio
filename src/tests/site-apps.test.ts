@@ -1,6 +1,7 @@
 import { readdirSync, existsSync } from 'node:fs'
 import path from 'node:path'
-import { appNames, apps } from '../site/apps.ts'
+import { appNames } from '../site/app-names.ts'
+import { apps } from '../site/apps.ts'
 import { languages } from '../site/language.ts'
 import { show } from './site-render.ts'
 
@@ -13,6 +14,10 @@ describe('the tools of the site', () => {
   it('finds the tool of every folder of src/apps by itself, named after its folder', () => {
     expect(appNames.toSorted()).toStrictEqual(folders.toSorted())
     expect(appNames).toContain('regex-converter')
+  })
+
+  it('lists the names of the tools in the same order as the loaded tools', () => {
+    expect(Object.keys(apps)).toStrictEqual(appNames)
   })
 
   it.each(folders)('%s has the script that its page loads', name => {
