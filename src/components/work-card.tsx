@@ -29,7 +29,7 @@ export function WorkCard({ item, lang, level }: { item: TimelineItem; lang: Lang
       read={text.readExperience}
       shot={
         item.image !== undefined && (
-          <img alt="" height={720} className="block aspect-video w-full rounded-t-3xl border-b border-rule object-cover" loading="lazy" src={item.image} width={1280} style={{ objectPosition: item.imagePosition ?? 'center top' }} />
+          <img alt="" height={960} className="block aspect-4/3 w-full rounded-t-3xl border-b border-rule object-cover" loading="lazy" src={item.image} width={1280} style={{ objectPosition: item.imagePosition ?? 'center top' }} />
         )
       }
       title={item.headline ?? item.detail}

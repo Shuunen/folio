@@ -12,16 +12,16 @@ function cardParts(card: JourneyCardData) {
     <>
       {image !== undefined && (
         <img
-          height={720}
+          height={960}
           alt=""
-          className="block aspect-video w-full border-b border-rule object-cover md:col-span-2 md:h-full md:border-r md:border-b-0"
+          className="block aspect-4/3 w-full border-b border-rule object-cover md:col-span-1 md:border-r md:border-b-0"
           loading="lazy"
           src={image.src}
           width={1280}
           style={{ background: image.surface ?? 'var(--paper-deep)', objectPosition: image.position ?? 'center top' }}
         />
       )}
-      <div className={`flex flex-col gap-3 p-6 md:p-8 ${image === undefined ? 'md:col-span-5' : 'md:col-span-3'}`}>
+      <div className={`flex flex-col gap-3 p-6 md:p-8 ${image === undefined ? 'md:col-span-2' : 'md:col-span-1'}`}>
         <p className="flex items-center justify-between gap-4 font-mono text-sm font-semibold text-ink-soft uppercase">
           <span>{meta}</span>
           {logo !== undefined && <img alt="" className="h-5.5 w-auto max-w-22 object-contain dark:opacity-70 dark:brightness-0 dark:grayscale dark:invert" loading="lazy" src={logo} {...logoSize(logo)} />}
@@ -61,7 +61,7 @@ function cardParts(card: JourneyCardData) {
  */
 export function JourneyCard({ card }: { card: JourneyCardData }) {
   const { external, href } = card
-  const className = 'stack grid overflow-hidden bg-card no-underline md:min-h-72 md:grid-cols-5'
+  const className = 'stack grid overflow-hidden bg-card no-underline md:grid-cols-2'
   if (href === undefined)
     return (
       <div className={className} data-component="JourneyCard">

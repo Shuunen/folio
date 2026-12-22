@@ -28,9 +28,9 @@ export function ProjectCard({ item, lang, level }: { item: TimelineItem; lang: L
         item.image !== undefined && (
           <div className="relative">
             <img
-              height={720}
+              height={960}
               alt=""
-              className="block aspect-video w-full rounded-t-3xl border-b border-rule object-cover"
+              className="block aspect-4/3 w-full rounded-t-3xl border-b border-rule object-cover"
               loading="lazy"
               src={item.image}
               width={1280}
