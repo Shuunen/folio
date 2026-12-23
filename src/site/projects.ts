@@ -23,7 +23,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Portfolio tracker PWA, offline-first.', fr: 'Suivi de portefeuille, PWA hors ligne.' },
     name: 'invest',
-    shots: [{ image: '/projects/invest.jpg', position: 'left top' }],
+    shots: [{ image: '/projects/invest.svg' }],
     since: '2026-04',
     tags: ['React', 'TypeScript', 'PWA', 'Zod'],
     title: 'Invest',
@@ -31,7 +31,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Test how your logo and icon look in different scenarios.', fr: 'Tester son logo et son icône en situation.' },
     name: 'logo-tester',
-    shots: [{ image: '/projects/logo-tester.jpg' }],
+    shots: [{ image: '/projects/logo-tester.svg' }],
     since: '2026-07',
     tags: ['React', 'TypeScript', 'Tailwind'],
     title: 'Logo Tester',
@@ -39,7 +39,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'A color sort puzzle game.', fr: 'Un puzzle de tri de couleurs.' },
     name: 'jozzo',
-    shots: [{ image: '/projects/jozzo.avif', surface: '#f3f3f3' }],
+    shots: [{ image: '/projects/jozzo.svg', surface: '#161616' }],
     since: '2023-09',
     tags: ['Preact', 'TypeScript', 'Tailwind'],
     title: 'Jozzo',
@@ -47,7 +47,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Visualize and reach your goals.', fr: 'Visualiser et atteindre ses objectifs.' },
     name: 'goals',
-    shots: [{ image: '/projects/goals.jpg' }],
+    shots: [{ image: '/projects/goals.svg' }],
     since: '2020-05',
     tags: ['React', 'PWA', 'Tailwind'],
     title: 'Goals',
@@ -55,7 +55,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'My personal recipe collection, in French.', fr: 'Mes recettes de cuisine, en français.' },
     name: 'recipes',
-    shots: [{ image: '/projects/recipes.gif' }],
+    shots: [{ image: '/projects/recipes.svg' }],
     since: '2020-04',
     tags: ['React', 'PWA', 'Tailwind'],
     title: 'Recipes',
@@ -63,7 +63,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Minimalist task coach.', fr: 'Coach de tâches minimaliste.' },
     name: 'what-now',
-    shots: [{ image: '/projects/what-now.gif', surface: '#0f1d3a' }],
+    shots: [{ image: '/projects/what-now.svg', surface: '#0c0a09' }],
     since: '2019-06',
     tags: ['React', 'PWA', 'Convex'],
     title: 'What Now',
@@ -71,7 +71,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Sorting things is pointless if you can’t find them afterwards.', fr: 'Ranger ne sert à rien si on ne retrouve pas ses affaires.' },
     name: 'stuff-finder',
-    shots: [{ image: '/projects/stuff-finder.jpg' }],
+    shots: [{ image: '/projects/stuff-finder.svg' }],
     since: '2019-02',
     tags: ['React', 'PWA', 'Convex', 'Valibot'],
     title: 'Stuff Finder',
@@ -79,7 +79,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'A flood it game.', fr: 'Un jeu de flood-it.' },
     name: 'flood-it',
-    shots: [{ image: '/projects/flood-it.jpg', surface: '#2f5050' }],
+    shots: [{ image: '/projects/flood-it.svg', surface: '#2f5050' }],
     since: '2017-03',
     tags: ['Preact', 'TypeScript', 'Tailwind'],
     title: 'Flood It',
@@ -87,7 +87,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'My personal configs, snippets and manuals.', fr: 'Mes configs, snippets et manuels personnels.' },
     name: 'snippets',
-    shots: [{ image: '/projects/snippets.jpg', position: 'left top' }],
+    shots: [{ image: '/projects/snippets.svg' }],
     since: '2015-11',
     tags: ['TypeScript', 'Vitest'],
     title: 'Snippets',
@@ -145,7 +145,7 @@ export const projects: readonly Project[] = [
   {
     description: { en: 'Scripts I made to enhance my daily web experience.', fr: 'Des scripts pour améliorer mon quotidien sur le web.' },
     name: 'user-scripts',
-    shots: [{ image: '/projects/user-scripts.gif' }],
+    shots: [{ image: '/projects/user-scripts.svg' }],
     since: '2018-12',
     tags: ['JavaScript', 'Tampermonkey'],
     title: 'User Scripts',
@@ -170,14 +170,14 @@ export const companies: Record<string, { headline?: Record<Language, string>; me
     metric: { label: { en: 'people', fr: 'personnes' }, value: '4' },
     note: { en: 'Co-tech lead of a team of 4, migration to TypeScript.', fr: 'Co-lead tech d’une équipe de 4 personnes, migration vers TypeScript.' },
 
-    shot: { image: '/work/wesave-01-w800.avif' },
+    shot: { image: '/work/wesave-demo.svg' },
   },
   'logo-batvoice': {
     headline: { en: 'Vue 2 to Vue 3, no breakage', fr: 'Vue 2 vers Vue 3, sans casse' },
     metric: { label: { en: 'people', fr: 'personnes' }, value: '3' },
     note: { en: 'Complete migration of the application from Vue 2 to Vue 3.', fr: 'Migration complète de l’application de Vue 2 vers Vue 3.' },
 
-    shot: { image: '/work/batvoice.svg' },
+    shot: { image: '/work/batvoice-demo.svg' },
   },
   'logo-collectif-energie': {
     headline: { en: 'One monorepo, six people aligned', fr: 'Un seul monorepo, six personnes alignées' },
@@ -206,6 +206,6 @@ export const companies: Record<string, { headline?: Record<Language, string>; me
   },
   'logo-ouest-france': {
     note: { en: 'Drupal 7 redesign of a national news site, 3 themes delivered.', fr: 'Refonte Drupal 7 d’un site d’information national, 3 thèmes livrés.' },
-    shot: { image: '/work/ouest-france-01-w800.avif' },
+    shot: { image: '/work/ouest-france-demo.svg' },
   },
 }

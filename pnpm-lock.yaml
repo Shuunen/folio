@@ -243,6 +243,9 @@ catalogs:
     knip:
       specifier: ~6.54.0
       version: 6.54.0
+    lucide-react:
+      specifier: ^1.95.0
+      version: 1.95.0
     oxfmt:
       specifier: ^0.82.0
       version: 0.82.0
@@ -306,6 +309,9 @@ importers:
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.95.0(@types/react@19.3.3)(react@19.3.1)
     devDependencies:
       '@astrojs/react':
         specifier: 'catalog:'
@@ -2718,8 +2724,8 @@ packages:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
 
-  lucide-react@1.89.0:
-    resolution: {integrity: sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==}
+  lucide-react@1.95.0:
+    resolution: {integrity: sha512-fPg1dm4dSJH0dxfjPSm08KfAXWxOm4p/uUJABiN4usg3fYueVD7pMkp7ndtHigv84aKGSTQFnpdN41f8cP0Bfg==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -5458,7 +5464,7 @@ snapshots:
 
   lru-cache@11.5.4: {}
 
-  lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.95.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -6045,7 +6051,7 @@ snapshots:
       es-toolkit: 1.53.2
       hono: 4.13.24
       jsonc-parser: 3.3.1
-      lucide-react: 1.89.0(@types/react@19.3.3)(react@19.3.1)
+      lucide-react: 1.95.0(@types/react@19.3.3)(react@19.3.1)
       magicast: 0.5.5
       react-markdown: 10.1.0(@types/react@19.3.3)(react@19.3.1)(supports-color@7.2.0)
       shuutils: 12.0.0

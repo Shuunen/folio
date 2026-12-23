@@ -1,13 +1,12 @@
 import type { JourneyCard as JourneyCardData } from '../site/journey-cards.ts'
-import { logoSize } from '../site/logo-size.ts'
 
 /**
- * Show the picture and the words of a card of the detailed view: the picture beside the words, the meta line over the title, the text, the figure, the chips and the link label.
+ * Show the picture and the words of a card of the detailed view: the picture beside the words, the meta line over the title, the text and the link label.
  * @param card - what the card shows
  * @returns the two parts of the card, plain markup of the card and not a component of its own
  */
 function cardParts(card: JourneyCardData) {
-  const { chips, external, href, image, logo, meta, metric, read, text, title } = card
+  const { external, href, image, meta, read, text, title } = card
   return (
     <>
       {image !== undefined && (
@@ -21,33 +20,17 @@ function cardParts(card: JourneyCardData) {
           style={{ background: image.surface ?? 'var(--paper-deep)', objectPosition: image.position ?? 'center top' }}
         />
       )}
-      <div className={`flex flex-col gap-3 p-6 md:p-8 ${image === undefined ? 'md:col-span-2' : 'md:col-span-1'}`}>
-        <p className="flex items-center justify-between gap-4 font-mono text-sm font-semibold text-ink-soft uppercase">
-          <span>{meta}</span>
-          {logo !== undefined && <img alt="" className="h-5.5 w-auto max-w-22 object-contain dark:opacity-70 dark:brightness-0 dark:grayscale dark:invert" loading="lazy" src={logo} {...logoSize(logo)} />}
-        </p>
-        <h3 className="text-2xl leading-none">{title}</h3>
-        {text !== undefined && <p className="text-sm text-ink-soft">{text}</p>}
-        {metric !== undefined && (
-          <p className="self-start rounded-full bg-paper-deep px-3 py-1 text-xs">
-            <b className="mr-1 font-display text-base font-extrabold">{metric.value}</b>
-            {metric.label}
-          </p>
-        )}
-        {chips !== undefined && chips.length > 0 && (
-          <ul className="flex flex-wrap gap-2">
-            {chips.map(chip => (
-              <li className="rounded-full border border-rule bg-paper px-3 py-1 text-xs" key={chip}>
-                {chip}
-              </li>
-            ))}
-          </ul>
-        )}
-        {href !== undefined && (
-          <p className="mt-auto pt-1.5 text-sm font-bold text-accent">
-            {read} {external ? '↗' : '→'}
-          </p>
-        )}
+      <div className={`relative ${image === undefined ? 'md:col-span-2' : 'md:col-span-1'}`}>
+        <div className="flex flex-col gap-2.5 p-5 md:absolute md:inset-0 md:overflow-hidden">
+          <p className="font-mono text-sm font-semibold text-ink-soft uppercase">{meta}</p>
+          <h3 className="line-clamp-2 text-2xl leading-none">{title}</h3>
+          {text !== undefined && <p className="line-clamp-3 text-sm text-ink-soft">{text}</p>}
+          {href !== undefined && (
+            <p className="mt-auto pt-1.5 text-sm font-bold text-accent">
+              {read} {external ? '↗' : '→'}
+            </p>
+          )}
+        </div>
       </div>
     </>
   )

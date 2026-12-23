@@ -1,0 +1,722 @@
+{
+  "background": "#f5f7fb",
+  "camera": [
+    {
+      "at": 0,
+      "view": "a"
+    },
+    {
+      "at": 25,
+      "view": "a"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 6.8,
+      "px": 860,
+      "py": 132,
+      "hover": {
+        "px": 784.0,
+        "py": 80.0,
+        "width": 160.0,
+        "height": 84.0,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 8.0
+      }
+    },
+    {
+      "at": 12.8,
+      "px": 695,
+      "py": 132,
+      "hover": {
+        "px": 644.0,
+        "py": 80.0,
+        "width": 112.0,
+        "height": 84.0,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 8.0
+      }
+    },
+    {
+      "at": 15.4,
+      "px": 220,
+      "py": 595,
+      "hover": {
+        "px": 0.0,
+        "py": 570.0,
+        "width": 400.0,
+        "height": 68.0,
+        "fill": "#ffffff",
+        "opacity": 0.07,
+        "radius": 0.0
+      }
+    },
+    {
+      "at": 22.2,
+      "px": 200,
+      "py": 676,
+      "hover": {
+        "px": 0.0,
+        "py": 644.0,
+        "width": 400.0,
+        "height": 72.0,
+        "fill": "#ffffff",
+        "opacity": 0.07,
+        "radius": 0.0
+      }
+    }
+  ],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 2.2,
+    "steps": [
+      {
+        "at": 0,
+        "px": 1300,
+        "py": 895
+      },
+      {
+        "at": 0.8,
+        "px": 1300,
+        "py": 895
+      },
+      {
+        "at": 2.2,
+        "px": 620,
+        "py": 595
+      },
+      {
+        "at": 2.6,
+        "px": 760,
+        "py": 600
+      },
+      {
+        "at": 3.4,
+        "px": 950,
+        "py": 585
+      },
+      {
+        "at": 4.2,
+        "px": 1140,
+        "py": 607
+      },
+      {
+        "at": 5.0,
+        "px": 1330,
+        "py": 593
+      },
+      {
+        "at": 5.8,
+        "px": 1470,
+        "py": 603
+      },
+      {
+        "at": 6.4,
+        "px": 860,
+        "py": 132
+      },
+      {
+        "at": 7.0,
+        "px": 860,
+        "py": 132
+      },
+      {
+        "at": 10.2,
+        "px": 745,
+        "py": 741
+      },
+      {
+        "at": 12.0,
+        "px": 745,
+        "py": 741
+      },
+      {
+        "at": 12.6,
+        "px": 695,
+        "py": 132
+      },
+      {
+        "at": 13.0,
+        "px": 695,
+        "py": 132
+      },
+      {
+        "at": 14.9,
+        "px": 220,
+        "py": 595
+      },
+      {
+        "at": 15.3,
+        "px": 220,
+        "py": 595
+      },
+      {
+        "at": 17.4,
+        "px": 620,
+        "py": 605
+      },
+      {
+        "at": 17.6,
+        "px": 760,
+        "py": 617
+      },
+      {
+        "at": 18.4,
+        "px": 950,
+        "py": 601
+      },
+      {
+        "at": 19.2,
+        "px": 1140,
+        "py": 613
+      },
+      {
+        "at": 20.0,
+        "px": 1330,
+        "py": 595
+      },
+      {
+        "at": 20.8,
+        "px": 1470,
+        "py": 609
+      },
+      {
+        "at": 21.6,
+        "px": 200,
+        "py": 676
+      },
+      {
+        "at": 22.2,
+        "px": 200,
+        "py": 676
+      },
+      {
+        "at": 23.6,
+        "px": 1300,
+        "py": 895
+      },
+      {
+        "at": 25,
+        "px": 1300,
+        "py": 895
+      }
+    ]
+  },
+  "duration": 25,
+  "label": "Amundi We Save: the history chart is explored with value tooltips, the Repartition tab shows the guaranteed and risky split and the geographic split, then another account is selected and the dashboard changes its colour, its curve and its values",
+  "output": "public/work/wesave-demo.svg",
+  "overlays": ["{{clicks}}"],
+  "ripple": {
+    "color": "#33b5d6",
+    "grow": 0.45,
+    "opacity": 0.5,
+    "radius": 34
+  },
+  "source": "src/bin/svg-generator/demos/wesave.svg",
+  "title": "Amundi We Save demo",
+  "tracks": [
+    {
+      "className": "ln",
+      "kind": "draw",
+      "redraws": [[0.4, 1.8]]
+    },
+    {
+      "className": "lnB",
+      "kind": "draw",
+      "redraws": [[15.4, 17.0]]
+    },
+    {
+      "className": "dsA",
+      "kind": "draw",
+      "redraws": [[8.2, 9.4]]
+    },
+    {
+      "className": "dsB",
+      "kind": "draw",
+      "redraws": [[8.2, 9.4]]
+    },
+    {
+      "className": "afill",
+      "ease": "linear",
+      "frames": [
+        [0, "#33b5d6"],
+        [15.4, "#33b5d6"],
+        [15.8, "#c58be0"],
+        [22.2, "#c58be0"],
+        [22.599999999999998, "#33b5d6"],
+        [25, "#33b5d6"]
+      ],
+      "kind": "paint",
+      "property": "fill"
+    },
+    {
+      "className": "astroke",
+      "ease": "linear",
+      "frames": [
+        [0, "#33b5d6"],
+        [15.4, "#33b5d6"],
+        [15.8, "#c58be0"],
+        [22.2, "#c58be0"],
+        [22.599999999999998, "#33b5d6"],
+        [25, "#33b5d6"]
+      ],
+      "kind": "paint",
+      "property": "stroke"
+    },
+    {
+      "className": "astroke2",
+      "ease": "linear",
+      "frames": [
+        [0, "#33b5d6"],
+        [15.4, "#33b5d6"],
+        [15.8, "#c58be0"],
+        [22.2, "#c58be0"],
+        [22.599999999999998, "#33b5d6"],
+        [25, "#33b5d6"]
+      ],
+      "kind": "paint",
+      "property": "stroke"
+    },
+    {
+      "className": "u2",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [[6.8, 12.8]]
+    },
+    {
+      "className": "rsec",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.599999999999998, 25]
+      ]
+    },
+    {
+      "className": "rtab",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.599999999999998, 25]
+      ]
+    },
+    {
+      "className": "itab",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.599999999999998, 25]
+      ]
+    },
+    {
+      "className": "mc1",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.599999999999998, 25]
+      ]
+    },
+    {
+      "className": "sp1",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.599999999999998, 25]
+      ]
+    },
+    {
+      "className": "mc2",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[15.4, 22.599999999999998]]
+    },
+    {
+      "className": "sp2",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[15.4, 22.599999999999998]]
+    },
+    {
+      "className": "bsec",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[16.4, 22.2]]
+    },
+    {
+      "className": "tit1",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.2, 25]
+      ]
+    },
+    {
+      "className": "tit2",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[15.4, 22.2]]
+    },
+    {
+      "className": "u1",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [
+        [0, 6.8],
+        [12.8, 25]
+      ]
+    },
+    {
+      "className": "sc",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 7.0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.2,
+          "px": 0,
+          "py": -480
+        },
+        {
+          "at": 13.0,
+          "px": 0,
+          "py": -480
+        },
+        {
+          "at": 14.2,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 25,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "chA",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.2, 25]
+      ]
+    },
+    {
+      "className": "chB",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[15.4, 22.2]]
+    },
+    {
+      "className": "xhv",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [2.4, 6.5],
+        [17.4, 21.5]
+      ]
+    },
+    {
+      "className": "sel1",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [
+        [0, 15.4],
+        [22.2, 25]
+      ]
+    },
+    {
+      "className": "sel2",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[15.4, 22.2]]
+    },
+    {
+      "className": "dtip",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[10.4, 12.2]]
+    },
+    {
+      "axis": "x",
+      "className": "gb0",
+      "ease": "ease-out",
+      "frames": [
+        [0, 1],
+        [8.2, 1],
+        [8.3, 0],
+        [9.6, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "gb1",
+      "ease": "ease-out",
+      "frames": [
+        [0, 1],
+        [8.2, 1],
+        [8.3, 0],
+        [9.75, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "gb2",
+      "ease": "ease-out",
+      "frames": [
+        [0, 1],
+        [8.2, 1],
+        [8.3, 0],
+        [9.9, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "gb3",
+      "ease": "ease-out",
+      "frames": [
+        [0, 1],
+        [8.2, 1],
+        [8.3, 0],
+        [10.049999999999999, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "className": "tpA0",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[2.5, 3.25]]
+    },
+    {
+      "className": "tpB0",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[17.5, 18.25]]
+    },
+    {
+      "className": "tpA1",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[3.3, 4.05]]
+    },
+    {
+      "className": "tpB1",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[18.299999999999997, 19.049999999999997]]
+    },
+    {
+      "className": "tpA2",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[4.1000000000000005, 4.8500000000000005]]
+    },
+    {
+      "className": "tpB2",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[19.099999999999998, 19.849999999999998]]
+    },
+    {
+      "className": "tpA3",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[4.9, 5.65]]
+    },
+    {
+      "className": "tpB3",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[19.9, 20.65]]
+    },
+    {
+      "className": "tpA4",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[5.7, 6.45]]
+    },
+    {
+      "className": "tpB4",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[20.7, 21.45]]
+    },
+    {
+      "className": "xh",
+      "frames": [
+        {
+          "at": 2.2,
+          "px": 620,
+          "py": 0
+        },
+        {
+          "at": 2.6,
+          "px": 760,
+          "py": 0
+        },
+        {
+          "at": 3.4,
+          "px": 950,
+          "py": 0
+        },
+        {
+          "at": 4.2,
+          "px": 1140,
+          "py": 0
+        },
+        {
+          "at": 5.0,
+          "px": 1330,
+          "py": 0
+        },
+        {
+          "at": 5.8,
+          "px": 1470,
+          "py": 0
+        },
+        {
+          "at": 17.4,
+          "px": 620,
+          "py": 0
+        },
+        {
+          "at": 17.6,
+          "px": 760,
+          "py": 0
+        },
+        {
+          "at": 18.4,
+          "px": 950,
+          "py": 0
+        },
+        {
+          "at": 19.2,
+          "px": 1140,
+          "py": 0
+        },
+        {
+          "at": 20.0,
+          "px": 1330,
+          "py": 0
+        },
+        {
+          "at": 20.8,
+          "px": 1470,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "dot",
+      "frames": [
+        {
+          "at": 2.2,
+          "px": 0,
+          "py": 715
+        },
+        {
+          "at": 2.6,
+          "px": 0,
+          "py": 597.6923076923077
+        },
+        {
+          "at": 3.4,
+          "px": 0,
+          "py": 560.0
+        },
+        {
+          "at": 4.2,
+          "px": 0,
+          "py": 562.2727272727273
+        },
+        {
+          "at": 5.0,
+          "px": 0,
+          "py": 645.0
+        },
+        {
+          "at": 5.8,
+          "px": 0,
+          "py": 725.0
+        },
+        {
+          "at": 17.4,
+          "px": 0,
+          "py": 566
+        },
+        {
+          "at": 17.6,
+          "px": 0,
+          "py": 696.9230769230769
+        },
+        {
+          "at": 18.4,
+          "px": 0,
+          "py": 650.0
+        },
+        {
+          "at": 19.2,
+          "px": 0,
+          "py": 600.9090909090909
+        },
+        {
+          "at": 20.0,
+          "px": 0,
+          "py": 582.5
+        },
+        {
+          "at": 20.8,
+          "px": 0,
+          "py": 568.0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "astroke3",
+      "ease": "linear",
+      "frames": [
+        [0, "#33b5d6"],
+        [15.4, "#33b5d6"],
+        [15.8, "#c58be0"],
+        [22.2, "#c58be0"],
+        [22.599999999999998, "#33b5d6"],
+        [25, "#33b5d6"]
+      ],
+      "kind": "paint",
+      "property": "stroke"
+    }
+  ],
+  "views": {
+    "a": {
+      "px": 800,
+      "py": 600,
+      "scale": 0.5
+    }
+  }
+}

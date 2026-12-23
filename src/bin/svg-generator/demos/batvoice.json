@@ -1,0 +1,539 @@
+{
+  "background": "#0f172a",
+  "camera": [
+    {
+      "at": 0.0,
+      "view": "overview"
+    },
+    {
+      "at": 1.2,
+      "view": "overview"
+    },
+    {
+      "at": 2.8,
+      "view": "filters"
+    },
+    {
+      "at": 4.5,
+      "view": "filters"
+    },
+    {
+      "at": 5.8,
+      "view": "sections"
+    },
+    {
+      "at": 8.3,
+      "view": "sections"
+    },
+    {
+      "at": 9.6,
+      "view": "chart"
+    },
+    {
+      "at": 12.6,
+      "view": "chart"
+    },
+    {
+      "at": 14.0,
+      "view": "filters"
+    },
+    {
+      "at": 15.4,
+      "view": "filters"
+    },
+    {
+      "at": 17.6,
+      "view": "overview"
+    },
+    {
+      "at": 20.0,
+      "view": "overview"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 3.0,
+      "px": 432,
+      "py": 186,
+      "hover": {
+        "px": 352.8,
+        "py": 167.4,
+        "width": 133.9,
+        "height": 33.0,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 2.6
+      }
+    },
+    {
+      "at": 4.1,
+      "px": 470,
+      "py": 436,
+      "hover": {
+        "px": 452.8,
+        "py": 420.4,
+        "width": 34.8,
+        "height": 33.0,
+        "fill": "#00305a",
+        "opacity": 0.3,
+        "radius": 2.6
+      }
+    },
+    {
+      "at": 14.2,
+      "px": 432,
+      "py": 186,
+      "hover": {
+        "px": 352.8,
+        "py": 167.4,
+        "width": 133.9,
+        "height": 33.0,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 2.6
+      }
+    },
+    {
+      "at": 15.1,
+      "px": 470,
+      "py": 436,
+      "hover": {
+        "px": 452.8,
+        "py": 420.4,
+        "width": 34.8,
+        "height": 33.0,
+        "fill": "#00305a",
+        "opacity": 0.3,
+        "radius": 2.6
+      }
+    }
+  ],
+  "crop": {
+    "left": 212,
+    "right": 211
+  },
+  "cursor": {
+    "part": "hand",
+    "scale": 2.1,
+    "steps": [
+      {
+        "at": 0.0,
+        "px": 1480,
+        "py": 560
+      },
+      {
+        "at": 1.2,
+        "px": 1480,
+        "py": 560
+      },
+      {
+        "at": 2.9,
+        "px": 432,
+        "py": 186
+      },
+      {
+        "at": 3.4,
+        "px": 432,
+        "py": 186
+      },
+      {
+        "at": 4.0,
+        "px": 470,
+        "py": 436
+      },
+      {
+        "at": 4.5,
+        "px": 470,
+        "py": 436
+      },
+      {
+        "at": 5.8,
+        "px": 1100,
+        "py": 458
+      },
+      {
+        "at": 7.3,
+        "px": 1100,
+        "py": 458
+      },
+      {
+        "at": 7.64,
+        "px": 1250,
+        "py": 560
+      },
+      {
+        "at": 8.3,
+        "px": 1250,
+        "py": 560
+      },
+      {
+        "scrub": true
+      },
+      {
+        "at": 14.0,
+        "px": 432,
+        "py": 186
+      },
+      {
+        "at": 14.6,
+        "px": 432,
+        "py": 186
+      },
+      {
+        "at": 15.0,
+        "px": 470,
+        "py": 436
+      },
+      {
+        "at": 15.4,
+        "px": 470,
+        "py": 436
+      },
+      {
+        "at": 17.6,
+        "px": 1480,
+        "py": 560
+      }
+    ],
+    "tip": {
+      "px": 1106.7,
+      "py": 460.2
+    }
+  },
+  "duration": 20,
+  "edits": [
+    {
+      "attrs": "class=\"b0\"",
+      "find": "d=\"M761 443h389v30H761z\"",
+      "op": "mark"
+    },
+    {
+      "attrs": "class=\"b1\"",
+      "find": "d=\"M761 493h565v30H761z\"",
+      "op": "mark"
+    },
+    {
+      "attrs": "class=\"b2\"",
+      "find": "d=\"M761 543h526v30H761z\"",
+      "op": "mark"
+    },
+    {
+      "attrs": "class=\"b3\"",
+      "find": "d=\"M761 593h501v30H761z\"",
+      "op": "mark"
+    },
+    {
+      "attrs": "class=\"line\" pathLength=\"1000\"",
+      "find": "d=\"M662 800c",
+      "op": "mark"
+    },
+    {
+      "find": "d=\"M1109.57 465.835",
+      "keep": "hand",
+      "op": "cut"
+    },
+    {
+      "find": "d=\"M1106.735 460.22",
+      "keep": "hand",
+      "op": "cut"
+    },
+    {
+      "find": "d=\"M761 416v7",
+      "op": "cut"
+    },
+    {
+      "find": "d=\"M0 1106h",
+      "op": "cut"
+    },
+    {
+      "find": "d=\"M0 1108h",
+      "op": "cut"
+    },
+    {
+      "find": ">43%</text>",
+      "op": "cut"
+    },
+    {
+      "find": ">03/01/2021</text>",
+      "op": "cut"
+    },
+    {
+      "dx": 212,
+      "find": "d=\"M23.9 5.1",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "find": "<text x=\"1804\"",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "find": "d=\"M1826.5",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "find": "<circle cx=\"1833\"",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "find": "<circle cx=\"1875\"",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "find": "<text x=\"1875\"",
+      "op": "shift"
+    },
+    {
+      "dx": -211,
+      "from": "<circle cx=\"1853\" cy=\"1058.5\" r=\"32.6\"",
+      "op": "wrap",
+      "to": "d=\"M1843 1060q10 6 20 0\""
+    }
+  ],
+  "label": "Démo de Batvoice : on filtre la période, on lance la recherche, on survole les sections, on parcourt l’évolution des scores, puis on revient à la vue d’ensemble",
+  "output": "public/work/batvoice-demo.svg",
+  "overlays": [
+    "<text class=\"d1\" x=\"361\" y=\"189\" fill=\"#444\" font-size=\"15\">03/01/2021</text><text class=\"d2\" x=\"361\" y=\"189\" fill=\"#444\" font-size=\"15\" opacity=\"0\">10/01/2021</text>",
+    "<rect class=\"ring\" x=\"353.5\" y=\"168.5\" width=\"133\" height=\"32\" fill=\"none\" stroke=\"#03a9f4\" stroke-width=\"2.4\" rx=\"2\" opacity=\"0\"/>",
+    "<rect class=\"press\" x=\"452\" y=\"419\" width=\"36\" height=\"34\" fill=\"#0288d1\" rx=\"2\" opacity=\"0\"/>",
+    "<path class=\"mkb\" fill=\"none\" stroke=\"#bdbdbd\" d=\"M761 416v7h590v-7\" opacity=\"0\"/>",
+    "<g class=\"mk\" opacity=\"0\"><path fill=\"none\" stroke=\"#bdbdbd\" d=\"M1150 416v7\"/><text class=\"mkA\" x=\"1150\" y=\"414\" fill=\"#333\" font-size=\"16\" text-anchor=\"middle\">52%</text><text class=\"mkB\" x=\"1150\" y=\"414\" fill=\"#333\" font-size=\"16\" text-anchor=\"middle\" opacity=\"0\">62%</text></g>",
+    "{{scrub}}",
+    "{{clicks}}"
+  ],
+  "ripple": {
+    "color": "#03a9f4",
+    "grow": 0.32,
+    "opacity": 0.55,
+    "radius": 44
+  },
+  "scrub": {
+    "count": 36,
+    "curve": "M662 800c",
+    "date": {
+      "locale": "fr-FR",
+      "px": 661,
+      "pxPerDay": 17.928571428571427,
+      "start": "2021-01-03"
+    },
+    "end": 12.4,
+    "fadeIn": 0.04,
+    "fadeOut": 0.12,
+    "from": 672.2,
+    "guide": {
+      "bottom": 1020,
+      "top": 719
+    },
+    "hold": 0.12,
+    "lead": 0.1,
+    "start": 9.8,
+    "style": {
+      "accent": "#03a9f4",
+      "ink": "#333",
+      "muted": "#757575",
+      "rule": "#9e9e9e"
+    },
+    "tip": {
+      "height": 50,
+      "offset": 18,
+      "width": 128
+    },
+    "to": 1440,
+    "value": {
+      "label": "Score {value}",
+      "pxPerUnit": 3.338,
+      "py": 1020
+    },
+    "pointer": {
+      "drift": 14,
+      "py": 850
+    }
+  },
+  "source": "src/bin/svg-generator/demos/batvoice.svg",
+  "title": "Démo de Batvoice : filtrer la période, survoler les sections, parcourir l’évolution des scores",
+  "tracks": [
+    {
+      "axis": "x",
+      "className": "b0",
+      "frames": [
+        [0, 1],
+        [4.2, 1],
+        [5.4, 1.208],
+        [15.3, 1.208],
+        [16.4, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "b1",
+      "frames": [
+        [0, 1],
+        [4.2, 1],
+        [5.4, 0.761],
+        [15.3, 0.761],
+        [16.4, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "b2",
+      "frames": [
+        [0, 1],
+        [4.2, 1],
+        [5.4, 1.065],
+        [15.3, 1.065],
+        [16.4, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "axis": "x",
+      "className": "b3",
+      "frames": [
+        [0, 1],
+        [4.2, 1],
+        [5.4, 0.758],
+        [15.3, 0.758],
+        [16.4, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "className": "line",
+      "kind": "draw",
+      "redraws": [
+        [4.2, 6.0],
+        [15.3, 17.0]
+      ]
+    },
+    {
+      "className": "mkb",
+      "fade": 0.14,
+      "kind": "show",
+      "windows": [[5.92, 8.32]]
+    },
+    {
+      "className": "mk",
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "px": 81,
+          "py": 0
+        },
+        {
+          "at": 5.8,
+          "opacity": 0,
+          "px": 81,
+          "py": 0
+        },
+        {
+          "at": 5.92,
+          "opacity": 1,
+          "px": 81,
+          "py": 0
+        },
+        {
+          "at": 7.4,
+          "opacity": 1,
+          "px": 81,
+          "py": 0
+        },
+        {
+          "at": 7.7,
+          "opacity": 1,
+          "px": 171,
+          "py": 0
+        },
+        {
+          "at": 8.32,
+          "opacity": 1,
+          "px": 171,
+          "py": 0
+        },
+        {
+          "at": 8.46,
+          "opacity": 0,
+          "px": 171,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "mkA",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0.0, 7.64],
+        [8.46, 20.0]
+      ]
+    },
+    {
+      "className": "mkB",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [[7.72, 8.38]]
+    },
+    {
+      "className": "d1",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0.0, 3.28],
+        [14.52, 20.0]
+      ]
+    },
+    {
+      "className": "d2",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [[3.32, 14.48]]
+    },
+    {
+      "className": "ring",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [3.0, 3.96],
+        [14.2, 15.0]
+      ]
+    },
+    {
+      "className": "press",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [4.12, 4.52],
+        [15.12, 15.52]
+      ]
+    }
+  ],
+  "views": {
+    "chart": {
+      "px": 1050,
+      "py": 728,
+      "scale": 0.8
+    },
+    "filters": {
+      "px": 565,
+      "py": 330,
+      "scale": 1.15
+    },
+    "sections": {
+      "px": 1000,
+      "py": 520,
+      "scale": 0.85
+    }
+  }
+}

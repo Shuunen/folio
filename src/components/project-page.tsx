@@ -10,6 +10,7 @@ import { BrowserFrame } from './browser-frame.tsx'
 import { Button } from './button.tsx'
 import { Chip } from './chip.tsx'
 import { Container } from './container.tsx'
+import { DetailShot } from './detail-shot.tsx'
 import { Eyebrow } from './eyebrow.tsx'
 
 type ProjectPageProps = { item: TimelineItem; lang: Language; tags?: readonly string[] }
@@ -81,7 +82,7 @@ export function ProjectPage({ item, lang, tags }: ProjectPageProps) {
       </div>
       {item.image !== undefined && (
         <BrowserFrame address={app === undefined ? (link ?? item.caption) : appAddress(app)}>
-          <img alt="" height={720} className="block max-h-144 w-full object-cover" src={item.image} width={1280} style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }} />
+          <DetailShot alt="" className="block w-full" lang={lang} source={item.image} style={{ background: item.surface ?? 'var(--paper-deep)', objectPosition: item.imagePosition ?? 'center top' }} />
         </BrowserFrame>
       )}
     </Container>

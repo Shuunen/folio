@@ -1,32 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Regex Converter demo: enabling rules live-updates the output">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Regex Converter: two rules are switched on one after the other and the output is rewritten live">
 <title>Regex Converter demo</title>
 <style>
-.m{font:15px ui-monospace,Menlo,Consolas,monospace;fill:#18181b}
-.h{font:600 14px system-ui,sans-serif;fill:#3b82f6}
-.h2{font:600 14px system-ui,sans-serif;fill:#0d9488}
-.t{font:700 32px system-ui,sans-serif;fill:#18181b}
-.sw,.kn,.o1,.o2,.o3,.r2,.r3{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-.sw{fill:#d4d4d8}
-.s1{fill:#3b82f6}
-.s2{animation-name:swc2}.s3{animation-name:swc3}
-.s2k{animation-name:kn2}.s3k{animation-name:kn3}
-@keyframes swc2{0%,27%{fill:#d4d4d8}31%,97%{fill:#3b82f6}100%{fill:#d4d4d8}}
-@keyframes swc3{0%,57%{fill:#d4d4d8}61%,97%{fill:#3b82f6}100%{fill:#d4d4d8}}
-@keyframes kn2{0%,27%{transform:translateX(0)}31%,97%{transform:translateX(20px)}100%{transform:translateX(0)}}
-@keyframes kn3{0%,57%{transform:translateX(0)}61%,97%{transform:translateX(20px)}100%{transform:translateX(0)}}
-.o1{animation-name:a1}.o2{animation-name:a2}.o3{animation-name:a3}
-@keyframes a1{0%,26%{opacity:1}29%,97%{opacity:0}100%{opacity:1}}
-@keyframes a2{0%,26%{opacity:0}29%,56%{opacity:1}59%,100%{opacity:0}}
-@keyframes a3{0%,56%{opacity:0}59%,95%{opacity:1}98%,100%{opacity:0}}
-.r2{animation-name:p2}.r3{animation-name:p3}
-@keyframes p2{0%,22%{opacity:.55}27%,40%{opacity:1}45%,100%{opacity:.55}}
-@keyframes p3{0%,52%{opacity:.55}57%,70%{opacity:1}75%,100%{opacity:.55}}
-.cur{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+@keyframes camera{0%{transform:translate(0px,0px) scale(1)}100%{transform:translate(0px,0px) scale(1)}}
+.camera{animation:camera 12s infinite cubic-bezier(.45,0,.25,1);transform-origin:0 0}
+@keyframes cursor{0%{transform:translate(640px,520px)}15%{transform:translate(640px,520px)}22.5%{transform:translate(73px,404.4px)}36.667%{transform:translate(73px,404.4px)}51.667%{transform:translate(73px,461.3px)}62.5%{transform:translate(73px,461.3px)}69.167%{transform:translate(520px,230px)}90%{transform:translate(640px,520px)}100%{transform:translate(640px,520px)}}
+.cursor{animation:cursor 12s infinite cubic-bezier(.45,0,.25,1)}
+@keyframes cursorHand{0%{opacity:0}21.75%{opacity:0}22.083%{opacity:1}32.917%{opacity:1}33.25%{opacity:0}50.917%{opacity:0}51.25%{opacity:1}62.917%{opacity:1}63.25%{opacity:0}100%{opacity:0}}
+.cursorHand{animation:cursorHand 12s infinite linear}
+@keyframes cursorBase{0%{opacity:1}22.083%{opacity:1}22.417%{opacity:0}32.583%{opacity:0}32.917%{opacity:1}51.25%{opacity:1}51.583%{opacity:0}62.583%{opacity:0}62.917%{opacity:1}100%{opacity:1}}
+.cursorBase{animation:cursorBase 12s infinite linear}
+@keyframes click0{0%{opacity:0;transform:scale(.2)}26.917%{opacity:0;transform:scale(.2)}27%{opacity:0.45;transform:scale(.3)}31.167%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.2)}}
+.click0{animation:click0 12s infinite ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes click1{0%{opacity:0;transform:scale(.2)}56.917%{opacity:0;transform:scale(.2)}57%{opacity:0.45;transform:scale(.3)}61.167%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.2)}}
+.click1{animation:click1 12s infinite ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes hover0{0%{opacity:0}21.833%{opacity:0}22.5%{opacity:1}31.25%{opacity:1}31.917%{opacity:0}100%{opacity:0}}
+.hover0{animation:hover0 12s infinite linear}
+@keyframes hover1{0%{opacity:0}51%{opacity:0}51.667%{opacity:1}60.417%{opacity:1}61.083%{opacity:0}100%{opacity:0}}
+.hover1{animation:hover1 12s infinite linear}
+@keyframes o1{0%{opacity:1}27.5%{opacity:1}28.5%{opacity:0}96.5%{opacity:0}97.5%{opacity:1}100%{opacity:1}}
+.o1{animation:o1 12s infinite linear}
+@keyframes o2{0%{opacity:0}26.5%{opacity:0}27.5%{opacity:1}58.333%{opacity:1}59.333%{opacity:0}100%{opacity:0}}
+.o2{animation:o2 12s infinite linear}
+@keyframes o3{0%{opacity:0}57.333%{opacity:0}58.333%{opacity:1}97.5%{opacity:1}98.5%{opacity:0}100%{opacity:0}}
+.o3{animation:o3 12s infinite linear}
+@keyframes blink{0%{opacity:1}4.167%{opacity:1}4.25%{opacity:0}8.25%{opacity:0}8.333%{opacity:1}12.5%{opacity:1}12.583%{opacity:0}16.583%{opacity:0}16.667%{opacity:1}20.833%{opacity:1}20.917%{opacity:0}24.917%{opacity:0}25%{opacity:1}29.167%{opacity:1}29.25%{opacity:0}33.25%{opacity:0}33.333%{opacity:1}37.5%{opacity:1}37.583%{opacity:0}41.583%{opacity:0}41.667%{opacity:1}45.833%{opacity:1}45.917%{opacity:0}49.917%{opacity:0}50%{opacity:1}54.167%{opacity:1}54.25%{opacity:0}58.25%{opacity:0}58.333%{opacity:1}62.5%{opacity:1}62.583%{opacity:0}66.583%{opacity:0}66.667%{opacity:1}70.833%{opacity:1}70.917%{opacity:0}74.917%{opacity:0}75%{opacity:1}79.167%{opacity:1}79.25%{opacity:0}83.25%{opacity:0}83.333%{opacity:1}87.5%{opacity:1}87.583%{opacity:0}91.583%{opacity:0}91.667%{opacity:1}95.833%{opacity:1}95.917%{opacity:0}99.917%{opacity:0}100%{opacity:1}}
+.blink{animation:blink 12s infinite linear}
+@keyframes sw2{0%{fill:#d4d4d8}27%{fill:#d4d4d8}29.167%{fill:#3b82f6}97%{fill:#3b82f6}99.167%{fill:#d4d4d8}100%{fill:#d4d4d8}}
+.sw2{animation:sw2 12s infinite linear}
+@keyframes kn2{0%{transform:translate(0px,0px)}27%{transform:translate(0px,0px)}29.167%{transform:translate(20px,0px)}97%{transform:translate(20px,0px)}99.167%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+.kn2{animation:kn2 12s infinite cubic-bezier(.45,0,.25,1)}
+@keyframes sw3{0%{fill:#d4d4d8}57%{fill:#d4d4d8}59.167%{fill:#3b82f6}97%{fill:#3b82f6}99.167%{fill:#d4d4d8}100%{fill:#d4d4d8}}
+.sw3{animation:sw3 12s infinite linear}
+@keyframes kn3{0%{transform:translate(0px,0px)}57%{transform:translate(0px,0px)}59.167%{transform:translate(20px,0px)}97%{transform:translate(20px,0px)}99.167%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+.kn3{animation:kn3 12s infinite cubic-bezier(.45,0,.25,1)}
+@keyframes r2{0%{opacity:0.55;transform:translate(0px,0px)}22%{opacity:0.55;transform:translate(0px,0px)}27%{opacity:1;transform:translate(0px,0px)}40.333%{opacity:1;transform:translate(0px,0px)}45.333%{opacity:0.55;transform:translate(0px,0px)}100%{opacity:0.55;transform:translate(0px,0px)}}
+.r2{animation:r2 12s infinite cubic-bezier(.45,0,.25,1)}
+@keyframes r3{0%{opacity:0.55;transform:translate(0px,0px)}52%{opacity:0.55;transform:translate(0px,0px)}57%{opacity:1;transform:translate(0px,0px)}70.333%{opacity:1;transform:translate(0px,0px)}75.333%{opacity:0.55;transform:translate(0px,0px)}100%{opacity:0.55;transform:translate(0px,0px)}}
+.r3{animation:r3 12s infinite cubic-bezier(.45,0,.25,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
-<rect width="900" height="480" rx="16" fill="url(#bg)"/>
-<text x="450" y="52" text-anchor="middle" class="t">Regex <tspan fill="#0d9488">Converter</tspan><tspan class="cur" fill="#3b82f6">|</tspan></text>
+<rect width="800" height="600" fill="#dbeafe"/>
+<clipPath id="window"><rect width="800" height="600"/></clipPath><g clip-path="url(#window)"><g class="camera"><g transform="translate(0 0) scale(1)"><g font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<style>.m{font:15px ui-monospace,Menlo,Consolas,monospace;fill:#18181b}.h{font:600 14px system-ui,sans-serif;fill:#3b82f6}.h2{font:600 14px system-ui,sans-serif;fill:#0d9488}.t{font:700 32px system-ui,sans-serif;fill:#18181b}</style><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+<rect width="800" height="600" rx="16" fill="url(#bg)"/><g transform="translate(0 86) scale(.889)">
+<text x="450" y="52" text-anchor="middle" class="t">Regex <tspan fill="#0d9488">Converter</tspan><tspan class="blink" fill="#3b82f6">|</tspan></text>
 <text x="40" y="92" class="h">input</text>
 <text x="470" y="92" class="h2">output</text>
 <rect x="40" y="102" width="390" height="120" rx="12" fill="#fff" stroke="#e4e4e7"/>
@@ -39,7 +56,7 @@
 
 <g>
 <rect x="40" y="268" width="820" height="52" rx="12" fill="#fff" stroke="#e4e4e7"/>
-<g transform="translate(60,282)"><rect class="sw s1" width="44" height="24" rx="12"/><circle cx="32" cy="12" r="9" fill="#fff"/></g>
+<g transform="translate(60,282)"><rect fill="#3b82f6" width="44" height="24" rx="12"/><circle cx="32" cy="12" r="9" fill="#fff"/></g>
 <rect x="130" y="277" width="320" height="34" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
 <text x="144" y="299" class="m">\.</text>
 <text x="470" y="300" class="m" fill="#a1a1aa">→</text>
@@ -50,7 +67,7 @@
 
 <g class="r2">
 <rect x="40" y="332" width="820" height="52" rx="12" fill="#fff" stroke="#e4e4e7"/>
-<g transform="translate(60,346)"><rect class="sw s2" width="44" height="24" rx="12"/><circle class="kn s2k" cx="12" cy="12" r="9" fill="#fff"/></g>
+<g transform="translate(60,346)"><rect class="sw2" fill="#d4d4d8" width="44" height="24" rx="12"/><circle class="kn2" cx="12" cy="12" r="9" fill="#fff"/></g>
 <rect x="130" y="341" width="320" height="34" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
 <text x="144" y="363" class="m">right</text>
 <text x="470" y="364" class="m" fill="#a1a1aa">→</text>
@@ -61,7 +78,7 @@
 
 <g class="r3">
 <rect x="40" y="396" width="820" height="52" rx="12" fill="#fff" stroke="#e4e4e7"/>
-<g transform="translate(60,410)"><rect class="sw s3" width="44" height="24" rx="12"/><circle class="kn s3k" cx="12" cy="12" r="9" fill="#fff"/></g>
+<g transform="translate(60,410)"><rect class="sw3" fill="#d4d4d8" width="44" height="24" rx="12"/><circle class="kn3" cx="12" cy="12" r="9" fill="#fff"/></g>
 <rect x="130" y="405" width="320" height="34" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
 <text x="144" y="427" class="m">([A-Z])</text>
 <text x="470" y="428" class="m" fill="#a1a1aa">→</text>
@@ -69,4 +86,9 @@
 <text x="514" y="427" class="m">- $1</text>
 <text x="822" y="429" font-size="20" fill="#dc2626" text-anchor="middle">×</text>
 </g>
+</g>
+
+<rect class="hover0" x="35.6" y="381.1" width="729" height="46.2" rx="10.7" fill="#3b82f6" fill-opacity="0.1" opacity="0"/><rect class="hover1" x="35.6" y="438" width="729" height="46.2" rx="10.7" fill="#3b82f6" fill-opacity="0.1" opacity="0"/><circle class="click0" cx="73" cy="404.4" r="20" fill="#3b82f6" opacity="0"/><circle class="click1" cx="73" cy="461.3" r="20" fill="#3b82f6" opacity="0"/>
+<g class="cursor" style="transform:translate(640px,520px)"><g transform="scale(1.3) translate(0 0)"><g class="cursorBase"><path d="M0 0v19l5-4.5 3.5 7.5 3-1.5-3.5-7h6.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></g><g class="cursorHand" opacity="0"><g transform="translate(-1106.7 -460.2)"><path fill="#fff" d="M1109.57 465.835v-4.4a2.835 2.835 0 1 0-5.67 0v10.5997l-2.5223-2.5224a2.4575 2.4575 0 0 0-3.8443 3.0003l4.0354 6.7278 1.9683 3.9366a2.43 2.43 0 0 0 2.174 1.343h10.2093a2.43 2.43 0 0 0 2.1092-1.2247l2.26-3.9544a5.67 5.67 0 0 0 .7192-2.2502l.439-4.3983a3.24 3.24 0 0 0-3.2238-3.5624h-.9412a8 8 0 0 0-.3159-.4018c-.3094-.371-.8262-.9201-1.4256-1.1599-.5897-.2365-1.3705-.2138-1.876-.175l-.2138.0195a2.04 2.04 0 0 0-.9072-1.04 4.21 4.21 0 0 0-1.1955-.4666c-.5022-.1004-1.1972-.094-1.701-.0745zm3.3923 3.2804"/><path fill="#222" d="M1106.735 460.22a1.215 1.215 0 0 1 1.215 1.215v10.125a.81.81 0 0 0 1.62 0v-4.1035l.1393-.0064c.5136-.0195 1.032-.013 1.322.0437.217.0437.4762.1555.7257.2948.1247.068.243.2382.243.5087v3.2627a.81.81 0 0 0 1.62 0v-2.5353l.1717-.0162c.512-.0389.9461-.0162 1.147.0648.1911.0745.486.3353.7873.6966.1312.1555.243.3078.324.4196v2.1805a.81.81 0 1 0 1.62 0v-1.62h.554a1.62 1.62 0 0 1 1.612 1.782l-.439 4.3983a4.05 4.05 0 0 1-.5136 1.6054l-2.26 3.956a.81.81 0 0 1-.703.4083h-10.2092a.81.81 0 0 1-.7242-.4471l-1.9958-3.9933-4.0695-6.7797a.8375.8375 0 0 1 1.3106-1.0222l3.9042 3.9042a.81.81 0 0 0 1.3835-.5719v-12.555a1.215 1.215 0 0 1 1.215-1.215m2.835 5.615v-4.4a2.835 2.835 0 1 0-5.67 0v10.5997l-2.5223-2.5224a2.4575 2.4575 0 0 0-3.8443 3.0003l4.0354 6.7278 1.9683 3.9366a2.43 2.43 0 0 0 2.174 1.343h10.2093a2.43 2.43 0 0 0 2.1092-1.2247l2.26-3.9544a5.67 5.67 0 0 0 .7192-2.2502l.439-4.3983a3.24 3.24 0 0 0-3.2238-3.5624h-.9412a8 8 0 0 0-.3159-.4018c-.3094-.371-.8262-.9201-1.4256-1.1599-.5897-.2365-1.3705-.2138-1.876-.175l-.2138.0195a2.04 2.04 0 0 0-.9072-1.04 4.21 4.21 0 0 0-1.1955-.4666c-.5022-.1004-1.1972-.094-1.701-.0745zm3.3923 3.2804"/></g></g></g></g>
+</g></g></g></g>
 </svg>

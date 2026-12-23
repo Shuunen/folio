@@ -37,7 +37,7 @@ describe.each(languages)('buildJourney in %s', lang => {
 
   it('links every side project to its page and describes it without a final period', () => {
     const projectRows = rows.filter(row => row.kind === 'project')
-    expect(projectRows).toHaveLength(13)
+    expect(projectRows).toHaveLength(14)
     for (const row of projectRows) {
       expect(row.url).toBe(`/${lang}/perso/${row.url.split('/').at(-2)}/`)
       expect(row.code).toBe(`https://github.com/Shuunen/${row.url.split('/').at(-2)}`)

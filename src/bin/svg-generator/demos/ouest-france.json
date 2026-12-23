@@ -1,0 +1,285 @@
+{
+  "background": "#ffffff",
+  "camera": [
+    {
+      "at": 0,
+      "view": "overview"
+    },
+    {
+      "at": 7.6,
+      "view": "overview"
+    },
+    {
+      "at": 8.2,
+      "view": "read"
+    },
+    {
+      "at": 14.2,
+      "view": "read"
+    },
+    {
+      "at": 15.0,
+      "view": "overview"
+    },
+    {
+      "at": 18,
+      "view": "overview"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 7.0,
+      "px": 322,
+      "py": 330,
+      "hover": {
+        "px": 26.3,
+        "py": 287.2,
+        "width": 771.4,
+        "height": 98.5,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 9.8
+      }
+    },
+    {
+      "at": 15.6,
+      "px": 656,
+      "py": 106,
+      "hover": {
+        "px": 541.6,
+        "py": 49.2,
+        "width": 223.2,
+        "height": 101.8,
+        "fill": "#000000",
+        "opacity": 0.06,
+        "radius": 13.1
+      }
+    }
+  ],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 1.6,
+    "steps": [
+      {
+        "at": 0,
+        "px": 1100,
+        "py": 640
+      },
+      {
+        "at": 1.2,
+        "px": 1100,
+        "py": 640
+      },
+      {
+        "at": 2.2,
+        "px": 420,
+        "py": 330
+      },
+      {
+        "at": 2.8,
+        "px": 440,
+        "py": 340
+      },
+      {
+        "at": 3.2,
+        "px": 700,
+        "py": 560
+      },
+      {
+        "at": 4.6,
+        "px": 300,
+        "py": 520
+      },
+      {
+        "at": 5.4,
+        "px": 280,
+        "py": 500
+      },
+      {
+        "at": 6.6,
+        "px": 330,
+        "py": 340
+      },
+      {
+        "at": 7.0,
+        "px": 322,
+        "py": 330
+      },
+      {
+        "at": 7.8,
+        "px": 900,
+        "py": 460
+      },
+      {
+        "at": 10.0,
+        "px": 700,
+        "py": 600
+      },
+      {
+        "at": 12.4,
+        "px": 760,
+        "py": 520
+      },
+      {
+        "at": 14.2,
+        "px": 740,
+        "py": 480
+      },
+      {
+        "at": 15.2,
+        "px": 656,
+        "py": 110
+      },
+      {
+        "at": 15.6,
+        "px": 656,
+        "py": 106
+      },
+      {
+        "at": 16.6,
+        "px": 1100,
+        "py": 640
+      },
+      {
+        "at": 18,
+        "px": 1100,
+        "py": 640
+      }
+    ],
+    "hand": [[6.6, 7.9]]
+  },
+  "duration": 18,
+  "label": "Ouest-France: a reader of the home page scrolls the headlines, opens the main article, reads it, scrolls down and back, then goes back to the home page through the logo",
+  "output": "public/work/ouest-france-demo.svg",
+  "overlays": ["{{clicks}}"],
+  "ripple": {
+    "color": "#1f2937",
+    "grow": 0.45,
+    "opacity": 0.35,
+    "radius": 30
+  },
+  "source": "src/bin/svg-generator/demos/ouest-france.svg",
+  "title": "Ouest-France demo",
+  "tracks": [
+    {
+      "className": "home",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [
+        [0, 7.1],
+        [15.7, 18]
+      ]
+    },
+    {
+      "className": "art",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[7.1, 15.7]]
+    },
+    {
+      "className": "stk",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [
+        [3.4, 6.1],
+        [8.9, 14.7]
+      ]
+    },
+    {
+      "className": "hs",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 2.8,
+          "px": 0,
+          "py": 0,
+          "ease": "cubic-bezier(0.44,-0.06,0.56,1.06)"
+        },
+        {
+          "at": 4.6,
+          "px": 0,
+          "py": -640.0
+        },
+        {
+          "at": 5.5,
+          "px": 0,
+          "py": -640,
+          "ease": "cubic-bezier(0.44,-0.06,0.56,1.06)"
+        },
+        {
+          "at": 6.9,
+          "px": 0,
+          "py": 0.0
+        },
+        {
+          "at": 18,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move",
+      "ease": "linear"
+    },
+    {
+      "className": "as",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.5,
+          "px": 0,
+          "py": 0,
+          "ease": "cubic-bezier(0.44,-0.06,0.56,1.06)"
+        },
+        {
+          "at": 10.6,
+          "px": 0,
+          "py": -520.0
+        },
+        {
+          "at": 11.1,
+          "px": 0,
+          "py": -520,
+          "ease": "cubic-bezier(0.44,-0.06,0.56,1.06)"
+        },
+        {
+          "at": 12.9,
+          "px": 0,
+          "py": -780.0
+        },
+        {
+          "at": 13.3,
+          "px": 0,
+          "py": -780,
+          "ease": "cubic-bezier(0.44,-0.06,0.56,1.06)"
+        },
+        {
+          "at": 15.0,
+          "px": 0,
+          "py": 0.0
+        },
+        {
+          "at": 18,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move",
+      "ease": "linear"
+    }
+  ],
+  "views": {
+    "read": {
+      "px": 480,
+      "py": 520,
+      "scale": 0.85
+    }
+  }
+}

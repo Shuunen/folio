@@ -32,6 +32,7 @@ catalog:
   astro: ^7.4.14
   bun: ^1.4.5
   clsx: ^2.1.1
+  lucide-react: ^1.95.0
   jsonresume-theme-berlin-grid: ^0.2.18
   jsonresume-theme-modern-classic: ^1.1.16
   knip: ~6.54.0
@@ -52,3 +53,4 @@ catalog:
 
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.3.8'
+  - lucide-react@1.95.0

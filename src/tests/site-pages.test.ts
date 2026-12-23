@@ -1,3 +1,4 @@
+import { DetailShot } from '../components/detail-shot.tsx'
 import { EducationSection } from '../components/education-section.tsx'
 import { ExperiencePage } from '../components/experience-page.tsx'
 import { HomePage } from '../components/home-page.tsx'
@@ -195,6 +196,23 @@ describe.each(languages)('the pages in %s', lang => {
 
   it('shows the page of every job', () => {
     for (const experience of buildExperiences(lang, today)) expect(show(ExperiencePage, { experience, lang })).toContain(experience.headline.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').slice(0, 10))
+  })
+})
+
+describe('DetailShot', () => {
+  it('gives a svg the bar of a player, hidden until the script knows the svg moves', () => {
+    const html = show(DetailShot, { alt: 'A demo', className: 'rounded', lang: 'en', source: '/projects/demo.svg' })
+    expect(html).toContain('<object')
+    expect(html).toContain('data-shot-bar')
+    expect(html).toContain('Play the animation')
+    expect(show(DetailShot, { alt: 'Une démo', className: 'rounded', lang: 'fr', source: '/projects/demo.svg' })).toContain('Lancer l’animation')
+  })
+
+  it('keeps a picture that is not a svg a plain 4:3 image', () => {
+    const html = show(DetailShot, { alt: 'A shot', className: 'rounded', lang: 'en', source: '/projects/shot.avif' })
+    expect(html).toContain('<img')
+    expect(html).toContain('aspect-4/3')
+    expect(html).not.toContain('data-shot-bar')
   })
 })
 

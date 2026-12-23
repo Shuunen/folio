@@ -3,6 +3,7 @@ import { journeyLink } from '../site/journey.ts'
 import { timelineBack } from '../site/timeline-back.ts'
 import { BackLink } from './back-link.tsx'
 import { Container } from './container.tsx'
+import { DetailShot } from './detail-shot.tsx'
 import { ExperienceBody } from './experience-body.tsx'
 import { ExperienceNav } from './experience-nav.tsx'
 import { ExperienceTop } from './experience-top.tsx'
@@ -24,12 +25,11 @@ export function ExperiencePage({ experience, lang }: ExperienceProps) {
       </BackLink>
       <ExperienceTop experience={experience} lang={lang} />
       {experience.image !== undefined && (
-        <img
-          height={720}
+        <DetailShot
           alt={text.shotAlt.replace('{company}', experience.caption)}
-          className="mb-12 block max-h-128 w-full rounded-3xl border border-rule object-cover"
-          src={experience.image}
-          width={1280}
+          className="mb-12 block w-full rounded-3xl border border-rule"
+          lang={lang}
+          source={experience.image}
           style={{ objectPosition: experience.imagePosition ?? 'center top' }}
         />
       )}

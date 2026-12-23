@@ -275,26 +275,25 @@ describe('JourneyPage', () => {
 })
 
 describe('JourneyCard', () => {
-  const full = { ...card, chips: ['React', 'PWA'], image: { position: 'left top', src: '/work/a.avif' }, logo: '/cv/icons/logo-niji.svg', metric: { label: 'people', value: '4' }, text: 'Some words' }
+  const full = { ...card, image: { position: 'left top', src: '/work/a.avif' }, text: 'Some words' }
 
-  it('puts the picture beside the words, with the logo, the figure and a link that stays on the site', () => {
+  it('puts the picture beside the words, with a link that stays on the site, and no logo, figure or tool', () => {
     const html = show(JourneyCard, { card: full })
     expect(html).toContain('href="/en/experiences/x/"')
     expect(html).not.toContain('_blank')
     expect(html).toContain('src="/work/a.avif"')
     expect(html).toContain('object-position:left top')
-    expect(html).toContain('logo-niji.svg')
     expect(html).toContain('Some words')
-    expect(html).toContain('>PWA</li>')
     expect(html).toContain('Client · 2025')
     expect(html).toContain('Read the experience →')
-    expect(html).toContain('<b class="mr-1 font-display text-base font-extrabold">4</b>')
+    expect(html).not.toContain('<li')
+    expect(html).not.toContain('<b ')
   })
 
   it('fills the width without a picture, and opens a link out of the site in a new tab', () => {
     const html = show(JourneyCard, { card: { ...card, external: true, href: 'https://acme.tld' } })
     expect(html).not.toContain('<img')
-    expect(html).toContain('md:col-span-5')
+    expect(html).toContain('md:col-span-2')
     expect(html).toContain('target="_blank"')
     expect(html).toContain('Read the experience ↗')
   })

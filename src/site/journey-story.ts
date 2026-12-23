@@ -20,6 +20,7 @@ export const story: Source[] = [
   { step: 'amundi-wesave' },
   { side: { repo: 'ging', title: 'GING', year: 2022 } },
   { step: 'unow' },
+  { side: { repo: 'recipes', title: 'Recipes', year: 2020 } },
   { step: 'euro-information' },
   { side: { repo: 'goals', title: 'Goals', year: 2018 } },
   { city: 'Nantes' },

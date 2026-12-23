@@ -6,7 +6,8 @@
     "@fontsource-variable/archivo": "catalog:",
     "@fontsource-variable/montserrat": "catalog:",
     "astro": "catalog:",
-    "clsx": "catalog:"
+    "clsx": "catalog:",
+    "lucide-react": "catalog:"
   },
   "description": "My personal portfolio",
   "devDependencies": {
