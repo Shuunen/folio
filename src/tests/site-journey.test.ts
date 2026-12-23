@@ -61,6 +61,12 @@ describe.each(languages)('buildJourney in %s', lang => {
     expect(jobs.slice(0, 4).map(job => job.repeated)).toStrictEqual([false, true, true, false])
   })
 
+  it('names the employer on every client of a run, not only on the first one', () => {
+    const run = rows.flatMap(row => (row.kind === 'step' && !row.study ? [row] : [])).slice(5, 10)
+    expect(run.map(job => job.employer?.name)).toStrictEqual(['Niji', 'Niji', 'Niji', 'Niji', 'Niji'])
+    expect(run.map(job => job.repeated)).toStrictEqual([false, true, true, true, true])
+  })
+
   it('marks the diplomas and the certifications as studies, and only them', () => {
     const steps = rows.filter(row => row.kind === 'step')
     expect(steps.filter(step => step.study)).toHaveLength(7)

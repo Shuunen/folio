@@ -1,6 +1,5 @@
 # TODOS
 
-- [ ] in all view we should (look at niji empty)
 - [ ] <https://humacode.fr/> points to Solo
 - [ ] link to page detail is not obvious in the timeline
 - [ ] page detail design ui/ux not ideal

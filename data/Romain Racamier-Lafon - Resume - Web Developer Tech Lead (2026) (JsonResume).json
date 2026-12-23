@@ -383,7 +383,7 @@
       "journey": {
         "year": 2022,
         "text": "Migration of the Nuxt front-end to TypeScript",
-        "meta": "Amundi group · 15 months",
+        "meta": "Amundi group",
         "employer": {
           "name": "WeSave"
         },
@@ -415,7 +415,7 @@
       "journey": {
         "year": 2018,
         "text": "Unified component catalogue, lyf.eu rebuilt in Nuxt",
-        "meta": "Tech lead · 4 years"
+        "meta": "Tech Lead & Mentor"
       }
     },
     {
@@ -437,6 +437,7 @@
           "name": "Enedis",
           "url": "https://www.enedis.fr",
           "journey": {
+            "months": 3,
             "year": 2017,
             "text": "Maintenance of an Ionic app on iOS and Android"
           }
@@ -446,6 +447,7 @@
           "name": "Auchan",
           "url": "https://www.auchan.fr",
           "journey": {
+            "months": 2,
             "year": 2018,
             "text": "DialogFlow chatbot and Vue.js for the online drive"
           }
@@ -455,6 +457,7 @@
           "name": "Système U",
           "url": "https://www.magasins-u.com",
           "journey": {
+            "months": 7,
             "year": 2017,
             "text": "Tablet management app for the employees"
           }
@@ -463,6 +466,7 @@
           "name": "Cipav",
           "url": "https://www.lacipav.fr",
           "journey": {
+            "months": 5,
             "year": 2016,
             "text": "Extranet rebuilt in Angular"
           }
@@ -471,9 +475,10 @@
           "name": "Verlingue Immobilier",
           "url": "https://www.verlingue.fr",
           "journey": {
+            "months": 3,
             "year": 2018,
             "text": "A professional subscription area built from scratch",
-            "meta": "Tech lead · 20 months"
+            "meta": "Tech lead"
           }
         }
       ],
@@ -488,11 +493,11 @@
       "description": "Full-time · On-site",
       "endDate": "2016-09-01",
       "highlights": [
-        "Front-end lead on the main project which lasted 2 years",
+        "Front-end lead on the main project",
         "Creation of web applications aimed at managing a catalog of telecom offers",
         "Setting up unit tests, E2E tests via PhantomJS and the coverage report",
         "Sent to Sydney, Australia for 6 weeks as emergency reinforcement to help the telecom operator Optus ship the rework of their website",
-        "Impact: reduced time spent handling offers over a 2-year project, positive adoption by internal users, stability secured by unit and E2E tests",
+        "Impact: reduced time spent handling offers, positive adoption by internal users, stability secured by unit and E2E tests",
         "Environment: JavaScript, Backbone.js, jQuery, RequireJS, HTML 5, CSS 3, Sass, Perforce"
       ],
       "image": "icons/logo-amdocs.svg",
@@ -504,7 +509,8 @@
           "journey": {
             "year": 2015,
             "text": "6-week reinforcement in Sydney to rebuild their site",
-            "meta": "Rennes IT services firm · 4 years",
+            "months": 12,
+            "meta": "Front-end Lead",
             "page": "niji"
           }
         }
@@ -520,8 +526,9 @@
       "startDate": "2014-04-01",
       "summary": "Employed by Niji and on assignment for their client Amdocs, I took charge of the front-end development of a main project aimed at optimizing the management of a telecom offer catalog.",
       "journey": {
+        "months": 17,
         "year": 2014,
-        "text": "Telecom offers catalogue, front-end lead for 2 years"
+        "text": "Telecom offers catalogue, front-end lead"
       }
     },
     {
@@ -544,7 +551,7 @@
       "journey": {
         "year": 2012,
         "text": "Drupal 7 rebuild of a national site, 3 themes delivered",
-        "meta": "Work-study · master’s 2nd year, 3 years in all"
+        "meta": "Work-study · master’s 2nd year"
       }
     },
     {
@@ -588,6 +595,7 @@
             "year": 2009,
             "text": "Pages and modules delivered to production",
             "name": "ANTS",
+            "months": 12,
             "meta": "Work-study · bachelor"
           }
         },
@@ -598,6 +606,7 @@
             "id": "defense-clubs",
             "year": 2010,
             "text": "Pages and modules delivered to production",
+            "months": 12,
             "meta": "Work-study · master’s 1st year"
           }
         }

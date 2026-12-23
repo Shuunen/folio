@@ -1,4 +1,4 @@
-import { monthsBetween, roundTenure } from '../site/tenure.ts'
+import { durationLabel, monthsBetween, roundTenure } from '../site/tenure.ts'
 
 describe('monthsBetween', () => {
   const today = new Date('2026-12-19T00:00:00Z')
@@ -47,5 +47,30 @@ describe('roundTenure', () => {
     [31, 'for over two and a half years'],
   ])('says %i months in English as "%s"', (months, expected) => {
     expect(roundTenure('en', months)).toBe(expected)
+  })
+})
+
+describe(durationLabel, () => {
+  const today = new Date('2026-12-19T00:00:00Z')
+
+  it.each([
+    ['one month', { months: 1 }, '1 mois'],
+    ['months, which win over the dates', { months: 12, start: '2025-03-01' }, '1 an'],
+    ['the dates of a job that ended', { end: '2025-02-01', start: '2024-11-01' }, '3 mois'],
+    ['a job in progress, until today', { start: '2025-03-01' }, '1 an 9 mois'],
+    ['several years', { months: 48 }, '4 ans'],
+  ])('tells %s', (_name, span, expected) => {
+    expect(durationLabel('fr', span, today)).toBe(expected)
+  })
+
+  it('speaks english too', () => {
+    expect(durationLabel('en', { months: 29 }, today)).toBe('2 years 5 months')
+  })
+
+  it.each([
+    ['nothing is known', {}],
+    ['zero months', { months: 0 }],
+  ])('says nothing when %s', (_name, span) => {
+    expect(durationLabel('en', span, today)).toBeUndefined()
   })
 })

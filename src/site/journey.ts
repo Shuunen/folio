@@ -6,6 +6,7 @@ import { journeyLabels } from './journey-labels.ts'
 import { story } from './journey-story.ts'
 import type { Language } from './language.ts'
 import { projects, type Project } from './projects.ts'
+import { durationLabel } from './tenure.ts'
 
 /** the cities lived in, each one opens a band of the page */
 export type CityName = 'Mayenne' | 'Nantes' | 'Rennes' | 'Strasbourg'
@@ -27,7 +28,22 @@ type JourneyEmployer = { meta: string; name: string; url?: string }
 export type JourneyRow =
   | { city: CityName; has: Record<'education' | 'perso' | 'work', boolean>; kind: 'city' }
   | { card: JourneyCard; code: string; description: string; host: string; kind: 'project'; title: string; url: string; year: number }
-  | { card: JourneyCard; employer?: JourneyEmployer; employerLabel?: string; employerName: string; kind: 'step'; label: string; name?: string; repeated?: boolean; study: boolean; text: string; url?: string; year: number }
+  | {
+      card: JourneyCard
+      duration?: string
+      employer?: JourneyEmployer
+      employerLabel?: string
+      employerName: string
+      kind: 'step'
+      label: string
+      name?: string
+      repeated?: boolean
+      role?: string
+      study: boolean
+      text: string
+      url?: string
+      year: number
+    }
 
 /** the photo behind the band of a city, and what the licence asks to credit */
 export type JourneyPhoto = { author: string; image: string; licence?: { name: string; url: string }; source: string; url: string }
@@ -66,6 +82,20 @@ function viewOf(row: Exclude<JourneyRow, { kind: 'city' }>) {
 }
 
 /**
+ * Give every job its employer, the clients that follow the first one inherit it, and flag the ones that repeat it: the view of the jobs alone, where they follow each other, writes it once.
+ * @param rows - the rows of the page, completed in place
+ */
+function shareEmployers(rows: JourneyRow[]) {
+  let previous: JourneyEmployer | undefined = undefined
+  for (const row of rows)
+    if (row.kind === 'step' && !row.study) {
+      if (row.employer === undefined && previous?.name === row.employerName) row.employer = previous
+      row.repeated = previous !== undefined && row.employer?.name === previous.name && row.employer.meta === previous.meta
+      previous = row.employer
+    }
+}
+
+/**
  * Build the rows of the page for a language, newest first.
  * @param lang - the language of the page
  * @param list - the side projects to read the descriptions from, the real ones by default
@@ -73,6 +103,7 @@ function viewOf(row: Exclude<JourneyRow, { kind: 'city' }>) {
  * @returns the city bands, the steps of the career and the side projects, in the order of the page
  */
 export function buildJourney(lang: Language, list: readonly Project[] = projects, resume: Resume = resumes[lang]): JourneyRow[] {
+  const today = new Date()
   const text = journeyLabels[lang]
   const labelOf = { certificate: text.journeyCertificate, client: text.journeyClient, degree: text.journeyDegree, project: text.journeyProject }
   const steps = journeySteps(resume)
@@ -89,10 +120,12 @@ export function buildJourney(lang: Language, list: readonly Project[] = projects
     }
     const step = steps.get(source.step)
     if (step === undefined) throw new Error(`journey: the step ${source.step} is not written in the resume`)
-    const { employer, employerName, label, name, page, text: words, url, year } = step
+    const { employer, employerName, label, name, page, role, span, text: words, url, year } = step
     const study = label === 'degree' || label === 'certificate'
     return {
       card: cards.step(step, labelOf[label]),
+      // only a job lasts a while worth telling, a study is dated by its year
+      duration: study ? undefined : durationLabel(lang, span, today),
       employer,
       // a school or an issuer is not an employer, so only the jobs tell who the employer is
       employerLabel: study ? undefined : text.journeyEmployer,
@@ -100,20 +133,14 @@ export function buildJourney(lang: Language, list: readonly Project[] = projects
       kind: 'step',
       label: labelOf[label],
       name,
+      role,
       study,
       text: words,
       url: page === undefined ? url : `/${lang}/experiences/${page}/`,
       year,
     }
   })
-  // in the view of the jobs alone, the jobs of one employer follow each other, so only the first one has to name it
-  let previous: string | undefined = undefined
-  for (const row of rows)
-    if (row.kind === 'step' && !row.study) {
-      const current: string | undefined = row.employer === undefined ? undefined : `${row.employer.name} ${row.employer.meta}`
-      row.repeated = current !== undefined && current === previous
-      previous = current
-    }
+  shareEmployers(rows)
   // a city band stays in a view only when something of that view happens in the city
   // rows before the first city band, there are none in the story, land in a scratch object
   let has: Extract<JourneyRow, { kind: 'city' }>['has'] = { education: false, perso: false, work: false }
@@ -198,4 +225,15 @@ export function journeyDelays(rows: readonly JourneyRow[]) {
     }
     return { delays, row }
   })
+}
+
+/**
+ * Write what a step says under its employer: the post and the duration on one line, then what the employer adds, unless that only says the post again.
+ * @param step - the post, the duration and the employer of the step
+ * @returns the first line, empty for a study, and the second one, undefined when there is nothing more to say
+ */
+export function stepLines(step: Pick<Extract<JourneyRow, { kind: 'step' }>, 'duration' | 'employer' | 'role'>) {
+  const { duration, employer, role } = step
+  const meta = employer?.meta.toLowerCase() === role?.toLowerCase() ? undefined : employer?.meta
+  return { details: [role, duration].filter(Boolean).join(' · '), meta }
 }

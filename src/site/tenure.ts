@@ -50,3 +50,26 @@ export function roundTenure(lang: Language, months: number) {
   if (rest < roundHalf) return `for over ${years === 1 ? 'a year and a half' : `${word(years)} and a half years`}`
   return `for almost ${unit(years + 1)}`
 }
+
+/** the words of a duration, one and several */
+const durationWords = {
+  en: { month: ['month', 'months'], year: ['year', 'years'] },
+  fr: { month: ['mois', 'mois'], year: ['an', 'ans'] },
+} as const
+
+/** how long a line of the timeline lasted: a number of months, or the dates of its job, without an end while it goes on */
+export type Span = { end?: string; months?: number; start?: string }
+
+/**
+ * Say exactly how long a line of the timeline lasted, like "1 an 9 mois".
+ * @param lang - the language of the page
+ * @param span - the months or the dates of the line, the months win over the dates
+ * @param today - the day the page is built, where a job in progress ends
+ * @returns the duration, undefined when the line tells none
+ */
+export function durationLabel(lang: Language, span: Span, today: Date) {
+  const words = durationWords[lang]
+  const count = (value: number, unit: keyof typeof words) => (value === 0 ? [] : [`${value} ${words[unit][value === 1 ? 0 : 1]}`])
+  const months = span.months ?? (span.start === undefined ? 0 : monthsBetween(span.start, span.end === undefined ? today : new Date(span.end)))
+  return [...count(Math.floor(months / monthsInYear), 'year'), ...count(months % monthsInYear, 'month')].join(' ') || undefined
+}

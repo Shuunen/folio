@@ -37,7 +37,19 @@ describe(journeySteps, () => {
   const steps = journeySteps(resume)
 
   it('names a job line after its job, links its page and takes the employer of the job', () => {
-    expect(steps.get('amdocs-rennes')).toStrictEqual({ employer: undefined, employerName: 'Niji', id: 'amdocs-rennes', label: 'client', name: 'Amdocs Rennes', page: 'amdocs-rennes', text: 'Catalogue', url: undefined, year: 2014 })
+    expect(steps.get('amdocs-rennes')).toStrictEqual({
+      employer: undefined,
+      employerName: 'Niji',
+      id: 'amdocs-rennes',
+      label: 'client',
+      name: 'Amdocs Rennes',
+      page: 'amdocs-rennes',
+      role: undefined,
+      span: { end: undefined, start: undefined },
+      text: 'Catalogue',
+      url: undefined,
+      year: 2014,
+    })
   })
 
   it('names a client line after its client, on the page and with the employer of its job', () => {
@@ -48,6 +60,8 @@ describe(journeySteps, () => {
       label: 'client',
       name: 'Optus',
       page: 'niji',
+      role: undefined,
+      span: {},
       text: 'Sydney',
       url: undefined,
       year: 2015,
@@ -63,6 +77,8 @@ describe(journeySteps, () => {
       label: 'project',
       name: 'Amundi WeSave',
       page: 'amundi-wesave',
+      role: undefined,
+      span: { end: undefined, start: undefined },
       text: 'TypeScript',
       url: undefined,
       year: 2022,
@@ -77,6 +93,8 @@ describe(journeySteps, () => {
       label: 'degree',
       name: undefined,
       page: undefined,
+      role: undefined,
+      span: {},
       text: 'Master',
       url: 'https://onisep.fr/master',
       year: 2011,
@@ -89,10 +107,37 @@ describe(journeySteps, () => {
       label: 'certificate',
       name: 'Tutor',
       page: undefined,
+      role: undefined,
+      span: {},
       text: 'Certified',
       url: 'https://unow.fr/tutor',
       year: 2020,
     })
+  })
+
+  it('tells how long a line lasted from the dates of its job, shared with its only client, unless the line says it', () => {
+    const work = [
+      { clients: [{ journey: { id: 'sole', text: 'A', year: 2011 }, name: 'Sole', url: '' }], endDate: '2012-10-01', name: 'Alone', startDate: '2011-10-01' },
+      {
+        clients: [
+          { journey: { id: 'short', months: 2, text: 'B', year: 2015 }, name: 'Short', url: '' },
+          { journey: { id: 'unknown', text: 'C', year: 2016 }, name: 'Unknown', url: '' },
+        ],
+        name: 'Many',
+        startDate: '2014-04-01',
+      },
+    ]
+    const dated = journeySteps({ basics, work })
+    expect(dated.get('sole')?.span).toStrictEqual({ end: '2012-10-01', start: '2011-10-01' })
+    expect(dated.get('short')?.span).toStrictEqual({ months: 2 })
+    expect(dated.get('unknown')?.span).toStrictEqual({})
+  })
+
+  it('keeps the post of a position, for the job and its clients', () => {
+    const work = [{ clients: [{ journey: { id: 'client', text: 'B', year: 2001 }, name: 'Client', url: '' }], journey: { id: 'job', text: 'A', year: 2000 }, name: 'Acme', position: 'Web Developer – Tech Lead' }]
+    const dated = journeySteps({ basics, work })
+    expect(dated.get('job')?.role).toBe('Tech Lead')
+    expect(dated.get('client')?.role).toBe('Tech Lead')
   })
 
   it('reads nothing from a resume that has no job, school or certificate', () => {

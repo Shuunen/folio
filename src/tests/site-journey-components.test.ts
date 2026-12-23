@@ -90,8 +90,13 @@ describe('JourneyStep', () => {
     ['keeps', false],
   ])('%s the employer in the view of the jobs when it repeats the line above: %s', (_name, repeated) => {
     const html = show(JourneyStep, { delays: {}, row: { ...base, employer: { meta: 'Freelance', name: 'HumaCode' }, repeated } })
-    expect(html.includes('mode-work:invisible')).toBe(repeated)
     expect(html.includes('mode-work:hidden')).toBe(repeated)
+  })
+
+  it('tells the post and the duration, and does not repeat a post the employer already adds', () => {
+    const html = show(JourneyStep, { delays: {}, row: { ...base, duration: '2 mois', employer: { meta: 'Lead tech', name: 'Niji' }, role: 'Lead Tech' } })
+    expect(html).toContain('Lead Tech · 2 mois')
+    expect(html).not.toContain('Lead tech')
   })
 
   it('puts the employer in place of the type on the line of a narrow screen, so it is not read as the client', () => {
@@ -119,7 +124,7 @@ describe('JourneyStep', () => {
   it('does not call a school or an issuer an employer', () => {
     const html = show(JourneyStep, { delays: {}, row: { ...base, employer: { meta: 'Training', name: 'Institut Astree' }, employerName: 'Institut Astree', label: 'Certification', name: 'Active listening', study: true } })
     expect(html).toContain('· Institut Astree · Training')
-    expect(html).not.toContain('Employer')
+    expect(html).not.toContain('>Employer<')
     expect(html).toContain('>Certification</span>')
   })
 

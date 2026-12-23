@@ -383,7 +383,7 @@
       "journey": {
         "year": 2022,
         "text": "Migration du front Nuxt vers TypeScript",
-        "meta": "Groupe Amundi · 15 mois",
+        "meta": "Groupe Amundi",
         "employer": {
           "name": "WeSave"
         },
@@ -415,7 +415,7 @@
       "journey": {
         "year": 2018,
         "text": "Catalogue de composants unifié, refonte de lyf.eu en Nuxt",
-        "meta": "Lead tech · 4 ans"
+        "meta": "Lead Tech & Tuteur"
       }
     },
     {
@@ -437,6 +437,7 @@
           "name": "Enedis",
           "url": "https://www.enedis.fr",
           "journey": {
+            "months": 3,
             "year": 2017,
             "text": "Maintenance d’une application Ionic iOS et Android"
           }
@@ -446,6 +447,7 @@
           "name": "Auchan",
           "url": "https://www.auchan.fr",
           "journey": {
+            "months": 2,
             "year": 2018,
             "text": "Chatbot DialogFlow et Vue.js pour le drive en ligne"
           }
@@ -455,6 +457,7 @@
           "name": "Système U",
           "url": "https://www.magasins-u.com",
           "journey": {
+            "months": 7,
             "year": 2017,
             "text": "Application de gestion sur tablette pour les employés"
           }
@@ -463,6 +466,7 @@
           "name": "Cipav",
           "url": "https://www.lacipav.fr",
           "journey": {
+            "months": 5,
             "year": 2016,
             "text": "Refonte de l’extranet en Angular"
           }
@@ -471,9 +475,10 @@
           "name": "Verlingue Immobilier",
           "url": "https://www.verlingue.fr",
           "journey": {
+            "months": 3,
             "year": 2018,
             "text": "Création d’un espace de souscription pro",
-            "meta": "Lead tech · 20 mois"
+            "meta": "Lead tech"
           }
         }
       ],
@@ -488,11 +493,11 @@
       "description": "CDI · Sur site",
       "endDate": "2016-09-01",
       "highlights": [
-        "Responsable Front-End sur le projet principal qui a duré 2 ans",
+        "Responsable Front-End sur le projet principal",
         "Réalisation de différentes applications web internes visant à gérer un catalogue d’offres télécoms",
         "Tests unitaires, tests E2E via PhantomJS et rapport de couverture",
         "Envoyé en renfort d’urgence pendant 6 semaines à Sydney, en Australie, pour aider l’opérateur télécom Optus à livrer la refonte de son site",
-        "Impact : temps de manipulation des offres réduit sur 2 ans, bonne adoption par les utilisateurs internes, stabilité sécurisée par les tests",
+        "Impact : temps de manipulation des offres réduit, bonne adoption par les utilisateurs internes, stabilité sécurisée par les tests",
         "Environnement : JavaScript, Backbone.js, jQuery, RequireJS, HTML 5, CSS 3, Sass, Perforce"
       ],
       "image": "icons/logo-amdocs.svg",
@@ -504,7 +509,8 @@
           "journey": {
             "year": 2015,
             "text": "Renfort de 6 semaines à Sydney pour la refonte de leur site",
-            "meta": "ESN rennaise · 4 ans",
+            "months": 12,
+            "meta": "Lead Front-end",
             "page": "niji"
           }
         }
@@ -520,8 +526,9 @@
       "startDate": "2014-04-01",
       "summary": "Salarié de Niji et en mission pour leur client Amdocs, j’ai pris en charge le développement Front-End de plusieurs projets.",
       "journey": {
+        "months": 17,
         "year": 2014,
-        "text": "Catalogue d’offres télécoms, front-end lead pendant 2 ans"
+        "text": "Catalogue d’offres télécoms, front-end lead"
       }
     },
     {
@@ -544,7 +551,7 @@
       "journey": {
         "year": 2012,
         "text": "Refonte Drupal 7 d’un site national, 3 thèmes livrés",
-        "meta": "Alternance · master 2, puis 3 ans en tout"
+        "meta": "Alternance · master 2"
       }
     },
     {
@@ -588,6 +595,7 @@
             "year": 2009,
             "text": "Pages et modules livrés en production",
             "name": "ANTS",
+            "months": 12,
             "meta": "Alternance · licence"
           }
         },
@@ -598,6 +606,7 @@
             "id": "defense-clubs",
             "year": 2010,
             "text": "Pages et modules livrés en production",
+            "months": 12,
             "meta": "Alternance · master 1"
           }
         }

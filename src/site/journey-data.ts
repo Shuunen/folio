@@ -1,6 +1,7 @@
 import { slugify } from 'shuutils'
 import type { Resume } from './content.ts'
 import { experienceSlug } from './experience.ts'
+import type { Span } from './tenure.ts'
 
 /** a line of the timeline as a resume writes it, on the job, the client, the school entry or the certificate it belongs to: what is missing is read from that entry */
 type JourneyData = {
@@ -10,15 +11,19 @@ type JourneyData = {
   id?: string
   /** only a project has none of the usual client label */
   label?: 'project'
-  /** the line under the employer, it makes the employer show */
+  /** what the employer adds, like Freelance, shown under the post and the duration, it makes the employer show, hidden when it only repeats the post */
   meta?: string
+  /** how long it lasted, only when the dates of the job do not say it, like for a client among others */
+  months?: number
   /** what differs from the name of the entry */
   name?: string
   /** the page of the job to link, when it is not the one of the entry */
   page?: string
+  /** what was done there, in one sentence, shown under the name, required */
   text: string
   /** the address to link, when it is not the one of the entry */
   url?: string
+  /** the year shown on the rail, usually the one the job, the client or the diploma started, required */
   year: number
 }
 
@@ -34,12 +39,15 @@ export type JourneyStep = {
   label: 'certificate' | 'client' | 'degree' | 'project'
   name?: string
   page?: string
+  /** the post held, without the trade it belongs to, like Lead Tech, none for a study */
+  role?: string
+  span: Span
   text: string
   url?: string
   year: number
 }
 
-type Base = { employer: { name: string; url?: string }; key: string; label: JourneyStep['label']; name?: string; page?: string; url?: string }
+type Base = { employer: { name: string; url?: string }; key: string; label: JourneyStep['label']; name?: string; page?: string; role?: string; span?: Span; url?: string }
 
 /**
  * Complete a line of a resume with what its entry knows.
@@ -57,6 +65,9 @@ function stepOf(row: JourneyData, id: string, base: Base): JourneyStep {
     label: row.label ?? base.label,
     name: row.name ?? base.name,
     page: row.page ?? base.page,
+    role: base.role,
+    // what the line tells wins over the dates of its job
+    span: row.months === undefined ? (base.span ?? {}) : { months: row.months },
     text: row.text,
     url: row.url ?? base.url,
     year: row.year,
@@ -80,8 +91,13 @@ export function journeySteps(resume: Resume) {
   for (const job of resume.work ?? []) {
     const name = job.name ?? ''
     const base: Base = { employer: job.employer ?? { name, url: job.url }, key: name, label: 'client', name, page: experienceSlug(name) }
-    add(job.journey, base)
-    for (const client of job.clients ?? []) add(client.journey, { ...base, key: client.name, name: client.name })
+    const span: Span = { end: job.endDate, start: job.startDate }
+    // a position reads "trade – post", the post alone says it here
+    const role = job.position?.split(' – ').at(-1)
+    const clients = job.clients ?? []
+    add(job.journey, { ...base, role, span })
+    // the dates of a job tell how long its only client lasted, not how they split between several
+    for (const client of clients) add(client.journey, { ...base, key: client.name, name: client.name, role, span: clients.length === 1 && job.journey === undefined ? span : undefined })
   }
   for (const school of resume.education ?? []) add(school.journey, { employer: { name: school.institution, url: school.url }, key: school.institution, label: 'degree' })
   for (const certificate of resume.certificates ?? []) add(certificate.journey, { employer: { name: certificate.issuer }, key: certificate.issuer, label: 'certificate', name: certificate.name, url: certificate.url })

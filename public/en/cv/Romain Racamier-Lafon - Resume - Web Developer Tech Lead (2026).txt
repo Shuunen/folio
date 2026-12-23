@@ -292,13 +292,13 @@ Amdocs · Web Developer – Front-end Lead
 Employed by Niji and on assignment for their client Amdocs, I took charge of the
 front-end development of a main project aimed at optimizing the management
 of a telecom offer catalog.
-Front-end lead on the main project which lasted 2 years
+Front-end lead on the main project
 Creation of web applications aimed at managing a catalog of telecom offers
 Setting up unit tests, E2E tests via PhantomJS and the coverage report
 Sent to Sydney, Australia for 6 weeks as emergency reinforcement to help the
 telecom operator Optus ship the rework of their website
-Impact: reduced time spent handling offers over a 2-year project, positive
-adoption by internal users, stability secured by unit and E2E tests
+Impact: reduced time spent handling offers, positive adoption by internal
+users, stability secured by unit and E2E tests
 Backbone.js
 
 jQuery

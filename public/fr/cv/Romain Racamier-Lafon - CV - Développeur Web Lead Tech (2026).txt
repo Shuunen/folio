@@ -299,14 +299,14 @@ Rennes · CDI · Sur site · avr. 2014 → sept. 2016
 
 Salarié de Niji et en mission pour leur client Amdocs, j’ai pris en charge le
 développement Front-End de plusieurs projets.
-Responsable Front-End sur le projet principal qui a duré 2 ans
+Responsable Front-End sur le projet principal
 Réalisation de différentes applications web internes visant à gérer un
 catalogue d’offres télécoms
 Tests unitaires, tests E2E via PhantomJS et rapport de couverture
 Envoyé en renfort d’urgence pendant 6 semaines à Sydney, en Australie, pour
 aider l’opérateur télécom Optus à livrer la refonte de son site
-Impact : temps de manipulation des offres réduit sur 2 ans, bonne adoption
-par les utilisateurs internes, stabilité sécurisée par les tests
+Impact : temps de manipulation des offres réduit, bonne adoption par les
+utilisateurs internes, stabilité sécurisée par les tests
 Backbone.js
 
 jQuery
