@@ -1,0 +1,321 @@
+/* The portfolio, in an editorial spirit: a warm paper page, a thin top bar, big expanded titles, hairline rules between the rows and one terracotta accent.
+   Only the shared foundations live here, the tokens, the dark theme and the keyframes, every component owns its own styling with Tailwind classes. */
+@import 'tailwindcss';
+
+/* the dark theme is picked with the button of the top bar and remembered by the browser */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-ink: var(--ink);
+  /* 5.5:1 on the paper, 6.5:1 on white, the secondary text stays readable everywhere */
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  /* the teal of the side projects, set apart from the accent of the jobs */
+  --color-project: var(--project);
+
+  /* the plum of the studies and the certifications, a third colour next to the accent of the jobs and the teal of the side projects */
+  --color-study: var(--study);
+  --color-card: var(--card);
+  /* the text on a block painted with the ink color */
+  --color-on-ink: var(--on-ink);
+  /* the dark blocks, the contact area and the footer */
+  --color-night: var(--night);
+  /* the buttons cast an echo of their own outline, it presses into it on hover */
+  --inset-echo: 1.5px;
+  --shadow-echo: 4px 4px 0 0 var(--paper), 4px 4px 0 2px var(--ink);
+  --shadow-echo-pressed: 1px 1px 0 0 var(--paper), 1px 1px 0 2px var(--ink);
+  --shadow-echo-pressed-accent: 1px 1px 0 0 var(--paper), 1px 1px 0 2px var(--accent);
+  /* the same echo on the dark contact area */
+  --shadow-echo-coral: 4px 4px 0 0 var(--night), 4px 4px 0 2px #ff8a65;
+  --shadow-echo-pale: 4px 4px 0 0 var(--night), 4px 4px 0 2px rgb(255 255 255 / 40%);
+  --shadow-echo-pressed-white: 1px 1px 0 0 var(--night), 1px 1px 0 2px #fff;
+}
+
+@theme {
+  /* the sentence under the key figures shrinks with the width it has so it stays on two lines: the whole row below lg, what the button leaves above */
+  --text-quote: clamp(1.25rem, 2.6vw, 1.875rem);
+  --text-quote-row: clamp(1.25rem, 3.4vw - 0.9rem, 1.875rem);
+  /* the same in every theme: the coral of the contact area and the colors of the terminal */
+  --color-coral: #ff8a65;
+  --color-term: #050914;
+  --color-term-bar: #121a38;
+  --color-term-edge: #2a3566;
+  --color-term-text: #e7ecff;
+  --color-term-out: #b9c2e6;
+  --color-term-green: #7ee787;
+  --font-sans: 'Montserrat Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --container-site: 76rem;
+  /* the layout flips to one column under 60rem, the bar and the cards under 48rem, the title shrinks under 26rem */
+  --breakpoint-lg: 60rem;
+  --breakpoint-xs: 26rem;
+  --animate-sprout: sprout 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-rise: rise 0.7s ease-out backwards;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-marquee: marquee 70s linear infinite;
+
+  /* the pole and its flag pop out of the ground when the page loads, with no bounce */
+  @keyframes sprout {
+    from {
+      transform: translateY(42px);
+    }
+  }
+
+  /* the timeline builds itself when its page opens: the rows rise one after the other */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  /* the row of logos holds the same run twice, sliding by one run puts the twin exactly where the first one started */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* the radius of the light of the theme button, registered so it can be animated */
+@property --spread-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-spread {
+  to {
+    --spread-radius: var(--spread-reach);
+  }
+}
+
+/* the timeline page hides the side projects, the jobs or the studies, the mode is set on its root by the page and by its toggle */
+@custom-variant mode-all (&:where([data-mode='all'] *));
+@custom-variant mode-work (&:where([data-mode='work'] *));
+@custom-variant mode-perso (&:where([data-mode='perso'] *));
+@custom-variant mode-education (&:where([data-mode='education'] *));
+
+@layer base {
+  :root {
+    --ink: #14213d;
+    --ink-soft: #5e5c66;
+    --paper: #fff8ef;
+    --paper-deep: #f5e6d0;
+    --rule: #ddd0ba;
+    --accent: #c23b18;
+    --project: #0f6b73;
+    --study: #6b3fa0;
+    --card: #fff;
+    --on-ink: #fff8ef;
+    --night: #14213d;
+    /* a card is a pile, the two sheets behind it peek out */
+    --stack: 6px 6px 0 0 var(--card), 6px 6px 0 1px var(--rule), 12px 12px 0 0 var(--card), 12px 12px 0 1px var(--rule);
+    --stack-hover: 9px 9px 0 0 var(--card), 9px 9px 0 1px var(--rule), 15px 15px 0 0 var(--card), 15px 15px 0 1px var(--rule);
+  }
+
+  [data-theme='dark'] {
+    --ink: #fff3e4;
+    --ink-soft: #b9b4c4;
+    --paper: #0e1630;
+    --paper-deep: #18224a;
+    --rule: #2a3566;
+    --accent: #ff8a65;
+    --project: #5cc8d0;
+    --study: #b9a0f2;
+    --card: #162049;
+    --on-ink: #0e1630;
+    --night: #070c1d;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-paper leading-[1.65] text-ink antialiased;
+  }
+
+  /* while the page crossfades to the other theme, no element runs a transition of its own */
+  [data-theme-swap] *,
+  [data-theme-swap] *::before,
+  [data-theme-swap] *::after {
+    transition: none !important;
+  }
+
+  /* the old theme stays put under the new one, which shows through a circle growing from the click, with a wide soft edge */
+  [data-theme-swap]::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  [data-theme-swap]::view-transition-new(root) {
+    animation: theme-spread 0.9s cubic-bezier(0.3, 0.5, 0.4, 1) both;
+    mask-image: radial-gradient(
+      circle at var(--spread-left) var(--spread-top),
+      #000 calc(var(--spread-radius) - 320px),
+      rgb(0 0 0 / 80%) calc(var(--spread-radius) - 220px),
+      rgb(0 0 0 / 45%) calc(var(--spread-radius) - 140px),
+      rgb(0 0 0 / 15%) calc(var(--spread-radius) - 60px),
+      transparent var(--spread-radius)
+    );
+    mix-blend-mode: normal;
+  }
+
+  /* a clear ring on every control for the keyboard users, a component overrides the color on a dark area */
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply heading font-bold text-balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* no zoom, no slide and no fade for the people who asked the system for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* from one page to another, the old one fades and the new one comes up into place while the top bar stays still, a browser that cannot, or a visitor who asked for less motion, just gets the new page */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* not during a change of theme, the light has to spread over the top bar too */
+  html:not([data-theme-swap]) [data-component='SiteHeader'] {
+    view-transition-name: site-header;
+  }
+
+  html:not([data-theme-swap])::view-transition-old(root) {
+    animation: page-leave 0.15s ease-in both;
+  }
+
+  html:not([data-theme-swap])::view-transition-new(root) {
+    animation: page-enter 0.3s 0.05s ease-out both;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+/* the big expanded titles */
+@utility heading {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+}
+
+/* a card, a key figure or the pile: it lifts out of its own stack on hover, or when its group does */
+@utility stack {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--stack);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+
+  &:hover,
+  :where(.group):hover > & {
+    box-shadow: var(--stack-hover);
+    transform: translate(-3px, -3px);
+  }
+}
+
+/* the drifting row of logos stops under the pointer and while one of its links has the focus */
+@utility marquee-pause {
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+/* the blinking block cursor of the terminal */
+/* the flag hangs lower than the text and takes no height from its line, so the three lines of the title stay evenly spaced */
+@utility flag-fit {
+  margin-block: -0.6em -0.13em;
+}
+
+/* the photo is a fifth wider than the red disc, centered on it, so the head rises above the disc while the round bottom of its box cuts the shoulders */
+@utility portrait-photo {
+  margin-left: -10%;
+  max-width: none;
+  width: 120%;
+}
+
+@utility caret-block {
+  caret-shape: block;
+}
+
+/* a link inside the content: a thick rule under it that turns accent on hover */
+@utility link-line {
+  text-decoration-color: var(--rule);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+
+  &:hover {
+    text-decoration-color: var(--link-hover, var(--accent));
+  }
+}
+
+/* a link of the top bar that leads to the page being read: the server marks it, and the timeline marks it from its address */
+@utility nav-link {
+  &[aria-current='page'] {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration-color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+
+    /* the underline wears the color of the matching filter of the timeline */
+    &[data-nav-mode='perso'] {
+      text-decoration-color: var(--color-project);
+    }
+
+    &[data-nav-mode='education'] {
+      text-decoration-color: var(--color-study);
+    }
+  }
+}

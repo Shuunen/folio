@@ -1,0 +1,175 @@
+{
+  "background": "#0f172a",
+  "camera": [
+    {
+      "at": 0,
+      "view": "overview"
+    }
+  ],
+  "clicks": [],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 1.3,
+    "hand": [[0.7, 9.6]],
+    "steps": [
+      {
+        "at": 0,
+        "px": 560,
+        "py": 480
+      },
+      {
+        "at": 0.3,
+        "px": 560,
+        "py": 480
+      },
+      {
+        "at": 0.8,
+        "px": 400,
+        "py": 300
+      },
+      {
+        "at": 2.8,
+        "px": 108,
+        "py": 300
+      },
+      {
+        "at": 3.8,
+        "px": 108,
+        "py": 300
+      },
+      {
+        "at": 6.8,
+        "px": 692,
+        "py": 300
+      },
+      {
+        "at": 7.8,
+        "px": 692,
+        "py": 300
+      },
+      {
+        "at": 9.5,
+        "px": 400,
+        "py": 300
+      },
+      {
+        "at": 10,
+        "px": 560,
+        "py": 480
+      }
+    ]
+  },
+  "duration": 10,
+  "label": "Image Compare: the slider is dragged left, then right, to reveal the before and after pictures",
+  "output": "public/projects/image-compare.svg",
+  "overlays": [],
+  "ripple": {
+    "color": "#fff",
+    "grow": 0.5,
+    "opacity": 0.4,
+    "radius": 20
+  },
+  "source": "src/bin/svg-generator/demos/image-compare.svg",
+  "title": "Image Compare demo",
+  "tracks": [
+    {
+      "className": "clipmove",
+      "kind": "move",
+      "frames": [
+        {
+          "at": 0,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 0.8,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 2.8,
+          "px": 48,
+          "py": 0
+        },
+        {
+          "at": 3.8,
+          "px": 48,
+          "py": 0
+        },
+        {
+          "at": 6.8,
+          "px": 632,
+          "py": 0
+        },
+        {
+          "at": 7.8,
+          "px": 632,
+          "py": 0
+        },
+        {
+          "at": 9.5,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 10,
+          "px": 340,
+          "py": 0
+        }
+      ]
+    },
+    {
+      "className": "slider",
+      "kind": "move",
+      "frames": [
+        {
+          "at": 0,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 0.8,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 2.8,
+          "px": 48,
+          "py": 0
+        },
+        {
+          "at": 3.8,
+          "px": 48,
+          "py": 0
+        },
+        {
+          "at": 6.8,
+          "px": 632,
+          "py": 0
+        },
+        {
+          "at": 7.8,
+          "px": 632,
+          "py": 0
+        },
+        {
+          "at": 9.5,
+          "px": 340,
+          "py": 0
+        },
+        {
+          "at": 10,
+          "px": 340,
+          "py": 0
+        }
+      ]
+    },
+    {
+      "className": "ring",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[0.6, 9.6]]
+    }
+  ],
+  "views": {}
+}

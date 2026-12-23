@@ -1,0 +1,74 @@
+---
+// temporary page, served at /test/ by the dev server only, never built: every job and every side project, the vertical card (home) beside the horizontal card (timeline)
+import { JourneyCard } from '../components/journey-card.tsx'
+import { Container } from '../components/container.tsx'
+import { ProjectCard } from '../components/project-card.tsx'
+import { WorkCard } from '../components/work-card.tsx'
+import Site from '../layouts/site.astro'
+import { experienceSlug } from '../site/experience.ts'
+import { buildFacts } from '../site/facts.ts'
+import { buildJourney } from '../site/journey.ts'
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { test: 'test' } }] : []
+}
+
+const lang = 'fr'
+const { sideProjects, work } = buildFacts(lang, new Date())
+const cards = buildJourney(lang).flatMap(row => (row.kind === 'project' || row.kind === 'step' ? [row.card] : []))
+// the first line of a job carries its tools and its figure, so the first match is the richest card
+const horizontal = (href: string) => cards.find(card => card.href === href)
+// test only: Batvoice shows the animated demo instead of its static screenshot
+const demo = '/work/batvoice-demo.svg?v=3'
+const jobs = work.map(item => {
+  const card = horizontal(`/${lang}/experiences/${experienceSlug(item.caption)}/`)
+  if (experienceSlug(item.caption) !== 'batvoice-ai') return { card, item }
+  return { card: card && { ...card, image: { src: demo } }, item: { ...item, image: demo, imagePosition: 'center' } }
+})
+const projects = sideProjects.map(item => ({ card: horizontal(`/${lang}/perso/${item.id}/`), item }))
+---
+
+<Site lang={lang} path="test/" title="Test">
+  <Container className="py-16">
+    <h1 class="text-4xl">Expériences</h1>
+    <div class="mt-12 grid grid-cols-3 gap-x-8 gap-y-12 pr-3.5 max-lg:grid-cols-1">
+      {
+        jobs.map(({ item, card }) => (
+          <>
+            <WorkCard item={item} lang={lang} />
+            <div class="col-span-2 max-lg:col-span-1">{card !== undefined && <JourneyCard card={card} />}</div>
+          </>
+        ))
+      }
+    </div>
+
+    <h1 class="mt-28 text-4xl">Projets perso</h1>
+    <div class="mt-12 grid grid-cols-3 gap-x-8 gap-y-12 pr-3.5 max-lg:grid-cols-1">
+      {
+        projects.map(({ item, card }) => (
+          <>
+            <ProjectCard item={item} lang={lang} />
+            <div class="col-span-2 max-lg:col-span-1">{card !== undefined && <JourneyCard card={card} />}</div>
+          </>
+        ))
+      }
+    </div>
+  </Container>
+</Site>
+
+<style is:global>
+  /* test only: the same 4:3 ratio for the picture of the vertical and of the horizontal cards */
+  main img[height='720'] {
+    aspect-ratio: 4 / 3 !important;
+    height: auto !important;
+  }
+  @media (min-width: 48rem) {
+    main [data-component='JourneyCard'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      min-height: 0 !important;
+    }
+    main [data-component='JourneyCard'] > * {
+      grid-column: span 1 !important;
+    }
+  }
+</style>

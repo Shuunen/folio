@@ -1,0 +1,13 @@
+---
+import Redirect from '../../layouts/redirect.astro'
+import { appNames } from '../../site/app-names.ts'
+import { apps } from '../../site/apps.ts'
+
+export function getStaticPaths() {
+  return appNames.map(app => ({ params: { app } }))
+}
+
+const name = Astro.params.app as string
+---
+
+<Redirect path={`apps/${name}/`} title={apps[name].title.en} />

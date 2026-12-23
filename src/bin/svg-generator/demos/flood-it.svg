@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" font-family="Consolas, 'Lucida Console', 'Courier New', monospace">
+<rect width="800" height="600" fill="#2f5050"/>
+<text x="391" y="53" fill="#fff" font-size="27" font-weight="700" text-anchor="middle">Flood-it</text>
+<rect class="c00" x="214" y="127" width="50" height="50" fill="#ff1493"/>
+<rect class="c01" x="264" y="127" width="50" height="50" fill="#7fff00"/>
+<rect class="c02" x="314" y="127" width="50" height="50" fill="#4169e1"/>
+<rect class="c03" x="364" y="127" width="50" height="50" fill="#ff1493"/>
+<rect class="c04" x="414" y="127" width="50" height="50" fill="#4169e1"/>
+<rect class="c05" x="464" y="127" width="50" height="50" fill="#ff1493"/>
+<rect class="c06" x="514" y="127" width="50" height="50" fill="#ff8c00"/>
+<rect class="c10" x="214" y="177" width="50" height="50" fill="#4169e1"/>
+<rect class="c11" x="264" y="177" width="50" height="50" fill="#ff8c00"/>
+<rect class="c12" x="314" y="177" width="50" height="50" fill="#ff8c00"/>
+<rect class="c13" x="364" y="177" width="50" height="50" fill="#ff8c00"/>
+<rect class="c14" x="414" y="177" width="50" height="50" fill="#4169e1"/>
+<rect class="c15" x="464" y="177" width="50" height="50" fill="#7fff00"/>
+<rect class="c16" x="514" y="177" width="50" height="50" fill="#7fff00"/>
+<rect class="c20" x="214" y="227" width="50" height="50" fill="#ff1493"/>
+<rect class="c21" x="264" y="227" width="50" height="50" fill="#7fff00"/>
+<rect class="c22" x="314" y="227" width="50" height="50" fill="#4169e1"/>
+<rect class="c23" x="364" y="227" width="50" height="50" fill="#ff1493"/>
+<rect class="c24" x="414" y="227" width="50" height="50" fill="#4169e1"/>
+<rect class="c25" x="464" y="227" width="50" height="50" fill="#ff1493"/>
+<rect class="c26" x="514" y="227" width="50" height="50" fill="#ff8c00"/>
+<rect class="c30" x="214" y="277" width="50" height="50" fill="#4169e1"/>
+<rect class="c31" x="264" y="277" width="50" height="50" fill="#ff1493"/>
+<rect class="c32" x="314" y="277" width="50" height="50" fill="#4169e1"/>
+<rect class="c33" x="364" y="277" width="50" height="50" fill="#4169e1"/>
+<rect class="c34" x="414" y="277" width="50" height="50" fill="#ff1493"/>
+<rect class="c35" x="464" y="277" width="50" height="50" fill="#ff8c00"/>
+<rect class="c36" x="514" y="277" width="50" height="50" fill="#7fff00"/>
+<rect class="c40" x="214" y="327" width="50" height="50" fill="#4169e1"/>
+<rect class="c41" x="264" y="327" width="50" height="50" fill="#4169e1"/>
+<rect class="c42" x="314" y="327" width="50" height="50" fill="#7fff00"/>
+<rect class="c43" x="364" y="327" width="50" height="50" fill="#ff1493"/>
+<rect class="c44" x="414" y="327" width="50" height="50" fill="#ff8c00"/>
+<rect class="c45" x="464" y="327" width="50" height="50" fill="#4169e1"/>
+<rect class="c46" x="514" y="327" width="50" height="50" fill="#ff1493"/>
+<rect class="c50" x="214" y="377" width="50" height="50" fill="#ff8c00"/>
+<rect class="c51" x="264" y="377" width="50" height="50" fill="#ff1493"/>
+<rect class="c52" x="314" y="377" width="50" height="50" fill="#7fff00"/>
+<rect class="c53" x="364" y="377" width="50" height="50" fill="#ff8c00"/>
+<rect class="c54" x="414" y="377" width="50" height="50" fill="#4169e1"/>
+<rect class="c55" x="464" y="377" width="50" height="50" fill="#4169e1"/>
+<rect class="c56" x="514" y="377" width="50" height="50" fill="#ff1493"/>
+<rect class="c60" x="214" y="427" width="50" height="50" fill="#ff8c00"/>
+<rect class="c61" x="264" y="427" width="50" height="50" fill="#4169e1"/>
+<rect class="c62" x="314" y="427" width="50" height="50" fill="#7fff00"/>
+<rect class="c63" x="364" y="427" width="50" height="50" fill="#4169e1"/>
+<rect class="c64" x="414" y="427" width="50" height="50" fill="#4169e1"/>
+<rect class="c65" x="464" y="427" width="50" height="50" fill="#ff8c00"/>
+<rect class="c66" x="514" y="427" width="50" height="50" fill="#ff8c00"/>
+<rect x="212" y="492" width="90" height="37" rx="4" fill="none" stroke="#8c9c8c" stroke-width="1.5"/><text x="257.0" y="518" fill="#a4ab9c" font-size="20" text-anchor="middle">Restart</text>
+<rect x="318" y="492" width="110" height="37" rx="4" fill="none" stroke="#8c9c8c" stroke-width="1.5"/><text x="373.0" y="518" fill="#a4ab9c" font-size="20" text-anchor="middle">Use seed</text>
+<rect x="445" y="492" width="121" height="37" rx="4" fill="none" stroke="#8c9c8c" stroke-width="1.5"/><text x="505.5" y="518" fill="#a4ab9c" font-size="20" text-anchor="middle">New game</text>
+<text x="391" y="556" fill="#f5deb3" font-size="10" font-weight="700" text-anchor="middle">Game seed : 7x7_1201013033302212010130100132002130131230013020033</text>
+</svg>

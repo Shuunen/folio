@@ -1,0 +1,143 @@
+{
+  "background": "#1e1e1e",
+  "camera": [
+    {
+      "at": 0,
+      "view": "overview"
+    }
+  ],
+  "clicks": [],
+  "duration": 15,
+  "label": "Terminal demo: the repo banner generator runs, its log lines appear one after the other and the last one confirms that the SVG banner was written",
+  "output": "public/projects/snippets.svg",
+  "overlays": [
+    "<clipPath id=\"cmdclip\"><rect class=\"type\" x=\"34\" y=\"104\" width=\"400\" height=\"36\"/></clipPath>",
+    "<text x=\"28\" y=\"130\" fill=\"#e5e5e5\" font-size=\"15\" xml:space=\"preserve\" clip-path=\"url(#cmdclip)\">$ node one-file/repo-banner.cli.js</text>",
+    "<g class=\"l0\" opacity=\"0\"><text x=\"42\" y=\"182\" fill=\"#8b8b8b\" font-size=\"15\">init</text><text x=\"96.2\" y=\"182\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"182\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">Repo banner generator start @ 25/05/2025 14:58:47</text></g>",
+    "<g class=\"l1\" opacity=\"0\"><text x=\"42\" y=\"218\" fill=\"#8b8b8b\" font-size=\"15\">+3ms</text><text x=\"96.2\" y=\"218\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"218\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">Generator folder : C:\\Users\\Huei\\Projects\\github\\snippets\\one-file</text></g>",
+    "<g class=\"l2\" opacity=\"0\"><text x=\"42\" y=\"254\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"254\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"254\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">Target folder : C:\\Users\\Huei\\Projects\\github\\snippets</text></g>",
+    "<g class=\"l3\" opacity=\"0\"><text x=\"42\" y=\"290\" fill=\"#8b8b8b\" font-size=\"15\">+1ms</text><text x=\"96.2\" y=\"290\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"290\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">Generating the SVG code with data :</text></g>",
+    "<g class=\"l4\" opacity=\"0\"><text x=\"42\" y=\"326\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"326\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"326\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">- scope : Shuunen</text></g>",
+    "<g class=\"l5\" opacity=\"0\"><text x=\"42\" y=\"362\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"362\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"362\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">- name : snippets</text></g>",
+    "<g class=\"l6\" opacity=\"0\"><text x=\"42\" y=\"398\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"398\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"398\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">- description : My personal snippets</text></g>",
+    "<g class=\"l7\" opacity=\"0\"><text x=\"42\" y=\"434\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"434\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"434\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">- color : #54143A</text></g>",
+    "<g class=\"l8\" opacity=\"0\"><text x=\"42\" y=\"470\" fill=\"#8b8b8b\" font-size=\"15\">+1ms</text><text x=\"96.2\" y=\"470\" fill=\"#3794ff\" font-size=\"15\">info</text><text x=\"141.3\" y=\"470\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">SVG code prepared, writing to file...</text></g>",
+    "<g class=\"l9\" opacity=\"0\"><text x=\"42\" y=\"506\" fill=\"#8b8b8b\" font-size=\"15\">+0ms</text><text x=\"96.2\" y=\"506\" fill=\"#23d18b\" font-size=\"15\">good</text><text x=\"141.3\" y=\"506\" fill=\"#cccccc\" font-size=\"15\" xml:space=\"preserve\">SVG code written to snippets-banner.svg</text></g>"
+  ],
+  "ripple": {
+    "color": "#fff",
+    "grow": 0.3,
+    "opacity": 0.5,
+    "radius": 20
+  },
+  "source": "src/bin/svg-generator/demos/snippets.svg",
+  "title": "Snippets: repo banner generator",
+  "tracks": [
+    {
+      "axis": "x",
+      "className": "type",
+      "ease": "steps(34,end)",
+      "frames": [
+        [0, 1],
+        [1.6, 1],
+        [1.61, 0],
+        [2.2, 0],
+        [4.0, 1],
+        [15, 1]
+      ],
+      "kind": "scale",
+      "origin": "left center"
+    },
+    {
+      "className": "l0",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [4.6, 15]
+      ]
+    },
+    {
+      "className": "l1",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [5.22, 15]
+      ]
+    },
+    {
+      "className": "l2",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [5.84, 15]
+      ]
+    },
+    {
+      "className": "l3",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [6.46, 15]
+      ]
+    },
+    {
+      "className": "l4",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [7.08, 15]
+      ]
+    },
+    {
+      "className": "l5",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [7.7, 15]
+      ]
+    },
+    {
+      "className": "l6",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [8.32, 15]
+      ]
+    },
+    {
+      "className": "l7",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [8.94, 15]
+      ]
+    },
+    {
+      "className": "l8",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [9.56, 15]
+      ]
+    },
+    {
+      "className": "l9",
+      "fade": 0.04,
+      "kind": "show",
+      "windows": [
+        [0, 1.6],
+        [10.18, 15]
+      ]
+    }
+  ],
+  "views": {}
+}

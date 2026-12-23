@@ -13,9 +13,9 @@
 
 ## Json Resume Themes
 
-`pnpm render` renders every resume in `data/` to html & pdf with each theme below, output lands in `dist/resumes/` along with an `index.html` listing them as cards, browse it with `pnpm dev`.
+`pnpm render` renders every resume in `data/` to html & pdf with each theme below, output lands in `dist/resumes/` along with an `index.html` listing them as cards, browse it with `pnpm dev:resumes`. `pnpm dev` serves the Astro portfolio.
 
-`--theme <name>` narrows the render to one or more themes, repeat it or separate the names with commas, and `pnpm render:blue` is the shortcut for rendering every resume with `blue-buzz`. Note that the `index.html` is rebuilt from what the run produced, so a narrowed render leaves it listing only those cards until the next full `pnpm render`.
+`--theme <name>` narrows the render to one or more themes, repeat it or separate the names with commas, and `pnpm render:blue` is the shortcut for rendering every resume with `blue-buzz`. Both also publish the `blue-buzz` html and pdf of each language into `public/<lang>/cv/` (`--publish public`), the files the portfolio links to, commit them with the resumes. Note that the `index.html` is rebuilt from what the run produced, so a narrowed render leaves it listing only those cards until the next full `pnpm render`.
 
 The pdf export drives Chrome through Puppeteer, `pnpm install` downloads it, set `PUPPETEER_EXECUTABLE_PATH` to use another browser.
 
@@ -55,6 +55,7 @@ See [TODOS.md](TODOS.md).
 - [Shields.io](https://shields.io) : super platform centralizing badges
 - [Shuutils](https://github.com/Shuunen/shuutils) : collection of pure JS utils
 - [Svg Omg](https://jakearchibald.github.io/svgomg/) : the great king of svg file size reduction
+- [TailwindCss](https://tailwindcss.com) : awesome lib to produce maintainable style
 - [V8](https://github.com/demurgos/v8-coverage) : simple & effective cli for code coverage
 - [Vitest](https://github.com/vitest-dev/vitest) : super fast vite-native testing framework
 - [Web App Manifest Generator](https://app-manifest.firebaseapp.com) : generate a manifest.webmanifest easily

@@ -1,0 +1,275 @@
+{
+  "background": "#0d1117",
+  "camera": [
+    {
+      "at": 0,
+      "view": "a"
+    },
+    {
+      "at": 22,
+      "view": "a"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 2.0,
+      "px": 118,
+      "py": 643,
+      "hover": {
+        "px": 40.3,
+        "py": 620.0,
+        "width": 1071.7,
+        "height": 46.7,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 0.0
+      }
+    },
+    {
+      "at": 5.0,
+      "px": 182,
+      "py": 939,
+      "hover": {
+        "px": 40.3,
+        "py": 911.7,
+        "width": 1071.7,
+        "height": 46.7,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 0.0
+      }
+    },
+    {
+      "at": 8.9,
+      "px": 1236,
+      "py": 628,
+      "hover": {
+        "px": 1207.0,
+        "py": 610.0,
+        "width": 63.3,
+        "height": 35.0,
+        "fill": "#ffffff",
+        "opacity": 0.12,
+        "radius": 6.7
+      }
+    },
+    {
+      "at": 15.4,
+      "px": 240,
+      "py": 406,
+      "hover": {
+        "px": 95.3,
+        "py": 383.3,
+        "width": 293.3,
+        "height": 43.3,
+        "fill": "#ffffff",
+        "opacity": 0.14,
+        "radius": 6.7
+      }
+    }
+  ],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 2.4,
+    "steps": [
+      {
+        "at": 0,
+        "px": 1400,
+        "py": 900
+      },
+      {
+        "at": 0.8,
+        "px": 1400,
+        "py": 900
+      },
+      {
+        "at": 1.7,
+        "px": 118,
+        "py": 643
+      },
+      {
+        "at": 2.4,
+        "px": 118,
+        "py": 643
+      },
+      {
+        "at": 3.6,
+        "px": 500,
+        "py": 700
+      },
+      {
+        "at": 4.4,
+        "px": 182,
+        "py": 939
+      },
+      {
+        "at": 5.7,
+        "px": 182,
+        "py": 939
+      },
+      {
+        "at": 7.4,
+        "px": 900,
+        "py": 820
+      },
+      {
+        "at": 8.7,
+        "px": 1236,
+        "py": 628
+      },
+      {
+        "at": 9.4,
+        "px": 1236,
+        "py": 628
+      },
+      {
+        "at": 12.4,
+        "px": 700,
+        "py": 700
+      },
+      {
+        "at": 14.6,
+        "px": 240,
+        "py": 406
+      },
+      {
+        "at": 16.0,
+        "px": 240,
+        "py": 406
+      },
+      {
+        "at": 18.0,
+        "px": 900,
+        "py": 700
+      },
+      {
+        "at": 20.5,
+        "px": 1400,
+        "py": 900
+      },
+      {
+        "at": 22,
+        "px": 1400,
+        "py": 900
+      }
+    ]
+  },
+  "duration": 22,
+  "label": "User Scripts: from the GitHub repository to the src folder, a user script is opened, Raw is clicked and Violentmonkey installs it",
+  "output": "public/projects/user-scripts.svg",
+  "overlays": ["{{clicks}}"],
+  "ripple": {
+    "color": "#58a6ff",
+    "grow": 0.45,
+    "opacity": 0.5,
+    "radius": 34
+  },
+  "source": "src/bin/svg-generator/demos/user-scripts.svg",
+  "title": "User Scripts demo",
+  "tracks": [
+    {
+      "className": "p1",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [
+        [0, 2.2],
+        [20.5, 22]
+      ]
+    },
+    {
+      "className": "p2",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[2.2, 5.6]]
+    },
+    {
+      "className": "p3",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[5.6, 9.2]]
+    },
+    {
+      "className": "p4",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[9.2, 20.5]]
+    },
+    {
+      "className": "u1",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [
+        [0, 2.2],
+        [20.5, 22]
+      ]
+    },
+    {
+      "className": "u2",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[2.2, 5.6]]
+    },
+    {
+      "className": "u3",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[5.6, 9.2]]
+    },
+    {
+      "className": "u4",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[9.2, 20.5]]
+    },
+    {
+      "className": "tab2",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[9.2, 20.5]]
+    },
+    {
+      "className": "ld",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[9.2, 10.8]]
+    },
+    {
+      "className": "ins",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[10.8, 20.5]]
+    },
+    {
+      "className": "okb",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[15.5, 20.5]]
+    },
+    {
+      "className": "dlh",
+      "fade": 0.03,
+      "kind": "show",
+      "windows": [[4.6, 5.6]]
+    },
+    {
+      "className": "cf",
+      "ease": "linear",
+      "frames": [
+        [0, "#cfe8d0"],
+        [15.4, "#cfe8d0"],
+        [15.5, "#7aa07d"],
+        [20.5, "#7aa07d"],
+        [20.6, "#cfe8d0"],
+        [22, "#cfe8d0"]
+      ],
+      "kind": "paint"
+    }
+  ],
+  "views": {
+    "a": {
+      "px": 667,
+      "py": 500,
+      "scale": 0.6
+    }
+  }
+}

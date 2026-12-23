@@ -1,0 +1,1109 @@
+{
+  "background": "#282a36",
+  "camera": [
+    {
+      "at": 0,
+      "view": "list"
+    },
+    {
+      "at": 8.4,
+      "view": "list"
+    },
+    {
+      "at": 9,
+      "view": "fab"
+    },
+    {
+      "at": 10.6,
+      "view": "fab"
+    },
+    {
+      "at": 11.2,
+      "view": "edit"
+    },
+    {
+      "at": 16.6,
+      "view": "edit"
+    },
+    {
+      "at": 17.2,
+      "view": "edit2"
+    },
+    {
+      "at": 19,
+      "view": "edit2"
+    },
+    {
+      "at": 19.6,
+      "view": "fab"
+    },
+    {
+      "at": 21,
+      "view": "fab"
+    },
+    {
+      "at": 21.8,
+      "view": "list"
+    },
+    {
+      "at": 24,
+      "view": "list"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 2.4,
+      "px": 410,
+      "py": 220,
+      "hover": {
+        "px": 372,
+        "py": 188,
+        "width": 490,
+        "height": 64,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 12
+      }
+    },
+    {
+      "at": 4.9,
+      "px": 410,
+      "py": 220,
+      "hover": {
+        "px": 372,
+        "py": 188,
+        "width": 490,
+        "height": 64,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 12
+      }
+    },
+    {
+      "at": 7.4,
+      "px": 410,
+      "py": 436,
+      "hover": {
+        "px": 372,
+        "py": 404,
+        "width": 490,
+        "height": 64,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 12
+      }
+    },
+    {
+      "at": 9.9,
+      "px": 1153,
+      "py": 853,
+      "hover": {
+        "px": 1125,
+        "py": 825,
+        "width": 56,
+        "height": 56,
+        "fill": "#ffffff",
+        "opacity": 0.18,
+        "radius": 28
+      }
+    },
+    {
+      "at": 12,
+      "px": 821,
+      "py": 419,
+      "hover": {
+        "px": 800,
+        "py": 397,
+        "width": 44,
+        "height": 44,
+        "fill": "#ffffff",
+        "opacity": 0.12,
+        "radius": 22
+      }
+    },
+    {
+      "at": 13.7,
+      "px": 520,
+      "py": 707,
+      "hover": {
+        "px": 405,
+        "py": 681,
+        "width": 360,
+        "height": 52,
+        "fill": "#ffffff",
+        "opacity": 0.05,
+        "radius": 8
+      }
+    },
+    {
+      "at": 15.9,
+      "px": 771,
+      "py": 707,
+      "hover": {
+        "px": 748,
+        "py": 685,
+        "width": 44,
+        "height": 44,
+        "fill": "#ffffff",
+        "opacity": 0.12,
+        "radius": 22
+      }
+    },
+    {
+      "at": 18.2,
+      "px": 600,
+      "py": 888,
+      "hover": {
+        "px": 508.59765625,
+        "py": 864,
+        "width": 182.8046875,
+        "height": 48,
+        "fill": "#ffffff",
+        "opacity": 0.1,
+        "radius": 6
+      }
+    },
+    {
+      "at": 20.6,
+      "px": 1153,
+      "py": 853,
+      "hover": {
+        "px": 1125,
+        "py": 825,
+        "width": 56,
+        "height": 56,
+        "fill": "#ffffff",
+        "opacity": 0.18,
+        "radius": 28
+      }
+    }
+  ],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 1.4,
+    "steps": [
+      {
+        "at": 0,
+        "px": 950,
+        "py": 330
+      },
+      {
+        "at": 1.3,
+        "px": 950,
+        "py": 330
+      },
+      {
+        "at": 2,
+        "px": 410,
+        "py": 220
+      },
+      {
+        "at": 3.3,
+        "px": 410,
+        "py": 220
+      },
+      {
+        "at": 4.4,
+        "px": 410,
+        "py": 220
+      },
+      {
+        "at": 5.8,
+        "px": 410,
+        "py": 220
+      },
+      {
+        "at": 6.9,
+        "px": 410,
+        "py": 436
+      },
+      {
+        "at": 8.3,
+        "px": 410,
+        "py": 436
+      },
+      {
+        "at": 9.4,
+        "px": 1153,
+        "py": 853
+      },
+      {
+        "at": 10.4,
+        "px": 1153,
+        "py": 853
+      },
+      {
+        "at": 11.5,
+        "px": 821,
+        "py": 419
+      },
+      {
+        "at": 12.5,
+        "px": 821,
+        "py": 419
+      },
+      {
+        "at": 13.3,
+        "px": 520,
+        "py": 707
+      },
+      {
+        "at": 14.2,
+        "px": 520,
+        "py": 707
+      },
+      {
+        "at": 15.5,
+        "px": 771,
+        "py": 707
+      },
+      {
+        "at": 16.5,
+        "px": 771,
+        "py": 707
+      },
+      {
+        "at": 17.7,
+        "px": 600,
+        "py": 888
+      },
+      {
+        "at": 18.8,
+        "px": 600,
+        "py": 888
+      },
+      {
+        "at": 20.1,
+        "px": 1153,
+        "py": 853
+      },
+      {
+        "at": 21.1,
+        "px": 1153,
+        "py": 853
+      },
+      {
+        "at": 22.4,
+        "px": 950,
+        "py": 330
+      },
+      {
+        "at": 24,
+        "px": 950,
+        "py": 330
+      }
+    ]
+  },
+  "duration": 24,
+  "label": "Goals: goals are ticked off and move down the list, one is unticked, then the edit mode deletes a goal, adds a new one and clears the done ones",
+  "output": "public/projects/goals.svg",
+  "overlays": ["{{clicks}}"],
+  "ripple": {
+    "color": "#bd93f9",
+    "grow": 0.45,
+    "opacity": 0.45,
+    "radius": 28
+  },
+  "source": "src/bin/svg-generator/demos/goals.svg",
+  "title": "Goals demo",
+  "tracks": [
+    {
+      "className": "vw",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [
+        [0, 10.1],
+        [20.700000000000003, 24]
+      ]
+    },
+    {
+      "className": "ed",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [[9.9, 20.8]]
+    },
+    {
+      "className": "ulV",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [
+        [0, 9.9],
+        [20.6, 24]
+      ]
+    },
+    {
+      "className": "ulE",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[9.9, 20.6]]
+    },
+    {
+      "className": "via",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 2.6999999999999997,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 3.15,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 5.2,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 5.65,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 7.7,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 8.15,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vib",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 2.6999999999999997,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 3.15,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 5.2,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 5.65,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 288
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vic",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 2.6999999999999997,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 3.15,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 5.2,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 5.65,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 7.7,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.15,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 72
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vid",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 2.6999999999999997,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 3.15,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 5.2,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 5.65,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 7.7,
+          "px": 0,
+          "py": 72
+        },
+        {
+          "at": 8.15,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 144
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vie",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 2.6999999999999997,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 3.15,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 5.2,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 5.65,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 7.7,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 8.15,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 10.200000000000001,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 10.21,
+          "px": 0,
+          "py": 144
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 144
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vif",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 360
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 360
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vig",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 216
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 216
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "vrb",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[0, 10.1]]
+    },
+    {
+      "className": "vrd",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[0, 10.1]]
+    },
+    {
+      "className": "vrf",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[0, 10.1]]
+    },
+    {
+      "className": "vrg",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [[20.6, 24]]
+    },
+    {
+      "className": "chka",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[2.4499999999999997, 7.45]]
+    },
+    {
+      "className": "acTa",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [[2.4499999999999997, 7.45]]
+    },
+    {
+      "className": "chkb",
+      "fade": 0.15,
+      "kind": "show",
+      "windows": [[4.95, 10.200000000000001]]
+    },
+    {
+      "className": "acTb",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [[4.95, 10.200000000000001]]
+    },
+    {
+      "className": "chkf",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [[0, 10.200000000000001]]
+    },
+    {
+      "className": "acTf",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [[0, 10.200000000000001]]
+    },
+    {
+      "axis": "x",
+      "className": "ska",
+      "frames": [
+        [0, 0],
+        [2.4, 0],
+        [2.6999999999999997, 1],
+        [7.4, 1],
+        [7.65, 0],
+        [24, 0]
+      ],
+      "kind": "scale",
+      "origin": "0 50%"
+    },
+    {
+      "axis": "x",
+      "className": "skb",
+      "frames": [
+        [0, 0],
+        [4.9, 0],
+        [5.2, 1],
+        [10.200000000000001, 1],
+        [10.21, 0],
+        [24, 0]
+      ],
+      "kind": "scale",
+      "origin": "0 50%"
+    },
+    {
+      "axis": "x",
+      "className": "skf",
+      "frames": [
+        [0, 1],
+        [10.200000000000001, 1],
+        [10.21, 0],
+        [24, 0]
+      ],
+      "kind": "scale",
+      "origin": "0 50%"
+    },
+    {
+      "axis": "x",
+      "className": "pgf",
+      "frames": [
+        [0, 0.16666666666666666],
+        [2.6999999999999997, 0.16666666666666666],
+        [3.05, 0.3333333333333333],
+        [5.2, 0.3333333333333333],
+        [5.550000000000001, 0.5],
+        [7.6000000000000005, 0.5],
+        [7.95, 0.3333333333333333],
+        [12.3, 0.3333333333333333],
+        [12.7, 0.4],
+        [15.9, 0.4],
+        [16.3, 0.3333333333333333],
+        [18.5, 0.3333333333333333],
+        [18.9, 0],
+        [24, 0]
+      ],
+      "kind": "scale",
+      "origin": "0 50%"
+    },
+    {
+      "className": "eia",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eib",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 384
+        },
+        {
+          "at": 12.3,
+          "px": 0,
+          "py": 384
+        },
+        {
+          "at": 12.8,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 15.950000000000001,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 16.35,
+          "px": 0,
+          "py": 384
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 384
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eic",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 96
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 96
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eid",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 192
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 192
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eie",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 12.3,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 12.8,
+          "px": 0,
+          "py": 192
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 192
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eif",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 480
+        },
+        {
+          "at": 12.3,
+          "px": 0,
+          "py": 480
+        },
+        {
+          "at": 12.8,
+          "px": 0,
+          "py": 384
+        },
+        {
+          "at": 15.950000000000001,
+          "px": 0,
+          "py": 384
+        },
+        {
+          "at": 16.35,
+          "px": 0,
+          "py": 480
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 480
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "eig",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 288
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 288
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "erd",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[0, 12.15]]
+    },
+    {
+      "className": "erb",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [[0, 18.3]]
+    },
+    {
+      "className": "erf",
+      "fade": 0.25,
+      "kind": "show",
+      "windows": [[0, 18.3]]
+    },
+    {
+      "className": "erg",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[16, 24]]
+    },
+    {
+      "className": "addR",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 803
+        },
+        {
+          "at": 12.3,
+          "px": 0,
+          "py": 803
+        },
+        {
+          "at": 12.8,
+          "px": 0,
+          "py": 707
+        },
+        {
+          "at": 15.950000000000001,
+          "px": 0,
+          "py": 707
+        },
+        {
+          "at": 16.35,
+          "px": 0,
+          "py": 803
+        },
+        {
+          "at": 18.5,
+          "px": 0,
+          "py": 803
+        },
+        {
+          "at": 19,
+          "px": 0,
+          "py": 611
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 611
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "clrD",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 888
+        },
+        {
+          "at": 12.3,
+          "px": 0,
+          "py": 888
+        },
+        {
+          "at": 12.8,
+          "px": 0,
+          "py": 792
+        },
+        {
+          "at": 15.950000000000001,
+          "px": 0,
+          "py": 792
+        },
+        {
+          "at": 16.35,
+          "px": 0,
+          "py": 888
+        },
+        {
+          "at": 23.5,
+          "px": 0,
+          "py": 888
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "clr",
+      "fade": 0.2,
+      "kind": "show",
+      "windows": [[0, 18.25]]
+    },
+    {
+      "className": "phold",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [
+        [0, 14.1],
+        [15.950000000000001, 24]
+      ]
+    },
+    {
+      "className": "tyL",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [[14.1, 15.9]]
+    },
+    {
+      "className": "ty1",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.1, 14.19]]
+    },
+    {
+      "className": "ty2",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.19, 14.28]]
+    },
+    {
+      "className": "ty3",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.28, 14.37]]
+    },
+    {
+      "className": "ty4",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.37, 14.46]]
+    },
+    {
+      "className": "ty5",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.46, 14.55]]
+    },
+    {
+      "className": "ty6",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.55, 14.64]]
+    },
+    {
+      "className": "ty7",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.64, 14.73]]
+    },
+    {
+      "className": "ty8",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.73, 14.82]]
+    },
+    {
+      "className": "ty9",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.82, 14.91]]
+    },
+    {
+      "className": "ty10",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[14.91, 15]]
+    },
+    {
+      "className": "ty11",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[15, 15.09]]
+    },
+    {
+      "className": "ty12",
+      "fade": 0.01,
+      "kind": "show",
+      "windows": [[15.09, 15.18]]
+    }
+  ],
+  "views": {
+    "list": {
+      "px": 600,
+      "py": 330,
+      "scale": 1
+    },
+    "fab": {
+      "px": 700,
+      "py": 525,
+      "scale": 0.8
+    },
+    "edit": {
+      "px": 600,
+      "py": 400,
+      "scale": 0.8
+    },
+    "edit2": {
+      "px": 600,
+      "py": 580,
+      "scale": 0.8
+    }
+  },
+  "cuts": ["vrg", "skf", "pgf", "erg"]
+}

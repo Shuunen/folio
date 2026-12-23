@@ -1,0 +1,26 @@
+---
+import { ProjectPage } from '../../../components/project-page.tsx'
+import Site from '../../../layouts/site.astro'
+import { buildFacts } from '../../../site/facts.ts'
+import { languages, type Language } from '../../../site/language.ts'
+import { projects } from '../../../site/projects.ts'
+import type { TimelineItem } from '../../../site/timeline.ts'
+
+export function getStaticPaths() {
+  const today = new Date()
+  return languages.flatMap(lang => buildFacts(lang, today).sideProjects.map(project => ({ params: { lang, slug: project.id }, props: { project } })))
+}
+
+const lang = Astro.params.lang as Language
+const { project } = Astro.props as { project: TimelineItem }
+const tags = projects.find(entry => entry.name === project.id)?.tags
+---
+
+<Site lang={lang} path={`perso/${project.id}/`} title={project.title ?? project.caption}>
+  <ProjectPage item={project} lang={lang} tags={tags} />
+</Site>
+
+<script>
+  import '../../../scripts/back-to-timeline.ts'
+  import '../../../scripts/shot-player.ts'
+</script>

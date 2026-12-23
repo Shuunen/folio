@@ -1,0 +1,442 @@
+{
+  "background": "#fbf7ee",
+  "camera": [
+    {
+      "at": 0,
+      "view": "overview"
+    },
+    {
+      "at": 1.6,
+      "view": "overview"
+    },
+    {
+      "at": 2.4,
+      "view": "type"
+    },
+    {
+      "at": 5.0,
+      "view": "type"
+    },
+    {
+      "at": 5.8,
+      "view": "overview"
+    },
+    {
+      "at": 18,
+      "view": "overview"
+    }
+  ],
+  "clicks": [
+    {
+      "at": 2.5,
+      "px": 700,
+      "py": 366,
+      "hover": {
+        "px": 337.0,
+        "py": 426.6,
+        "width": 652.4,
+        "height": 83.0,
+        "fill": "#000000",
+        "opacity": 0.05,
+        "radius": 41.5
+      }
+    },
+    {
+      "at": 15.5,
+      "px": 90,
+      "py": 256,
+      "hover": {
+        "px": 36.5,
+        "py": 232.4,
+        "width": 102.9,
+        "height": 46.5,
+        "fill": "#000000",
+        "opacity": 0.08,
+        "radius": 23.2
+      }
+    }
+  ],
+  "cursor": {
+    "pointer": "arrow",
+    "scale": 1.6,
+    "steps": [
+      {
+        "at": 0,
+        "px": 1100,
+        "py": 700
+      },
+      {
+        "at": 1.2,
+        "px": 1100,
+        "py": 700
+      },
+      {
+        "at": 2.4,
+        "px": 700,
+        "py": 366
+      },
+      {
+        "at": 5.2,
+        "px": 700,
+        "py": 366
+      },
+      {
+        "at": 6.4,
+        "px": 190,
+        "py": 432
+      },
+      {
+        "at": 7.4,
+        "px": 186,
+        "py": 440
+      },
+      {
+        "at": 8.4,
+        "px": 480,
+        "py": 468
+      },
+      {
+        "at": 8.7,
+        "px": 500,
+        "py": 478
+      },
+      {
+        "at": 10.8,
+        "px": 1000,
+        "py": 520
+      },
+      {
+        "at": 12.0,
+        "px": 1000,
+        "py": 530
+      },
+      {
+        "at": 12.9,
+        "px": 330,
+        "py": 560
+      },
+      {
+        "at": 13.2,
+        "px": 340,
+        "py": 566
+      },
+      {
+        "at": 14.9,
+        "px": 92,
+        "py": 258
+      },
+      {
+        "at": 15.5,
+        "px": 90,
+        "py": 256
+      },
+      {
+        "at": 16.6,
+        "px": 1100,
+        "py": 700
+      },
+      {
+        "at": 18,
+        "px": 1100,
+        "py": 700
+      }
+    ]
+  },
+  "duration": 18,
+  "label": "Stuff Finder: a search for bureau is typed in the box and submitted, the matching things appear as cards with where they are stored, and the back button returns home",
+  "output": "public/projects/stuff-finder.svg",
+  "overlays": ["{{clicks}}"],
+  "ripple": {
+    "color": "#1f2937",
+    "grow": 0.45,
+    "opacity": 0.35,
+    "radius": 30
+  },
+  "source": "src/bin/svg-generator/demos/stuff-finder.svg",
+  "title": "Stuff Finder demo",
+  "tracks": [
+    {
+      "className": "home",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [
+        [0, 5.4],
+        [15.7, 18]
+      ]
+    },
+    {
+      "className": "res",
+      "fade": 0.12,
+      "kind": "show",
+      "windows": [[5.4, 15.7]]
+    },
+    {
+      "className": "focus",
+      "fade": 0.1,
+      "kind": "show",
+      "windows": [[2.5, 5.4]]
+    },
+    {
+      "className": "ph",
+      "fade": 0.05,
+      "kind": "show",
+      "windows": [
+        [0, 3.0],
+        [15.7, 18]
+      ]
+    },
+    {
+      "className": "c0",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.0, 5.4]]
+    },
+    {
+      "className": "c1",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.28, 5.4]]
+    },
+    {
+      "className": "c2",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.56, 5.4]]
+    },
+    {
+      "className": "c3",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.84, 5.4]]
+    },
+    {
+      "className": "c4",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[4.12, 5.4]]
+    },
+    {
+      "className": "k0",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[2.5, 3.0]]
+    },
+    {
+      "className": "k1",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.0, 3.28]]
+    },
+    {
+      "className": "k2",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.28, 3.56]]
+    },
+    {
+      "className": "k3",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.56, 3.84]]
+    },
+    {
+      "className": "k4",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[3.84, 4.12]]
+    },
+    {
+      "className": "k5",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[4.12, 4.4]]
+    },
+    {
+      "className": "q0",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[5.5, 15.7]]
+    },
+    {
+      "className": "q1",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[5.6, 15.7]]
+    },
+    {
+      "className": "q2",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[5.7, 15.7]]
+    },
+    {
+      "className": "q3",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[5.8, 15.7]]
+    },
+    {
+      "className": "q4",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[5.9, 15.7]]
+    },
+    {
+      "className": "q5",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.0, 15.7]]
+    },
+    {
+      "className": "q6",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.1, 15.7]]
+    },
+    {
+      "className": "q7",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.2, 15.7]]
+    },
+    {
+      "className": "q8",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.3, 15.7]]
+    },
+    {
+      "className": "q9",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.4, 15.7]]
+    },
+    {
+      "className": "q10",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.5, 15.7]]
+    },
+    {
+      "className": "q11",
+      "fade": 0.3,
+      "kind": "show",
+      "windows": [[6.6, 15.7]]
+    },
+    {
+      "className": "sc",
+      "frames": [
+        {
+          "at": 0,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.5,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.6,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 8.833,
+          "px": 0,
+          "py": -17
+        },
+        {
+          "at": 9.067,
+          "px": 0,
+          "py": -60
+        },
+        {
+          "at": 9.3,
+          "px": 0,
+          "py": -115
+        },
+        {
+          "at": 9.533,
+          "px": 0,
+          "py": -170
+        },
+        {
+          "at": 9.767,
+          "px": 0,
+          "py": -213
+        },
+        {
+          "at": 10.0,
+          "px": 0,
+          "py": -230
+        },
+        {
+          "at": 13.2,
+          "px": 0,
+          "py": -230
+        },
+        {
+          "at": 13.3,
+          "px": 0,
+          "py": -230
+        },
+        {
+          "at": 13.517,
+          "px": 0,
+          "py": -213
+        },
+        {
+          "at": 13.733,
+          "px": 0,
+          "py": -170
+        },
+        {
+          "at": 13.95,
+          "px": 0,
+          "py": -115
+        },
+        {
+          "at": 14.167,
+          "px": 0,
+          "py": -60
+        },
+        {
+          "at": 14.383,
+          "px": 0,
+          "py": -17
+        },
+        {
+          "at": 14.6,
+          "px": 0,
+          "py": 0
+        },
+        {
+          "at": 18,
+          "px": 0,
+          "py": 0
+        }
+      ],
+      "kind": "move"
+    },
+    {
+      "className": "c5",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[4.4, 5.4]]
+    },
+    {
+      "className": "k6",
+      "fade": 0.02,
+      "kind": "show",
+      "windows": [[4.4, 5.4]]
+    }
+  ],
+  "views": {
+    "type": {
+      "px": 658,
+      "py": 380,
+      "scale": 1.1
+    }
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
-    "types": ["vitest/globals", "vitest/importMeta", "vite/client", "node"]
-  },
-  "extends": "@shuunen/config/tsconfig.app.json",
-  "include": ["src", "demo", "vite.config.ts"]
-}

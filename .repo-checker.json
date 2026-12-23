@@ -1,3 +1,4 @@
 {
-  "$schema": "./node_modules/repo-check/schema.json"
+  "$schema": "./node_modules/repo-check/schema.json",
+  "themeColor": "#4e2f7b"
 }

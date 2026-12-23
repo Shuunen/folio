@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+
+<rect width="800" height="600" rx="16" fill="#0f172a"/>
+<defs><filter id="bw"><feColorMatrix type="saturate" values="0"/></filter><clipPath id="cl"><rect class="clipmove" x="-620" y="100" width="680" height="400"/></clipPath><g id="pic"><rect width="680" height="400" fill="#7dd3fc"/><circle cx="560" cy="110" r="52" fill="#fde047"/><path d="M0 400V290Q110 190 230 275T450 255T680 290V400Z" fill="#16a34a"/><path d="M0 400V345Q150 285 300 345T680 335V400Z" fill="#15803d"/></g></defs>
+<use href="#pic" x="60" y="100"/>
+<g clip-path="url(#cl)"><g filter="url(#bw)"><use href="#pic" x="60" y="100"/></g></g>
+<g class="slider"><rect x="58" y="92" width="4" height="416" fill="#fff"/><circle class="ring" cx="60" cy="300" r="32" fill="#fff" fill-opacity=".4" opacity="0"/><circle cx="60" cy="300" r="22" fill="#fff" stroke="#64748b"/><path d="M52 300l7-7v14zM68 300l-7-7v14z" fill="#475569"/></g>
+<text x="78" y="130" fill="#fff" font-size="18" font-weight="700" style="paint-order:stroke;stroke:#0008;stroke-width:3px">before</text>
+<text x="722" y="130" fill="#fff" font-size="18" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#0008;stroke-width:3px">after</text>
+<text x="400" y="60" fill="#f1f5f9" font-size="30" font-weight="700" text-anchor="middle">Image Compare</text>
+<text x="400" y="552" fill="#94a3b8" font-size="18" text-anchor="middle">drag the slider, or compare two videos side by side</text>
+</svg>

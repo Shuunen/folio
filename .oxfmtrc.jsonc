@@ -15,6 +15,12 @@
     "newlinesBetween": false,
   },
   "sortPackageJson": false,
+  "sortTailwindcss": {
+    "functions": ["clsx", "cn", "cva", "tw"],
+    "preserveDuplicates": false,
+    "preserveWhitespace": false,
+    "stylesheet": "./src/styles/site.css",
+  },
   "tabWidth": 2,
   "trailingComma": "all",
   "useTabs": false,

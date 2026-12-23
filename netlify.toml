@@ -1,0 +1,4 @@
+# Netlify site of the portfolio, built from the repository root
+[build]
+command = "pnpm build:site"
+publish = "dist/site"

@@ -10,6 +10,7 @@
     "suspicious": "warn"
   },
   "globals": {
+    "Astro": "readonly",
     "atob": "readonly",
     "Audio": "readonly",
     "AudioContext": "readonly",
@@ -52,7 +53,7 @@
     "window": "readonly",
     "Worker": "readonly"
   },
-  "ignorePatterns": [".git", "*.d.ts", "apps", "coverage", "dist", "node_modules", "out-tsc", "packages", "test-output"],
+  "ignorePatterns": [".git", "*.d.ts", "coverage", "dist", "node_modules", "out-tsc", "test-output"],
   "options": {
     "typeAware": true,
     "typeCheck": true

@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "contentMappers": [{ "extensions": [".astro"], "package": "@astrojs/ts-content-mapper" }],
+  "include": [".astro/types.d.ts", "src/env.d.ts", "astro.config.mjs", "src/pages/**/*"],
+  "exclude": ["coverage", "dist", "node_modules"]
+}

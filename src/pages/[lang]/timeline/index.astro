@@ -1,0 +1,37 @@
+---
+import { JourneyPage } from '../../../components/journey-page.tsx'
+import Site from '../../../layouts/site.astro'
+import { journeyLabels } from '../../../site/journey-labels.ts'
+import { languages, type Language } from '../../../site/language.ts'
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }))
+}
+
+const lang = Astro.params.lang as Language
+---
+
+<Site lang={lang} path="timeline/" title={journeyLabels[lang].journeyTitle}>
+  <JourneyPage lang={lang} />
+</Site>
+<script is:inline>
+  // before the first paint, so a link like ?show=work never flashes the whole timeline first
+  {
+    const params = new globalThis.URLSearchParams(globalThis.location.search)
+    const show = params.get('show')
+    const root = document.querySelector('[data-journey]')
+    const toggle = document.querySelector('[data-journey-toggle]')
+    const quote = document.querySelector('[data-journey-quote]')
+    const title = document.querySelector('[data-journey-title]')
+    if (root !== null && toggle !== null && quote !== null && (show === 'work' || show === 'perso' || show === 'education')) {
+      root.dataset.mode = show
+      toggle.dataset.mode = show
+      quote.dataset.mode = show
+      if (title !== null) title.dataset.mode = show
+    }
+    if (root !== null && params.get('view') === 'detail') root.dataset.view = 'detail'
+  }
+</script>
+<script>
+  import '../../../scripts/journey-toggle.ts'
+</script>

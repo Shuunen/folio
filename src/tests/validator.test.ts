@@ -172,7 +172,7 @@ describe(typographyErrors, () => {
     expect(typographyErrors({ ...cleanResume, work: [{ name: 'acme', position: 'Engineer' }] })).toStrictEqual(['work.0.name start with an uppercase letter, near "acme"'])
   })
 
-  it.each([['$schema'], ['email'], ['image'], ['language'], ['url']])('accepts a lowercase %s, which is an identifier rather than a sentence', key => {
+  it.each([['$schema'], ['email'], ['id'], ['image'], ['label'], ['language'], ['page'], ['url']])('accepts a lowercase %s, which is an identifier rather than a sentence', key => {
     expect.hasAssertions()
     expect(typographyErrors({ ...cleanResume, work: [{ [key]: 'acme', name: 'Acme', position: 'Engineer' }] })).toStrictEqual([])
   })

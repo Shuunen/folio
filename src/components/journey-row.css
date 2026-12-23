@@ -1,0 +1,186 @@
+/* a row of the timeline folds away in the views it does not belong to: its height eases between its own and nothing while it fades, and it leaves the reading order once folded, the views it folds in are listed in its data-folds */
+.journey-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.5s ease,
+    opacity 0.4s ease;
+
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+[data-mode='education'] .journey-row[data-folds~='education'],
+[data-mode='perso'] .journey-row[data-folds~='perso'],
+[data-mode='work'] .journey-row[data-folds~='work'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-delay: 0s, 0s, 0.5s;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-row {
+    transition-delay: 0s;
+  }
+}
+
+/* a row of the timeline rises after the rows above it that show in the view, so a view with few rows does not leave the rail alone while it waits */
+.journey-delay {
+  animation-delay: var(--delay-all);
+}
+
+[data-mode='education'] .journey-delay {
+  animation-delay: var(--delay-education);
+}
+
+[data-mode='perso'] .journey-delay {
+  animation-delay: var(--delay-perso);
+}
+
+[data-mode='work'] .journey-delay {
+  animation-delay: var(--delay-work);
+}
+
+/* the links of a row keep the color of its category under the pointer: teal for a side project, plum for a study */
+.link-project {
+  --link-hover: var(--project);
+}
+
+.link-study {
+  --link-hover: var(--study);
+}
+
+/* the detailed view keeps the rail in the middle of the page, as the compact view does on a wide screen: a row shows its card instead of its two columns, the card sits in front of the rail, which shows again between two cards, and all of it slides and fades in when the view changes. On a narrow screen the compact view keeps the rail at the left edge, the detailed one brings it to the middle and the city band with it. */
+[data-journey] > ol::before {
+  transition: left 0.5s ease;
+}
+
+[data-view='detail'] > ol::before {
+  left: 50%;
+}
+
+/* the band spans the width on a phone and stands on the middle rail everywhere else */
+.journey-city-band > button {
+  margin-inline-start: 0;
+}
+
+@media (max-width: 47.99rem) {
+  .journey-city-band > button[aria-pressed='true'] {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 48rem) {
+  .journey-city-band > button {
+    margin-inline-start: calc(50% - 11.25rem);
+  }
+}
+
+.journey-detail {
+  display: none;
+}
+
+[data-view='detail'] .journey-detail {
+  display: block;
+}
+
+[data-view='detail'] .journey-compact {
+  display: none;
+}
+
+/* a click on the button of the view makes the content that shows up rise, one row after the other, the page does not play it when it opens on a view */
+@keyframes journey-swap {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+[data-swap] .journey-detail,
+[data-swap] .journey-compact {
+  animation: journey-swap 0.5s ease-out backwards;
+  animation-delay: calc(var(--delay-all) / 3);
+}
+
+[data-swap][data-mode='education'] .journey-detail,
+[data-swap][data-mode='education'] .journey-compact {
+  animation-delay: calc(var(--delay-education) / 3);
+}
+
+[data-swap][data-mode='perso'] .journey-detail,
+[data-swap][data-mode='perso'] .journey-compact {
+  animation-delay: calc(var(--delay-perso) / 3);
+}
+
+[data-swap][data-mode='work'] .journey-detail,
+[data-swap][data-mode='work'] .journey-compact {
+  animation-delay: calc(var(--delay-work) / 3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-journey] > ol::before,
+  .journey-city-band > button {
+    transition: none;
+  }
+
+  [data-swap] .journey-detail,
+  [data-swap] .journey-compact {
+    animation: none;
+  }
+}
+
+/* the bar of the filters breathes under its chips at rest, and shrinks to the room it has above once it sticks under the header, so it takes less of the screen while one reads */
+.journey-bar {
+  container-type: scroll-state;
+}
+
+@media (max-width: 59.99rem) {
+  @container scroll-state(stuck: top) {
+    .journey-bar-inner {
+      padding-bottom: 0.5rem;
+    }
+  }
+}
+
+/* on a phone the title of a row stays on one line and ends with an ellipsis when it is too long, so the year never sits away from it */
+@media (max-width: 47.99rem) {
+  .journey-clip > a {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+/* on a wide screen the filled background of the chosen filter is a pill that slides to the filter that is picked and takes its color on the way, the buttons stay transparent above it */
+.journey-pill {
+  background-color: var(--color-ink);
+  transition:
+    translate 0.3s ease,
+    background-color 0.3s ease;
+}
+
+[data-mode='work'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  translate: 0 3rem;
+}
+
+[data-mode='perso'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-project) 15%, transparent);
+  translate: 0 6rem;
+}
+
+[data-mode='education'] > .journey-pill {
+  background-color: color-mix(in srgb, var(--color-study) 15%, transparent);
+  translate: 0 9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-pill {
+    transition: none;
+  }
+}
