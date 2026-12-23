@@ -22,10 +22,12 @@ const lang = Astro.params.lang as Language
     const root = document.querySelector('[data-journey]')
     const toggle = document.querySelector('[data-journey-toggle]')
     const quote = document.querySelector('[data-journey-quote]')
+    const title = document.querySelector('[data-journey-title]')
     if (root !== null && toggle !== null && quote !== null && (show === 'work' || show === 'perso' || show === 'education')) {
       root.dataset.mode = show
       toggle.dataset.mode = show
       quote.dataset.mode = show
+      if (title !== null) title.dataset.mode = show
     }
     if (root !== null && params.get('view') === 'detail') root.dataset.view = 'detail'
   }

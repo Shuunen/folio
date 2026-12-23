@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/archivo/wdth.css'
-import '@fontsource-variable/montserrat/wght.css'
+import '../styles/fonts.css'
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url'
+import montserrat from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url'
 import '../styles/site.css'
 import { SiteFooter } from '../components/site-footer.tsx'
 import { SiteHeader } from '../components/site-header.tsx'
@@ -28,6 +29,9 @@ const preview = new URL('/me/photo.webp', Astro.site)
     <link rel="alternate" hreflang={otherLang} href={`/${otherLang}/${path}`} />
     <link rel="canonical" href={canonical} />
     <title>{pageTitle}</title>
+    <!-- the two fonts of the page are fetched with it, else the text is first drawn with a fallback and moves when they arrive -->
+    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserrat} crossorigin />
     <meta name="description" content={resume.basics.label} />
     <meta name="theme-color" content="#fff8ef" />
     <meta property="og:type" content="website" />
