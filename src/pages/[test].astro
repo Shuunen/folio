@@ -1,5 +1,5 @@
 ---
-// temporary page: every job and every side project, the vertical card (home) beside the horizontal card (timeline)
+// temporary page, served at /test/ by the dev server only, never built: every job and every side project, the vertical card (home) beside the horizontal card (timeline)
 import { JourneyCard } from '../components/journey-card.tsx'
 import { Container } from '../components/container.tsx'
 import { ProjectCard } from '../components/project-card.tsx'
@@ -8,6 +8,10 @@ import Site from '../layouts/site.astro'
 import { experienceSlug } from '../site/experience.ts'
 import { buildFacts } from '../site/facts.ts'
 import { buildJourney } from '../site/journey.ts'
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { test: 'test' } }] : []
+}
 
 const lang = 'fr'
 const { sideProjects, work } = buildFacts(lang, new Date())

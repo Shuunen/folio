@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { buildJourney, cityPhotos, journeyLink, journeySearch, journeyDelays, parseJourneyMode, parseJourneyView, type JourneyRow } from '../site/journey.ts'
 import { languages } from '../site/language.ts'
+import { projects } from '../site/projects.ts'
 
 const publicFolder = path.join(import.meta.dirname, '../../public')
 
@@ -37,7 +38,7 @@ describe.each(languages)('buildJourney in %s', lang => {
 
   it('links every side project to its page and describes it without a final period', () => {
     const projectRows = rows.filter(row => row.kind === 'project')
-    expect(projectRows).toHaveLength(14)
+    expect(projectRows).toHaveLength(projects.length)
     for (const row of projectRows) {
       expect(row.url).toBe(`/${lang}/perso/${row.url.split('/').at(-2)}/`)
       expect(row.code).toBe(`https://github.com/Shuunen/${row.url.split('/').at(-2)}`)

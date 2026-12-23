@@ -11,6 +11,13 @@ describe('applyRules', () => {
     expect(applyRules('abc', [rule('b', 'x', false)])).toBe('abc')
   })
 
+  it.each([
+    ['an escaped dash', String.raw`\-`, 'a-b'],
+    ['a lone brace', '{', 'a{b'],
+  ])('still applies %s, which unicode mode rejects', (_name, pattern, input) => {
+    expect(applyRules(input, [{ enabled: true, id: '1', pattern, replacement: '_' }])).toBe('a_b')
+  })
+
   it('skips a rule whose pattern is not a valid regex yet', () => {
     expect(applyRules('abc', [rule('(', 'x'), rule('b', 'y')])).toBe('ayc')
   })

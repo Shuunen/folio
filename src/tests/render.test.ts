@@ -23,6 +23,14 @@ import {
 } from '../bin/json-resume-render.cli.ts'
 
 describe(parseArgs, () => {
+  it.each([
+    ['is off by default', [], false],
+    ['is set by -f', ['-f'], true],
+    ['is set by --force', ['--force'], true],
+  ])('tells the forced publish %s', (_name, args, expected) => {
+    expect(parseArgs(args).force).toBe(expected)
+  })
+
   it('reads the logos folder from -i and --icons, public/cv/icons by default', () => {
     expect.hasAssertions()
     expect(parseArgs([]).icons).toBe('public/cv/icons')
@@ -485,6 +493,8 @@ describe(isSameHtml, () => {
     ['the same page', ['<p>a</p>', '<p>a</p>'], true],
     ['spaces and self-closing slashes added by the formatter', ['<meta charset="utf-8"><p>a  b</p>', '<meta charset="utf-8" />\n<p>a b</p>'], true],
     ['another text', ['<p>a</p>', '<p>b</p>'], false],
+    ['a space added inside a text', ['<p>webapplications</p>', '<p>web applications</p>'], false],
+    ['a non-breaking space put in place of a space', ['<p>Lead :</p>', '<p>Lead\u00A0:</p>'], false],
   ])('tells %s', (_name, [one = '', other = ''], expected) => {
     expect(isSameHtml(one, other)).toBe(expected)
   })

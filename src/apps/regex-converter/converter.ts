@@ -71,6 +71,21 @@ const hexRadix = 16
 const hexLength = 2
 
 /**
+ * Compile a pattern in unicode mode, or without it for the escapes and lone braces only the old mode accepts.
+ * @param source - the pattern as typed
+ * @returns the global expression, undefined when the pattern is invalid, the visitor is still typing it
+ */
+function compile(source: string) {
+  for (const flags of ['gu', 'g'])
+    try {
+      return new RegExp(source, flags)
+    } catch {
+      // try the next mode
+    }
+  return undefined
+}
+
+/**
  * Apply the enabled rules one after the other, a rule with an empty, too long or invalid pattern is skipped.
  * @param text - the text to convert
  * @param rules - the rules, applied in order
@@ -80,11 +95,8 @@ export function applyRules(text: string, rules: readonly Rule[]) {
   let result = text
   for (const rule of rules) {
     if (!rule.enabled || rule.pattern === '' || rule.pattern.length > maxPatternLength) continue
-    try {
-      result = result.replaceAll(new RegExp(rule.pattern, 'gu'), rule.replacement)
-    } catch {
-      // an invalid pattern is skipped, the visitor is still typing it
-    }
+    const pattern = compile(rule.pattern)
+    if (pattern !== undefined) result = result.replaceAll(pattern, rule.replacement)
   }
   return result
 }

@@ -155,7 +155,17 @@ viewButton?.addEventListener('click', () => {
   if (kept !== undefined) globalThis.scrollBy({ behavior: 'instant', top: wide ? settledTop(focus(kept)) - before : centerOf(focus(kept)) - middle() })
 })
 
-for (const button of buttons) button.addEventListener('click', () => show({ ...current(), mode: parseJourneyMode(button.dataset.journeyMode) }))
+/**
+ * Show only what a filter asks for, and bring a reader who is further down back to the start of the timeline, the rows that change sit there.
+ * @param mode - the filter to show
+ */
+function filter(mode: JourneyMode) {
+  show({ ...current(), mode })
+  const past = root === null ? 0 : root.getBoundingClientRect().top - hiddenTop()
+  if (past < 0) globalThis.scrollBy({ behavior: 'instant', top: past })
+}
+
+for (const button of buttons) button.addEventListener('click', () => filter(parseJourneyMode(button.dataset.journeyMode)))
 
 // a link of the navigation that leads to this page only changes what it shows, so the rows can animate
 for (const target of [document])
@@ -164,7 +174,7 @@ for (const target of [document])
     if (!isPlainClick(event)) return
     if (link?.target !== '' || link.pathname !== globalThis.location.pathname || link.origin !== globalThis.location.origin || link.hash !== '') return
     event.preventDefault()
-    show({ ...current(), mode: parseJourneyMode(new globalThis.URLSearchParams(link.search).get('show')) })
+    filter(parseJourneyMode(new globalThis.URLSearchParams(link.search).get('show')))
   })
 
 // a click on a city band turns its pill into a circle and the next click turns it back, the eye it rounds into under the pointer is only a matter of style

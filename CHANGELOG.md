@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed in Unreleased
+
+- the animated demos load on Netlify, whose headers now allow an `object` of the same site
+- the player of an animated demo shows up on a slow connection too
+- the picture of the eu-LISA page scales with the screen
+- Snippets and User Scripts have their entry in the timeline
+- a filter of the timeline brings a reader who is further down back to its start
+- the "back to timeline" link still leads back after a click on an anchor
+- the regex converter applies again the patterns that only work without the unicode flag
+- the CV is published again after a change of spacing, and `--force` prints it again after a change of a logo
+
 ## [5.2.0] - 2026-12-19
 
 ### Added in 5.2.0

@@ -99,6 +99,7 @@ ${colors.bold}Options${colors.reset}
   -h, --help          show this help
   -o, --out <folder>  output folder, defaults to ${defaultOutput}
   -i, --icons <folder>  folder of the company logos a resume reaches with icons/…, defaults to ${defaultIcons}
+  -f, --force         print and publish again even when the html has not changed, after a change of a logo or of the print options
   -p, --publish <folder>  also copy the ${publishedTheme} html & pdf of each language into this folder, as the site links to them, for instance public
   -t, --theme <name>  only render with these themes, repeatable or comma separated, defaults to all of them
 
@@ -122,6 +123,7 @@ export function parseArgs(args: string[]) {
   let out = defaultOutput
   let icons = defaultIcons
   let wantsHelp = false
+  let force = false
   // the argument right after -o / --out, -i / --icons or -t / --theme is that option value, not an input file
   let publish: string | undefined = undefined
   let pending: 'icons' | 'out' | 'publish' | 'theme' | undefined = undefined
@@ -139,13 +141,14 @@ export function parseArgs(args: string[]) {
       themeNames.push(...arg.split(',').filter(name => name.length > 0))
       pending = undefined
     } else if (arg === '-h' || arg === '--help') wantsHelp = true
+    else if (arg === '-f' || arg === '--force') force = true
     else if (arg === '-o' || arg === '--out') pending = 'out'
     else if (arg === '-i' || arg === '--icons') pending = 'icons'
     else if (arg === '-p' || arg === '--publish') pending = 'publish'
     else if (arg === '-t' || arg === '--theme') pending = 'theme'
     else inputs.push(arg)
   const files = (inputs.length === 0 ? [defaultInput] : inputs).flatMap(input => (existsSync(input) ? [input] : globSync(input)))
-  return { files: [...new Set(files)].toSorted(), icons, out, publish, themeNames, wantsHelp }
+  return { files: [...new Set(files)].toSorted(), force, icons, out, publish, themeNames, wantsHelp }
 }
 
 /**
@@ -414,13 +417,13 @@ async function copyAssets(resumes: Resumes, outPath: string) {
  * @param context - the browser, output folder, resumes and theme to use
  * @returns the theme card and how many renders failed
  */
-async function renderTheme(context: { browser: Awaited<ReturnType<typeof createBrowser>>; outPath: string; publish?: string; resumes: Resumes; theme: Theme }) {
-  const { browser, outPath, publish, resumes, theme } = context
+async function renderTheme(context: { browser: Awaited<ReturnType<typeof createBrowser>>; force: boolean; outPath: string; publish?: string; resumes: Resumes; theme: Theme }) {
+  const { browser, force, outPath, publish, resumes, theme } = context
   stdout.write(`\n${colors.bold}${theme.name}${colors.reset}\n`)
   const card: Card = { files: [], name: theme.name }
   let failures = 0
   // oxlint-disable-next-line no-await-in-loop
-  for (const resume of resumes) failures += await renderOne({ browser, card, outPath, publish, resume, theme })
+  for (const resume of resumes) failures += await renderOne({ browser, card, force, outPath, publish, resume, theme })
   return { card, failures }
 }
 
@@ -450,12 +453,15 @@ export function toPublishedHtml(html: string) {
 }
 
 /**
- * Strip what a formatter changes in an html document: the spaces and the slash before `>`
+ * Strip what a formatter changes in an html document: the slash before `>` and the ordinary spaces, those around a tag entirely, the others down to one. The non-breaking spaces are content and stay
  * @param html - an html document
  * @returns the html without them
  */
 function withoutFormatting(html: string) {
-  return html.replaceAll(/\s+|\/(?=>)/gu, '')
+  return html
+    .replaceAll(/[ \t\r\n]+/gu, ' ')
+    .replaceAll(/ ?\/?>/gu, '>')
+    .replaceAll(/> | (?=<)/gu, match => match.trim())
 }
 
 /**
@@ -506,8 +512,8 @@ export async function publishResume(context: { extractor?: string; html: string;
  * @param context - the browser, card being built, output folder, resume and theme to use
  * @returns 1 when the render failed, 0 otherwise
  */
-async function renderOne(context: { browser: Awaited<ReturnType<typeof createBrowser>>; card: Card; outPath: string; publish?: string; resume: Resumes[number]; theme: Theme }) {
-  const { browser, card, outPath, publish, resume, theme } = context
+async function renderOne(context: { browser: Awaited<ReturnType<typeof createBrowser>>; card: Card; force: boolean; outPath: string; publish?: string; resume: Resumes[number]; theme: Theme }) {
+  const { browser, card, force, outPath, publish, resume, theme } = context
   const htmlName = `${resume.slug} - ${theme.name}.html`
   const target = path.join(outPath, htmlName)
   try {
@@ -515,7 +521,7 @@ async function renderOne(context: { browser: Awaited<ReturnType<typeof createBro
     await writeFile(target, html, 'utf8')
     const pdf = target.replace(/\.html$/u, '.pdf')
     // an html that is already published keeps its published pdf, Chrome would only stamp it with a new date
-    const kept = publish === undefined ? undefined : await keptPdf({ html, lang: resume.lang, publish, slug: resume.slug, theme: theme.name })
+    const kept = publish === undefined || force ? undefined : await keptPdf({ html, lang: resume.lang, publish, slug: resume.slug, theme: theme.name })
     if (kept === undefined) await browser.print(target, pdf)
     else await copyFile(kept, pdf)
     if (publish !== undefined && kept === undefined && (await publishResume({ html, lang: resume.lang, pdf, publish, slug: resume.slug, theme: theme.name }))) stdout.write(`${colors.dim}published in ${publish}${colors.reset}\n`)
@@ -549,8 +555,8 @@ function reportNoTheme(themeList: Theme[], names: string[]) {
  * @param context - the output folder, the resumes and the themes to render with
  * @returns how many renders failed
  */
-async function renderAll(context: { outPath: string; publish?: string; resumes: Resumes; themeList: Theme[] }) {
-  const { outPath, publish, resumes, themeList } = context
+async function renderAll(context: { force: boolean; outPath: string; publish?: string; resumes: Resumes; themeList: Theme[] }) {
+  const { force, outPath, publish, resumes, themeList } = context
   resumes.sort((one, two) => langOrder(one.lang) - langOrder(two.lang))
   await copyAssets(resumes, outPath)
   const browser = await createBrowser()
@@ -558,7 +564,7 @@ async function renderAll(context: { outPath: string; publish?: string; resumes: 
   let failures = 0
   for (const theme of themeList) {
     // oxlint-disable-next-line no-await-in-loop
-    const result = await renderTheme({ browser, outPath, publish, resumes, theme })
+    const result = await renderTheme({ browser, force, outPath, publish, resumes, theme })
     failures += result.failures
     if (result.card.files.length > 0) cards.push(result.card)
   }
@@ -574,7 +580,7 @@ async function renderAll(context: { outPath: string; publish?: string; resumes: 
  * @returns the process exit code
  */
 export async function start(args: string[], themeList: Theme[] = themes) {
-  const { files, icons, out, publish, themeNames, wantsHelp } = parseArgs(args)
+  const { files, force, icons, out, publish, themeNames, wantsHelp } = parseArgs(args)
   if (wantsHelp) {
     stdout.write(usage)
     return 0
@@ -592,7 +598,7 @@ export async function start(args: string[], themeList: Theme[] = themes) {
     stdout.write(`${colors.red}✗${colors.reset} no readable resume file\n`)
     return 1
   }
-  const failures = await renderAll({ outPath, publish, resumes, themeList: selected })
+  const failures = await renderAll({ force, outPath, publish, resumes, themeList: selected })
   const total = files.length * selected.length
   stdout.write(`\n${total - failures}/${total} renders in ${out}, open ${out}/index.html\n`)
   return failures === 0 ? 0 : 1

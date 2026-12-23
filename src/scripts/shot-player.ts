@@ -10,9 +10,11 @@ for (const wrapper of document.querySelectorAll<HTMLElement>('[data-shot-player]
   const seek = wrapper.querySelector<HTMLInputElement>('[data-shot-seek]')
   const clock = wrapper.querySelector<HTMLElement>('[data-shot-clock]')
   if (object === null || bar === null || toggle === null || play === null || pause === null || seek === null || clock === null) continue
+  let plugged = false
   const plug = () => {
     const animations = object.contentDocument?.getAnimations() ?? []
-    if (animations.length === 0) return
+    if (plugged || animations.length === 0) return
+    plugged = true
     const duration = Math.max(...animations.map(animation => Number(animation.effect?.getComputedTiming().duration ?? 0)))
     let playing = true
     let dragging = false
@@ -58,6 +60,7 @@ for (const wrapper of document.querySelectorAll<HTMLElement>('[data-shot-player]
     render()
     tick()
   }
-  if (object.contentDocument?.readyState === 'complete') plug()
-  else object.addEventListener('load', plug, { once: true })
+  // before the svg arrives the object can hold a blank document that already reads as complete, so try now and on load
+  object.addEventListener('load', plug)
+  plug()
 }
