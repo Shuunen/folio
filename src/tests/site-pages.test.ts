@@ -159,6 +159,13 @@ describe('SiteFooter', () => {
     expect(html).not.toContain('#education')
   })
 
+  it('opens the links to other sites in a new tab, not the email nor the pages of the site', () => {
+    const anchors = show(SiteFooter, props).match(/<a [^>]*>/gu) ?? []
+    const outside = anchors.filter(anchor => /href="https?:/u.test(anchor))
+    expect(outside.length).toBeGreaterThan(0)
+    for (const anchor of anchors) expect(anchor.includes('target="_blank"')).toBe(outside.includes(anchor))
+  })
+
   it('starts with the contact area, its buttons and its terminal, whatever the page', () => {
     const html = show(SiteFooter, props)
     expect(html.indexOf('data-component="Contact"')).toBeLessThan(html.indexOf('data-component="FooterAbout"'))

@@ -1,4 +1,5 @@
 import { cvFiles, labels } from '../site/content.ts'
+import { linkProps } from '../site/link-props.ts'
 import { link, title } from './footer-styles.ts'
 import type { FooterProps } from './footer-types.ts'
 
@@ -19,7 +20,7 @@ export function FooterContacts({ email, lang, profiles }: Pick<FooterProps, 'ema
       <ul className="grid">
         {links.map(item => (
           <li key={item.href}>
-            <a className={link} href={item.href}>
+            <a className={link} {...linkProps(item.href)}>
               {item.label}
             </a>
           </li>

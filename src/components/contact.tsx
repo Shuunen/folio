@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import type { ContactData } from '../site/contact.ts'
+import { linkProps } from '../site/link-props.ts'
 import { Container } from './container.tsx'
 import { Terminal } from './terminal.tsx'
 
@@ -29,7 +30,7 @@ export function Contact({ links, terminal, terminalLabel, title }: ContactProps)
         <ul className="flex flex-wrap justify-center gap-5 max-md:gap-4">
           {links.map(link => (
             <li key={link.href}>
-              <a className={clsx(base, link.primary === true ? variants.primary : variants.alt)} href={link.href}>
+              <a className={clsx(base, link.primary === true ? variants.primary : variants.alt)} {...linkProps(link.href)}>
                 {link.label}
               </a>
             </li>

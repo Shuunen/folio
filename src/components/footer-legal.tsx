@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { labels, legalEntity } from '../site/content.ts'
+import { linkProps } from '../site/link-props.ts'
 import { inlineLink, rule } from './footer-styles.ts'
 import type { FooterProps } from './footer-types.ts'
 
@@ -23,7 +24,7 @@ export function FooterLegal({ lang }: Pick<FooterProps, 'lang'>) {
     <div data-component="FooterLegal" className={clsx('mx-auto mt-10 max-w-site px-8 max-md:px-4', rule)}>
       <div className="py-6 text-sm">
         <p className="mb-3">
-          <a className={inlineLink} href={legalEntity.recordUrl} rel="noopener">
+          <a className={inlineLink} {...linkProps(legalEntity.recordUrl)}>
             {legalEntity.name}
           </a>
           {text.companyLine.slice(legalEntity.name.length)}

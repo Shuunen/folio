@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { labels, legalEntity } from '../site/content.ts'
+import { linkProps } from '../site/link-props.ts'
 import { inlineLink, rule } from './footer-styles.ts'
 import type { FooterProps } from './footer-types.ts'
 
@@ -28,7 +29,7 @@ export function FooterBar({ lang, name, year }: Pick<FooterProps, 'lang' | 'name
             ·{' '}
           </span>
           {text.hosting} :{' '}
-          <a className={inlineLink} href={legalEntity.host.url} rel="noopener">
+          <a className={inlineLink} {...linkProps(legalEntity.host.url)}>
             {legalEntity.host.name}
           </a>
           , {legalEntity.host.address}
