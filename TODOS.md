@@ -1,6 +1,5 @@
 # TODOS
 
-- [ ] <https://humacode.fr/> points to Solo
 - [ ] link to page detail is not obvious in the timeline
 - [ ] page detail design ui/ux not ideal
 - [ ] page detail design vary between pro/perso details
