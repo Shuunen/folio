@@ -14,13 +14,15 @@ type JourneyStepProps = { delays: RowDelays; row: Extract<JourneyRow, { kind: 's
  * @returns the line
  */
 export function JourneyStep({ delays, row }: JourneyStepProps) {
-  const { employer, employerLabel, employerName, label, name, text, url, year } = row
+  const { employer, employerLabel, employerName, label, name, repeated, text, url, year } = row
+  // the view of the jobs does not write again the employer of the line above
+  const once = repeated === true ? 'mode-work:invisible' : ''
   return (
     <li data-component="JourneyStep" data-folds={row.study ? 'perso work' : 'education perso'} data-kind={row.study ? 'study' : 'step'} style={delays} className={`journey-row journey-delay animate-rise ${row.study ? 'link-study' : ''}`}>
       <div>
         <div className="journey-compact relative py-7 max-md:flex max-md:flex-wrap max-md:items-start max-md:gap-x-3 max-md:py-5 max-md:pl-12 md:flex md:items-baseline">
           <span aria-hidden="true" className={`absolute top-7.75 left-7 size-3.5 -translate-x-1/2 rounded-full ring-4 ring-paper md:hidden ${row.study ? 'bg-study' : 'bg-accent'}`} />
-          <div className="max-md:hidden md:flex-1 md:text-right">
+          <div className={`max-md:hidden md:flex-1 md:text-right ${once}`}>
             {employer !== undefined && (
               <>
                 <p className="heading text-2xl font-bold">
@@ -42,7 +44,7 @@ export function JourneyStep({ delays, row }: JourneyStepProps) {
                 <JourneyLink url={url}>{name}</JourneyLink>
               </p>
             )}
-            <JourneyMeta label={employerLabel ?? label} tone={row.study ? 'study' : 'accent'}>
+            <JourneyMeta className={repeated === true ? 'mode-work:hidden' : ''} label={employerLabel ?? label} tone={row.study ? 'study' : 'accent'}>
               {' '}
               · {employer?.name ?? employerName}
               {employer === undefined ? '' : ` · ${employer.meta}`}

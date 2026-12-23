@@ -56,6 +56,11 @@ describe.each(languages)('buildJourney in %s', lang => {
     expect(steps.find(step => step.employer?.name === 'WeSave')?.url).toBe(`/${lang}/experiences/amundi-wesave/`)
   })
 
+  it('flags the jobs that come right after another job of the same employer, to write it once', () => {
+    const jobs = rows.flatMap(row => (row.kind === 'step' && !row.study ? [row] : []))
+    expect(jobs.slice(0, 4).map(job => job.repeated)).toStrictEqual([false, true, true, false])
+  })
+
   it('marks the diplomas and the certifications as studies, and only them', () => {
     const steps = rows.filter(row => row.kind === 'step')
     expect(steps.filter(step => step.study)).toHaveLength(7)

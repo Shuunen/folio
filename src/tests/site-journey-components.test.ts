@@ -85,6 +85,15 @@ describe('JourneyStep', () => {
     expect(html).toContain('data-folds="education perso"')
   })
 
+  it.each([
+    ['hides', true],
+    ['keeps', false],
+  ])('%s the employer in the view of the jobs when it repeats the line above: %s', (_name, repeated) => {
+    const html = show(JourneyStep, { delays: {}, row: { ...base, employer: { meta: 'Freelance', name: 'HumaCode' }, repeated } })
+    expect(html.includes('mode-work:invisible')).toBe(repeated)
+    expect(html.includes('mode-work:hidden')).toBe(repeated)
+  })
+
   it('puts the employer in place of the type on the line of a narrow screen, so it is not read as the client', () => {
     const html = show(JourneyStep, { delays: {}, row: { ...base, employer: { meta: 'Freelance', name: 'HumaCode' }, employerLabel: 'Employer', name: 'Eu-Lisa' } })
     expect(html).toContain('data-component="JourneyMeta"')

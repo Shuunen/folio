@@ -27,7 +27,7 @@ type JourneyEmployer = { meta: string; name: string; url?: string }
 export type JourneyRow =
   | { city: CityName; has: Record<'education' | 'perso' | 'work', boolean>; kind: 'city' }
   | { card: JourneyCard; code: string; description: string; host: string; kind: 'project'; title: string; url: string; year: number }
-  | { card: JourneyCard; employer?: JourneyEmployer; employerLabel?: string; employerName: string; kind: 'step'; label: string; name?: string; study: boolean; text: string; url?: string; year: number }
+  | { card: JourneyCard; employer?: JourneyEmployer; employerLabel?: string; employerName: string; kind: 'step'; label: string; name?: string; repeated?: boolean; study: boolean; text: string; url?: string; year: number }
 
 /** the photo behind the band of a city, and what the licence asks to credit */
 export type JourneyPhoto = { author: string; image: string; licence?: { name: string; url: string }; source: string; url: string }
@@ -106,6 +106,14 @@ export function buildJourney(lang: Language, list: readonly Project[] = projects
       year,
     }
   })
+  // in the view of the jobs alone, the jobs of one employer follow each other, so only the first one has to name it
+  let previous: string | undefined = undefined
+  for (const row of rows)
+    if (row.kind === 'step' && !row.study) {
+      const current: string | undefined = row.employer === undefined ? undefined : `${row.employer.name} ${row.employer.meta}`
+      row.repeated = current !== undefined && current === previous
+      previous = current
+    }
   // a city band stays in a view only when something of that view happens in the city
   // rows before the first city band, there are none in the story, land in a scratch object
   let has: Extract<JourneyRow, { kind: 'city' }>['has'] = { education: false, perso: false, work: false }
