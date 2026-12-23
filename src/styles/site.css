@@ -87,6 +87,19 @@
   }
 }
 
+/* the radius of the light of the theme button, registered so it can be animated */
+@property --spread-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-spread {
+  to {
+    --spread-radius: var(--spread-reach);
+  }
+}
+
 /* the timeline page hides the side projects, the jobs or the studies, the mode is set on its root by the page and by its toggle */
 @custom-variant mode-all (&:where([data-mode='all'] *));
 @custom-variant mode-work (&:where([data-mode='work'] *));
@@ -132,7 +145,33 @@
   }
 
   body {
-    @apply bg-paper leading-[1.65] text-ink antialiased transition-colors duration-400;
+    @apply bg-paper leading-[1.65] text-ink antialiased;
+  }
+
+  /* while the page crossfades to the other theme, no element runs a transition of its own */
+  [data-theme-swap] *,
+  [data-theme-swap] *::before,
+  [data-theme-swap] *::after {
+    transition: none !important;
+  }
+
+  /* the old theme stays put under the new one, which shows through a circle growing from the click, with a wide soft edge */
+  [data-theme-swap]::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  [data-theme-swap]::view-transition-new(root) {
+    animation: theme-spread 0.9s cubic-bezier(0.3, 0.5, 0.4, 1) both;
+    mask-image: radial-gradient(
+      circle at var(--spread-left) var(--spread-top),
+      #000 calc(var(--spread-radius) - 320px),
+      rgb(0 0 0 / 80%) calc(var(--spread-radius) - 220px),
+      rgb(0 0 0 / 45%) calc(var(--spread-radius) - 140px),
+      rgb(0 0 0 / 15%) calc(var(--spread-radius) - 60px),
+      transparent var(--spread-radius)
+    );
+    mix-blend-mode: normal;
   }
 
   /* a clear ring on every control for the keyboard users, a component overrides the color on a dark area */

@@ -1,6 +1,5 @@
 # TODOS
 
-- [ ] theme toggle transition are bad
 - [ ] font loading/fouc/shift when going from homepage to timeline
 - [ ] in work view we should not repeat employer
 - [ ] in all view we should (look at niji empty)
