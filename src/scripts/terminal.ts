@@ -2,7 +2,7 @@ import { terminalReply, terminalTakesKey, type TerminalData } from '../site/term
 
 const outClass = 'whitespace-pre-wrap text-term-out'
 const lineClass = 'flex gap-2.5'
-const inputClass = 'min-w-0 flex-1 py-1.5 text-white caret-term-green caret-block outline-none placeholder:text-term-green placeholder:opacity-100 placeholder:animate-blink motion-reduce:placeholder:animate-none'
+const inputClass = 'min-w-0 flex-1 text-white caret-term-green caret-block outline-none placeholder:text-term-green placeholder:opacity-100 placeholder:animate-blink motion-reduce:placeholder:animate-none'
 const promptHtml = '<span class="text-term-green">➜</span><span class="text-coral">~</span>'
 
 // the terminal answers a few commands, it needs this script so it stays hidden without it

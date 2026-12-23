@@ -1,7 +1,6 @@
 # TODOS
 
 - [ ] external links in the footer should open in a new tab
-- [ ] carret in the terminal is not aligned
 - [ ] theme toggle transition are bad
 - [ ] font loading/fouc/shift when going from homepage to timeline
 - [ ] in work view we should not repeat employer
