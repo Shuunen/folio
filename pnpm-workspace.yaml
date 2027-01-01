@@ -7,7 +7,7 @@ allowBuilds:
 # vite-plugin-pwa > workbox-build pins a glob and a minimatch with known advisories, remove when workbox-build ships patched ones
 overrides:
   compression: ^1.8.2
-  glob: ^14.0.6
+  glob: ^15.0.0
   minimatch: ^11.0.8
 
 packages:
@@ -39,13 +39,13 @@ catalog:
   happy-dom: ^21.0.4
   jsonresume-theme-berlin-grid: ^0.2.18
   jsonresume-theme-modern-classic: ^1.1.16
-  knip: ~6.53.0
+  knip: ~6.59.0
   lucide-react: ^1.89.0
   motion: ^15.0.2
-  oxfmt: ^0.82.0
+  oxfmt: ^0.85.0
   oxlint: ^1.97.0
   oxlint-tsgolint: ^7.0.2009
-  puppeteer: ^25.19.0
+  puppeteer: ^26.0.0
   react: ^19.3.1
   react-dom: ^19.3.1
   resumed: ^7.1.0
